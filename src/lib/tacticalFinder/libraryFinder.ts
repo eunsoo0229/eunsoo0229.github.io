@@ -4,7 +4,7 @@ import { getMartialArt } from '../loadData';
 import { canonicalTechniqueId } from '../techniqueCanonical';
 import { resolveTechnique } from '../userTechniques/service';
 import { analyze, normalize } from './analyze';
-import { ratingAdjust, ratingReason, ratingTarget, type RatingAdjust, type RatingLookup, type RatingTarget } from '../ratings/target';
+import { RATING_SORT_LABEL, ratingAdjust, ratingReason, ratingTarget, sortByRatings, type RatingAdjust, type RatingLookup, type RatingSort, type RatingTarget } from '../ratings/target';
 import { curatedLibrary, type LibraryEntry } from './comboLibrary';
 import { BEHAVIOR_LABEL, BEHAVIOR_RULES, FEATURE_LABEL, GOAL_LABEL, GOAL_WANTS, BEHAVIOR_WANTS, RECORD_FEATURE_RULES } from './lexicon';
 import { indexedById, techniqueIndex } from './techniqueIndex';
@@ -384,8 +384,10 @@ function rate(h: LibraryHit, lookup: RatingLookup | null): LibraryHit {
   return r ? { ...h, ratingAdj: r, reasons: [...h.reasons, ratingReason(r)] } : h;
 }
 
-export function searchLibrary(query: string, opts: { includeCurated?: boolean; ratings?: RatingLookup } = {}): LibrarySearchResult {
-  const lookup = opts.ratings ?? null;
+export function searchLibrary(query: string, opts: { includeCurated?: boolean; ratings?: RatingLookup; sort?: RatingSort; adjust?: boolean } = {}): LibrarySearchResult {
+  // 평점 반영 (score nudge within a tier) and 정렬 (explicit order) are separate: `ratings` is the lookup for both,
+  // `adjust` decides whether the nudge applies
+  const lookup = opts.adjust === false ? null : opts.ratings ?? null;
   const t0 = performance.now();
   const a = analyze(query.replace(/가드\s*(를|을)?\s*무너뜨리?/g, '가드를 여'));
   const p = readPurpose(a);
@@ -421,11 +423,27 @@ export function searchLibrary(query: string, opts: { includeCurated?: boolean; r
     return true;
   });
   const strong = (h: LibraryHit) => h.tier < 4;
-  const mySetups = mineHits.filter((h) => h.kind === 'setup' && strong(h)).sort(sortHits);
-  const myCombos = mineHits.filter((h) => h.kind === 'combo' && strong(h)).sort(sortHits);
+  // an explicit 리뷰 많은 순 / 평점 높은 순 re-orders each section (all its items already serve the purpose)
+  const sortMode = opts.sort && opts.sort !== 'recommended' && opts.ratings ? opts.sort : null;
+  const summaryOf = (h: LibraryHit) => {
+    const t = ratingTarget(h.kind, h.steps.map((st) => st.techniqueId));
+    return t && opts.ratings ? opts.ratings(t) : null;
+  };
+  const order = (list: LibraryHit[]) => (sortMode ? sortByRatings(list, sortMode, summaryOf) : list);
+  const mySetups = order(mineHits.filter((h) => h.kind === 'setup' && strong(h)).sort(sortHits));
+  const myCombos = order(mineHits.filter((h) => h.kind === 'combo' && strong(h)).sort(sortHits));
   // 관련 항목: indirect matches with real evidence only (a stray shared feature is not enough), at most 6
   const related = [...mineHits.filter((h) => !strong(h)), ...libUnique.filter((h) => !strong(h))].filter((h) => h.relevance >= 20).sort(sortHits).slice(0, 6);
-  const library = libUnique.filter(strong);
+  const library = order(libUnique.filter(strong));
+  if (sortMode) {
+    const rated = [...mySetups, ...myCombos, ...library].filter((h) => summaryOf(h)).length;
+    notices.push({
+      tone: 'info',
+      text: rated
+        ? `${RATING_SORT_LABEL[sortMode]}: 각 묶음 안에서 ${sortMode === 'reviews' ? '리뷰 수' : '평점(평가 수가 적으면 3점 쪽으로 당겨 비교)'}로 정렬했습니다. 관련도 단계 표시는 그대로이며, 평가가 없는 항목은 관련도 순으로 그 뒤에 둡니다.`
+        : `${RATING_SORT_LABEL[sortMode]}: 결과 중 평가된 항목이 아직 없어 관련도 순과 같습니다.`,
+    });
+  }
   if (mine.combos + mine.tactics === 0) notices.push({ tone: 'info', text: '저장된 콤보·셋업이 없습니다. 아래는 MARTIALDEX 라이브러리 결과입니다.' });
   else if (!mySetups.length && !myCombos.length) notices.push({ tone: 'info', text: '현재 저장된 콤보와 셋업 중 이 목적에 직접적으로 부합하는 항목을 찾지 못했습니다.' });
   if (mine.other) notices.push({ tone: 'info', text: `다른 계정 소유로 표시된 항목 ${mine.other}개는 검색하지 않았습니다.` });

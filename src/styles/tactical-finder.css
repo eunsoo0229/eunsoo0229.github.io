@@ -780,3 +780,13 @@ a.tf-step:hover {
 .tf-score__rating {
   color: #f5c451;
 }
+.tf-sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.tf-sort__label {
+  font-size: 13px;
+  color: var(--tf-muted);
+}

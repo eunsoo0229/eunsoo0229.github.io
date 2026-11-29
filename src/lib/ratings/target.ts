@@ -56,3 +56,32 @@ export function ratingReason(r: RatingAdjust): string {
   const sign = r.delta > 0 ? `+${r.delta}` : String(r.delta);
   return `사용자 평점 ★${r.avg.toFixed(1)} (${r.count}명)${r.delta ? ` → 순위 점수 ${sign}` : ' — 평가 수가 적거나 보통이라 순위 변화 없음'}`;
 }
+
+// ---- explicit sort orders (정렬 옵션)
+export type RatingSort = 'recommended' | 'reviews' | 'rating';
+export const RATING_SORT_LABEL: Record<RatingSort, string> = { recommended: '추천순', reviews: '리뷰 많은 순', rating: '평점 높은 순' };
+/** Only this many of the best-matching candidates are re-sorted — "most reviewed" must not surface unrelated items. */
+export const RATING_SORT_POOL = 60;
+
+/** Shrunk average used for "평점 높은 순" (one 5★ review does not beat forty 4.8★ reviews). */
+export function shrunkAverage(s: RatingSummary): number {
+  return (RATING_PRIOR_MEAN * RATING_PRIOR_WEIGHT + s.avg * s.count) / (RATING_PRIOR_WEIGHT + s.count);
+}
+
+/**
+ * Re-sorts `list` (already in recommendation order) by reviews / rating. Rated items first; unrated items keep their
+ * recommendation order after them. Only the first `pool` items take part; the rest follow unchanged.
+ */
+export function sortByRatings<T>(list: T[], mode: RatingSort, summaryOf: (item: T) => RatingSummary | null | undefined, pool = RATING_SORT_POOL): T[] {
+  if (mode === 'recommended') return list;
+  const head = list.slice(0, pool).map((item, i) => ({ item, i, s: summaryOf(item) || null }));
+  head.sort((x, y) => {
+    if (!!x.s !== !!y.s) return x.s ? -1 : 1;
+    if (x.s && y.s) {
+      const d = mode === 'reviews' ? y.s.count - x.s.count || shrunkAverage(y.s) - shrunkAverage(x.s) : shrunkAverage(y.s) - shrunkAverage(x.s) || y.s.count - x.s.count;
+      if (d) return d;
+    }
+    return x.i - y.i; // ties and unrated: recommendation order
+  });
+  return [...head.map((h) => h.item), ...list.slice(pool)];
+}

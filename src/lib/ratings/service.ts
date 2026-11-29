@@ -33,6 +33,8 @@ let flushing: Promise<void> | null = null;
 /** bumps whenever any summary value changes — the recommendation cache keys on it */
 let version = 0;
 let unavailable = false;
+/** the last summary request failed (offline, server error) — cleared by the next successful one */
+let lastFailed = false;
 const EVENT = 'martialdex:ratings-changed';
 
 function emit() {
@@ -63,10 +65,12 @@ async function doFlush() {
     const { data, error } = await supabase.from('technique_rating_summary').select('target_type, target_key, rating_avg, rating_count').in('target_key', chunk);
     if (error) {
       if (isMissing(error)) unavailable = true;
+      lastFailed = true;
       // leave them unknown (no badge) — a failed read is not "no ratings"
       for (const t of batch) if (chunk.includes(t.key)) summaries.delete(targetId(t));
       continue;
     }
+    lastFailed = false;
     const found = new Map((data ?? []).map((r) => [`${r.target_type}|${r.target_key}`, { avg: Number(r.rating_avg), count: Number(r.rating_count) }]));
     for (const t of batch)
       if (chunk.includes(t.key)) {
@@ -128,6 +132,17 @@ export function useRatingSummary(t: RatingTarget | null): RatingSummary | null |
 
 export function ratingsAvailable(): boolean {
   return !!supabase && !unavailable;
+}
+
+/** Re-renders when ratings load or fail; false when they cannot be read right now. */
+export function useRatingsReadable(): boolean {
+  const [, tick] = useState(0);
+  useEffect(() => {
+    const on = () => tick((n) => n + 1);
+    window.addEventListener(EVENT, on);
+    return () => window.removeEventListener(EVENT, on);
+  }, []);
+  return !!supabase && !unavailable && !lastFailed;
 }
 
 // ---- reviews

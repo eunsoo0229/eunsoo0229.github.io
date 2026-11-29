@@ -238,6 +238,17 @@ try {
     const dbWebSaved = await page.evaluate(() => JSON.parse(localStorage.getItem('martialdex:combos') || '[]').length);
     check(`${tag} 2차: 웹 결과 자동 저장 없음`, dbWebSaved === 4, dbWebSaved);
 
+    // 정렬 with the ratings server unreachable (every outside request is blocked here): said so, never "no reviews"
+    await page.getByTestId('tf-tab-technique').click();
+    await page.getByTestId('tf-mode-app').click();
+    await page.getByTestId('tf-sort-reviews').click();
+    await page.getByTestId('tf-input').fill('상대가 압박할 때 카운터');
+    await page.getByTestId('tf-submit').click();
+    await page.getByTestId('tf-results').waitFor();
+    await page.getByTestId('tf-sort-unavailable').waitFor({ timeout: 10000 }).catch(() => {});
+    check(`${tag} 정렬: 평점 서버에 못 닿으면 "평점 정보를 불러올 수 없어 추천순" 안내 + 결과는 그대로`, (await page.getByTestId('tf-sort-unavailable').count()) === 1 && (await page.getByTestId('tf-sec-technique').count()) === 1);
+    await page.getByTestId('tf-sort-recommended').click();
+
     // nav: the independent chapter is in the index menu
     const nav = await page.evaluate(() => [...document.querySelectorAll('[data-testid="index-chapter-tactical"]')].length);
     check(`${tag} 메뉴에 TACTICAL FINDER 챕터`, nav === 1, nav);

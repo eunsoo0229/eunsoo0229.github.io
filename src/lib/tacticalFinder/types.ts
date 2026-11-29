@@ -139,6 +139,8 @@ export interface Filters {
   category: QuickCategory | null;
   /** 사용자 평점을 순위에 반영 (기본 켬). Old saved filters without it count as on. */
   ratings?: boolean;
+  /** 정렬 — 추천순(기본) / 리뷰 많은 순 / 평점 높은 순 (the best-matching candidates only) */
+  sort?: import('../ratings/target').RatingSort;
 }
 
 export interface FinderResult {

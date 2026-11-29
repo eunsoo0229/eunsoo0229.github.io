@@ -5,7 +5,7 @@ import { analyze } from './analyze';
 import { curatedLibrary, personalLibrary, type LibraryEntry } from './comboLibrary';
 import { BEHAVIOR_LABEL, BEHAVIOR_RULES, BEHAVIOR_WANTS, CATEGORY_WANTS, DIFFICULTY_LABEL, FEATURE_LABEL, GOAL_LABEL, GOAL_WANTS, MMA_ARTS, RANGE_LABEL, RANGE_WANTS } from './lexicon';
 import { masteryLabel, readPersonal, type PersonalContext } from './personal';
-import { ratingAdjust, ratingReason, ratingTarget, type RatingAdjust, type RatingLookup, type RatingTarget } from '../ratings/target';
+import { RATING_SORT_LABEL, RATING_SORT_POOL, ratingAdjust, ratingReason, ratingTarget, sortByRatings, type RatingAdjust, type RatingLookup, type RatingTarget } from '../ratings/target';
 import { indexedById, resolveName, techniqueIndex, type IndexedTechnique } from './techniqueIndex';
 import type { Analysis, Feature, Filters, FinderResult, Recommendation, ScorePart, StepRef } from './types';
 
@@ -370,6 +370,8 @@ export function runEngine(a: Analysis, filters: Filters, page: number, opts: { e
   const t0 = performance.now();
   // ratings only re-order candidates that already match; they never add or remove one
   const rate = filters.ratings !== false && opts.ratings ? opts.ratings : null;
+  // an explicit sort (리뷰 많은 순 / 평점 높은 순) needs the ratings even with the score adjustment off
+  const sortMode = filters.sort && filters.sort !== 'recommended' && opts.ratings ? filters.sort : null;
   const notices: FinderResult['notices'] = [...(opts.extraNotices ?? [])];
   const personal = filters.personal ? readPersonal() : null;
   let w = wantsOf(a, filters.category);
@@ -481,18 +483,34 @@ export function runEngine(a: Analysis, filters: Filters, page: number, opts: { e
 
   const n = filters.count;
   const sliceP = <T,>(list: T[]) => list.slice(page * n, page * n + n);
-  const techCards = uniqSingles.map((x) => withRating(techniqueCard(x, personal), x.rating, x.base));
+  let techCards = uniqSingles.map((x) => withRating(techniqueCard(x, personal), x.rating, x.base));
   // what the page should fetch ratings for: the candidates near the top of every list (not only the shown page)
   const seenT = new Set<string>();
   const ratingTargets: RatingTarget[] = [];
   for (const list of [techCards, setups, combos])
-    for (const r of list.slice(0, (page + 2) * n + 20)) {
+    for (const r of list.slice(0, Math.max((page + 2) * n + 20, filters.sort && filters.sort !== 'recommended' ? RATING_SORT_POOL : 0))) {
       const t = recTarget(r);
       if (t && !seenT.has(`${t.type}|${t.key}`)) {
         seenT.add(`${t.type}|${t.key}`);
         ratingTargets.push(t);
       }
     }
+  if (sortMode) {
+    const summaryOf = (r: Recommendation) => {
+      const t = recTarget(r);
+      return t ? opts.ratings!(t) : null;
+    };
+    techCards = sortByRatings(techCards, sortMode, summaryOf);
+    setups.splice(0, setups.length, ...sortByRatings(setups, sortMode, summaryOf));
+    combos.splice(0, combos.length, ...sortByRatings(combos, sortMode, summaryOf));
+    const rated = [...techCards, ...setups, ...combos].slice(0, RATING_SORT_POOL * 3).filter((r) => summaryOf(r)).length;
+    notices.push({
+      tone: 'info',
+      text: rated
+        ? `${RATING_SORT_LABEL[sortMode]}: 목적에 맞는 상위 ${RATING_SORT_POOL}개 후보를 ${sortMode === 'reviews' ? '리뷰 수' : '평점(평가 수가 적으면 3점 쪽으로 당겨 비교)'}로 정렬했습니다. 평가가 없는 항목은 추천순으로 그 뒤에 둡니다.`
+        : `${RATING_SORT_LABEL[sortMode]}: 후보 중 평가된 항목이 아직 없어 추천순과 같습니다.`,
+    });
+  }
   let techniques = sliceP(techCards);
   let setupsP = sliceP(setups);
   let combosP = sliceP(combos);
@@ -539,7 +557,8 @@ const cachedAt = new Map<string, number>();
 export function findTactics(query: string, filters: Partial<Filters> = {}, page = 0, opts: { ratings?: RatingLookup; ratingsVersion?: number } = {}): FinderResult {
   const f: Filters = { ...DEFAULT_FILTERS, ...filters };
   // ratings change the order → the cache entry belongs to one ratings version
-  const key = JSON.stringify([query.trim().toLowerCase(), f, page, f.ratings !== false && opts.ratings ? opts.ratingsVersion ?? -1 : 0]);
+  const needsRatings = (f.ratings !== false || (f.sort && f.sort !== 'recommended')) && !!opts.ratings;
+  const key = JSON.stringify([query.trim().toLowerCase(), f, page, needsRatings ? opts.ratingsVersion ?? -1 : 0]);
   const hit = cache.get(key);
   // personalised results depend on the user's records, which change — kept for a minute only
   if (hit && (!f.personal || Date.now() - (cachedAt.get(key) ?? 0) < PERSONAL_TTL_MS)) return { ...hit, cached: true, elapsedMs: 0 };

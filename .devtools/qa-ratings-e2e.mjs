@@ -176,6 +176,40 @@ try {
   check('끔 설정이 저장됨 (다음에도 유지)', pref === false, pref);
   await a.page.getByTestId('tf-ratings').check();
 
+  // ---- 정렬 옵션: 4th card gets 40 reviews averaging 3.5 (most reviews, middling score)
+  const fourthKey = offOrder[3];
+  const fourthTarget = (await a.page.locator(`[data-testid="tf-card"][data-key="${fourthKey}"]`).getByTestId('rt-toggle').getAttribute('data-target')).split('|');
+  const fake2 = Array.from({ length: 40 }, (_, i) => `00000000-0000-4000-9100-${String(i + 1).padStart(12, '0')}`);
+  for (const id of fake2) await sb.sql('insert into auth.users (id, email, raw_user_meta_data) values ($1, $2, $3) on conflict do nothing', [id, `${id.slice(-4)}b@test.local`, '{"nickname":"테스트"}']);
+  for (const [i, id] of fake2.entries()) await sb.sql('insert into public.technique_ratings (target_type, target_key, user_id, rating) values ($1, $2, $3, $4)', [fourthTarget[0], fourthTarget[1], id, i % 2 ? 4 : 3]);
+  const checkHookKey = offOrder[0];
+  await a.page.waitForTimeout(2500);
+  await a.page.getByTestId('tf-sort-reviews').click();
+  await a.page.waitForTimeout(1500);
+  const byReviews = (await order(a.page)).slice(0, 3);
+  check('리뷰 많은 순: 40명 → 30명 → 2명', JSON.stringify(byReviews) === JSON.stringify([fourthKey, thirdKey, checkHookKey]), byReviews);
+  check('정렬 안내 문구 표시', /리뷰 많은 순: 목적에 맞는 상위 60개 후보/.test((await a.page.getByTestId('tf-notice').allInnerTexts()).join(' ')));
+  await a.page.getByTestId('tf-sort-rating').click();
+  await a.page.waitForTimeout(800);
+  const byRating = (await order(a.page)).slice(0, 3);
+  check('평점 높은 순: ★5.0(30명) → ★3.5(40명) → ★4.5(2명) (평가 수 적으면 3점 쪽으로 당김)', JSON.stringify(byRating) === JSON.stringify([thirdKey, fourthKey, checkHookKey]), byRating);
+  check('정렬 선택이 저장됨', (await a.page.evaluate(() => JSON.parse(localStorage.getItem('martialdex:tactical-prefs') || '{}').sort)) === 'rating');
+  await a.page.getByTestId('tf-sort-recommended').click();
+  await a.page.waitForTimeout(800);
+  const recScores = (await scores(a.page)).map(Number);
+  check('추천순으로 돌아오면 점수 순서', recScores.every((x, i) => !i || recScores[i - 1] >= x), recScores);
+  // combo tab has the same control
+  await a.page.getByTestId('tf-tab-combo').click();
+  await a.page.getByTestId('tf-combo-input').fill('더블렉을 위한 셋업');
+  await a.page.getByTestId('tf-combo-submit').click();
+  await a.page.getByTestId('tf-lib-results').waitFor();
+  await a.page.getByTestId('tf-combo-sort-reviews').click();
+  await a.page.waitForTimeout(1200);
+  const firstMine = await a.page.getByTestId('tf-sec-my-combos').getByTestId('tf-hit').first().getAttribute('data-key').catch(() => null);
+  check('SETUP & COMBO 탭 정렬: 평가된 콤보가 묶음 맨 앞 + 안내', firstMine === 'combo:qa-r1' && /리뷰 많은 순: 각 묶음 안에서/.test((await a.page.getByTestId('tf-notice').allInnerTexts()).join(' ')), firstMine);
+  await a.page.getByTestId('tf-combo-sort-recommended').click();
+  await a.page.getByTestId('tf-tab-technique').click();
+
   // ---- phone width: badge + open panel fit without sideways scroll
   const m = await ctxFor(A, { width: 390, height: 844 });
   await search(m.page);

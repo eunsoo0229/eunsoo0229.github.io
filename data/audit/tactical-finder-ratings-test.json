@@ -1,8 +1,8 @@
 {
  "generatedBy": ".devtools/test-tactical-finder-ratings.mjs",
- "at": "2026-11-29T00:40:13.751Z",
- "passed": 28,
- "total": 28,
+ "at": "2026-11-29T05:55:57.575Z",
+ "passed": 45,
+ "total": 45,
  "engine": [
   {
    "query": "상대가 압박할 때 거리를 유지하면서 카운터하고 싶어.",
@@ -273,6 +273,118 @@
   },
   {
    "name": "D5 평점 요청 대상 목록 제공",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "E1 추천순 → 그대로",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "E2 리뷰 많은 순: 리뷰 수 → 같으면 평점 → 같으면 추천순",
+   "ok": true,
+   "detail": [
+    "i2",
+    "i5",
+    "i7",
+    "i9",
+    "i0"
+   ]
+  },
+  {
+   "name": "E3 평점 높은 순: 별 5개 1명은 4.8점 40명보다 아래 (당긴 평균)",
+   "ok": true,
+   "detail": [
+    "i5",
+    "i7",
+    "i2",
+    "i9",
+    "i0"
+   ]
+  },
+  {
+   "name": "E4 평가 없는 항목은 평가된 항목 뒤, 추천순 유지",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "E5 상위 60개 밖 항목은 리뷰가 많아도 끌어올리지 않음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "E6 엔진 리뷰 많은 순: 50명 → 20명 → 2명",
+   "ok": true,
+   "detail": [
+    "t:kickboxing__circle-out",
+    "t:boxing__step-back",
+    "t:muay-thai__teep-to-leg"
+   ]
+  },
+  {
+   "name": "E7 엔진 평점 높은 순: 4.9(20명) → 4.0(50명) → 5.0(2명)",
+   "ok": true,
+   "detail": [
+    "t:boxing__step-back",
+    "t:kickboxing__circle-out",
+    "t:muay-thai__teep-to-leg"
+   ]
+  },
+  {
+   "name": "E8 정렬해도 후보 집합은 같음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "E9 평점 반영 끔 + 정렬 → 점수 조정은 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "E10 정렬 안내 문구",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "E11 상위 60개 밖 후보는 리뷰 500개여도 앞으로 오지 않음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "E12 평가된 후보 없음 → 추천순 그대로 + 안내",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "E13 정렬 중에는 상위 60개 후보 평점을 모두 요청",
+   "ok": true,
+   "detail": {
+    "want": 55,
+    "got": 169
+   }
+  },
+  {
+   "name": "E14 평점 반영 끔이어도 정렬 중엔 평점 버전이 바뀌면 다시 계산",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "E15 SETUP & COMBO: 리뷰 많은 순이면 평가된 항목이 묶음 맨 앞",
+   "ok": true,
+   "detail": [
+    "lib:mma2:7",
+    "lib:def1:68",
+    "lib:v1:127"
+   ]
+  },
+  {
+   "name": "E16 SETUP & COMBO: 정렬해도 같은 결과 집합 + 평점 반영 끔이면 조정 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "E17 SETUP & COMBO: 정렬 안내 문구",
    "ok": true,
    "detail": ""
   }

@@ -40,6 +40,7 @@ export interface FinderPrefs {
   tab?: 'technique' | 'combo';
   /** 사용자 평점을 순위에 반영 (기본 켬) — both tabs */
   ratings?: boolean;
+  sort?: 'recommended' | 'reviews' | 'rating';
 }
 
 function read<T>(key: string, fallback: T): T {

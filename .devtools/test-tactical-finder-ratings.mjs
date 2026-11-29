@@ -161,6 +161,71 @@ try {
     check('D5 평점 요청 대상 목록 제공', (lr.ratingTargets ?? []).some((t) => t.key === vt.key));
   }
 
+  // ---- E. 정렬 옵션 (리뷰 많은 순 / 평점 높은 순)
+  {
+    const items = Array.from({ length: 80 }, (_, i) => ({ id: `i${i}` }));
+    const sm = new Map([
+      ['i5', { avg: 4.8, count: 40 }],
+      ['i9', { avg: 5, count: 1 }],
+      ['i2', { avg: 3.5, count: 60 }],
+      ['i7', { avg: 4.8, count: 40 }],
+      ['i70', { avg: 5, count: 9999 }],
+    ]);
+    const of = (x) => sm.get(x.id) ?? null;
+    const ids = (l) => l.map((x) => x.id);
+    const rv = T.sortByRatings(items, 'reviews', of);
+    const rt = T.sortByRatings(items, 'rating', of);
+    check('E1 추천순 → 그대로', T.sortByRatings(items, 'recommended', of) === items);
+    check('E2 리뷰 많은 순: 리뷰 수 → 같으면 평점 → 같으면 추천순', JSON.stringify(ids(rv).slice(0, 4)) === JSON.stringify(['i2', 'i5', 'i7', 'i9']), ids(rv).slice(0, 5));
+    check('E3 평점 높은 순: 별 5개 1명은 4.8점 40명보다 아래 (당긴 평균)', JSON.stringify(ids(rt).slice(0, 4)) === JSON.stringify(['i5', 'i7', 'i2', 'i9']), ids(rt).slice(0, 5));
+    check('E4 평가 없는 항목은 평가된 항목 뒤, 추천순 유지', JSON.stringify(ids(rv).slice(4, 8)) === JSON.stringify(['i0', 'i1', 'i3', 'i4']));
+    check('E5 상위 60개 밖 항목은 리뷰가 많아도 끌어올리지 않음', ids(rv).indexOf('i70') === 70 && rv.length === 80);
+
+    const q = QUERIES[0];
+    const b = base(q);
+    const cand = b.techniques;
+    const em = new Map();
+    const pick = (i) => cand[i] && tid(cand[i]);
+    if (pick(4)) em.set(pick(4), { avg: 4.0, count: 50 });
+    if (pick(1)) em.set(pick(1), { avg: 4.9, count: 20 });
+    if (pick(6)) em.set(pick(6), { avg: 5.0, count: 2 });
+    const far = cand.length > 75 ? pick(75) : null;
+    if (far) em.set(far, { avg: 5, count: 500 });
+    const lk = (t) => em.get(`${t.type}|${t.key}`) ?? null;
+    const sr = withR(q, em, { sort: 'reviews', ratings: false });
+    const sg = withR(q, em, { sort: 'rating', ratings: false });
+    const top3 = (r) => r.techniques.slice(0, 3).map((x) => x.key);
+    check('E6 엔진 리뷰 많은 순: 50명 → 20명 → 2명', JSON.stringify(top3(sr)) === JSON.stringify([cand[4].key, cand[1].key, cand[6].key]), top3(sr));
+    check('E7 엔진 평점 높은 순: 4.9(20명) → 4.0(50명) → 5.0(2명)', JSON.stringify(top3(sg)) === JSON.stringify([cand[1].key, cand[4].key, cand[6].key]), top3(sg));
+    const same = (x, y) => x.length === y.length && x.every((k) => y.includes(k));
+    check('E8 정렬해도 후보 집합은 같음', ['techniques', 'setups', 'combos'].every((sct) => same(sr[sct].map((x) => x.key), b[sct].map((x) => x.key))));
+    check('E9 평점 반영 끔 + 정렬 → 점수 조정은 없음', sr.techniques.every((x) => !x.ratingAdj));
+    check('E10 정렬 안내 문구', sr.notices.some((n) => /리뷰 많은 순: 목적에 맞는 상위 60개 후보/.test(n.text)));
+    if (far) check('E11 상위 60개 밖 후보는 리뷰 500개여도 앞으로 오지 않음', sr.techniques.findIndex((x) => tid(x) === far) >= 60);
+    else check('E11 (후보 75개 미만 — 범위 밖 검사는 단위 테스트 E5로 대신)', true);
+    const none = withR(q, new Map(), { sort: 'reviews' });
+    check('E12 평가된 후보 없음 → 추천순 그대로 + 안내', JSON.stringify(none.techniques.map((x) => x.key)) === JSON.stringify(b.techniques.map((x) => x.key)) && none.notices.some((n) => /추천순과 같습니다/.test(n.text)));
+    const shown = R.runEngine(A.analyze(q), { ...R.DEFAULT_FILTERS, personal: false, count: 5, sort: 'reviews' }, 0, { ratings: () => null });
+    // (ratings are keyed by canonical id, so two cards of the same move share one target)
+    const want60 = new Set(cand.slice(0, 60).map(tid).filter(Boolean));
+    const got = new Set((shown.ratingTargets ?? []).map((t) => `${t.type}|${t.key}`));
+    check('E13 정렬 중에는 상위 60개 후보 평점을 모두 요청', [...want60].every((k) => got.has(k)), { want: want60.size, got: got.size });
+    const k1 = R.findTactics(q, { personal: false, ratings: false, sort: 'reviews' }, 0, { ratings: lk, ratingsVersion: 10 });
+    const k2 = R.findTactics(q, { personal: false, ratings: false, sort: 'reviews' }, 0, { ratings: lk, ratingsVersion: 11 });
+    check('E14 평점 반영 끔이어도 정렬 중엔 평점 버전이 바뀌면 다시 계산', k1.cached === false && k2.cached === false);
+
+    const lr = L.searchLibrary('더블렉을 위한 셋업');
+    const lib = lr.library;
+    const lm = new Map();
+    const ltid = (h) => { const t = T.ratingTarget(h.kind, h.steps.map((st) => st.techniqueId)); return t ? `${t.type}|${t.key}` : null; };
+    const last = [...lib].reverse().find((h) => ltid(h));
+    if (last) lm.set(ltid(last), { avg: 4.5, count: 30 });
+    const ls = L.searchLibrary('더블렉을 위한 셋업', { ratings: (t) => lm.get(`${t.type}|${t.key}`) ?? null, sort: 'reviews', adjust: false });
+    check('E15 SETUP & COMBO: 리뷰 많은 순이면 평가된 항목이 묶음 맨 앞', last && ls.library[0].key === last.key, ls.library.slice(0, 3).map((h) => h.key));
+    check('E16 SETUP & COMBO: 정렬해도 같은 결과 집합 + 평점 반영 끔이면 조정 없음', same(ls.library.map((h) => h.key), lib.map((h) => h.key)) && ls.library.every((h) => !h.ratingAdj));
+    check('E17 SETUP & COMBO: 정렬 안내 문구', ls.notices.some((n) => /리뷰 많은 순: 각 묶음 안에서/.test(n.text)));
+  }
+
   const report = { generatedBy: '.devtools/test-tactical-finder-ratings.mjs', at: new Date().toISOString(), passed: results.filter((r) => r.ok).length, total: results.length, engine: rows, results };
   fs.writeFileSync(path.join(APP, 'data/audit/tactical-finder-ratings-test.json'), JSON.stringify(report, null, 1) + '\n');
   console.log(`boosted (+7) 3rd technique moved up by: ${rows.map((r) => r.boostedMovedUp).join(', ')}`);
