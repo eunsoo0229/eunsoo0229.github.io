@@ -767,3 +767,16 @@ a.tf-step:hover {
     animation-duration: 3s;
   }
 }
+
+/* ---- ratings in ranking */
+.tf-toggle--inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 6px;
+  font-size: 13px;
+  color: var(--tf-muted);
+}
+.tf-score__rating {
+  color: #f5c451;
+}

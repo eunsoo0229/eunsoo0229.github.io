@@ -113,6 +113,9 @@ export interface Recommendation {
   difficulty: string | null;
   score: number;
   scoreParts: ScorePart[];
+  /** 사용자 평점 조정 — present only when ratings were applied and this item has ratings; score = baseScore + delta */
+  ratingAdj?: import('../ratings/target').RatingAdjust | null;
+  baseScore?: number;
   /** Where the card comes from — the reader can judge reliability. */
   origin: 'technique-db' | 'curated-library' | 'my-combo' | 'my-tactic' | 'graph' | 'ai-generated';
   originLabel: string;
@@ -134,6 +137,8 @@ export interface Filters {
   count: 3 | 5 | 10;
   personal: boolean;
   category: QuickCategory | null;
+  /** 사용자 평점을 순위에 반영 (기본 켬). Old saved filters without it count as on. */
+  ratings?: boolean;
 }
 
 export interface FinderResult {
@@ -151,4 +156,8 @@ export interface FinderResult {
   elapsedMs: number;
   cached: boolean;
   personalApplied: string[];
+  /** rating targets of the top candidates (before the cut) — the page fetches these, then ranks again */
+  ratingTargets?: import('../ratings/target').RatingTarget[];
+  /** how many shown cards had their score adjusted by ratings */
+  ratingsApplied?: number;
 }

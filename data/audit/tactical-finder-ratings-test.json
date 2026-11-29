@@ -1,0 +1,280 @@
+{
+ "generatedBy": ".devtools/test-tactical-finder-ratings.mjs",
+ "at": "2026-11-29T00:40:13.751Z",
+ "passed": 28,
+ "total": 28,
+ "engine": [
+  {
+   "query": "상대가 압박할 때 거리를 유지하면서 카운터하고 싶어.",
+   "ok": true,
+   "errors": [],
+   "boostedMovedUp": 2,
+   "candidates": 301
+  },
+  {
+   "query": "상대가 계속 뒤로 빠질 때 공격을 연결하고 싶어.",
+   "ok": true,
+   "errors": [],
+   "boostedMovedUp": 2,
+   "candidates": 333
+  },
+  {
+   "query": "클린치 상황에서 유리한 공격 기회를 만들고 싶어.",
+   "ok": true,
+   "errors": [],
+   "boostedMovedUp": 0,
+   "candidates": 419
+  },
+  {
+   "query": "상대의 테이크다운 시도를 방어한 뒤 유리한 포지션을 만들고 싶어.",
+   "ok": true,
+   "errors": [],
+   "boostedMovedUp": 2,
+   "candidates": 467
+  },
+  {
+   "query": "복싱에서 바디를 공격하는 펀치",
+   "ok": true,
+   "errors": [],
+   "boostedMovedUp": 2,
+   "candidates": 36
+  },
+  {
+   "query": "주짓수 초보가 먼저 배울 탈출 기술",
+   "ok": true,
+   "errors": [],
+   "boostedMovedUp": 2,
+   "candidates": 140
+  },
+  {
+   "query": "킥복싱 펀치 후 로우킥으로 끝나는 콤보",
+   "ok": true,
+   "errors": [],
+   "boostedMovedUp": 2,
+   "candidates": 52
+  },
+  {
+   "query": "잽으로 미끼를 던지고 크로스를 맞히는 셋업",
+   "ok": true,
+   "errors": [],
+   "boostedMovedUp": 2,
+   "candidates": 573
+  },
+  {
+   "query": "레슬링 기본 테이크다운 기술을 알려줘",
+   "ok": true,
+   "errors": [],
+   "boostedMovedUp": 2,
+   "candidates": 82
+  },
+  {
+   "query": "가드를 단단히 지키는 상대를 공략하고 싶어",
+   "ok": true,
+   "errors": [],
+   "boostedMovedUp": 2,
+   "candidates": 333
+  }
+ ],
+ "results": [
+  {
+   "name": "A1 평가 없음/0개 → 조정 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A2 잘못된 평균(0, 6, NaN) → 무시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A3 별 5개 1명 → +1 (적은 평가는 거의 안 움직임)",
+   "ok": true,
+   "detail": {
+    "avg": 5,
+    "count": 1,
+    "shrunk": 3.33,
+    "delta": 1
+   }
+  },
+  {
+   "name": "A4 평균 4.8 · 10명 → +5",
+   "ok": true,
+   "detail": {
+    "avg": 4.8,
+    "count": 10,
+    "shrunk": 4.2,
+    "delta": 5
+   }
+  },
+  {
+   "name": "A5 평균 5.0 · 50명 → +7",
+   "ok": true,
+   "detail": {
+    "avg": 5,
+    "count": 50,
+    "shrunk": 4.82,
+    "delta": 7
+   }
+  },
+  {
+   "name": "A6 아무리 많아도 최대 +8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A7 평균 1.0 · 30명 → −7, 최소 −8",
+   "ok": true,
+   "detail": {
+    "avg": 1,
+    "count": 30,
+    "shrunk": 1.29,
+    "delta": -7
+   }
+  },
+  {
+   "name": "A8 평균 3.0 → 0 (보통은 순위 변화 없음)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A9 평균·평가 수가 오를수록 조정이 줄지 않음 (단조)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B 상대가 압박할 때 거리를 유지하면서 카운터하고 싶어.",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "B 상대가 계속 뒤로 빠질 때 공격을 연결하고 싶어.",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "B 클린치 상황에서 유리한 공격 기회를 만들고 싶어.",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "B 상대의 테이크다운 시도를 방어한 뒤 유리한 포지션을 만들고 싶어.",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "B 복싱에서 바디를 공격하는 펀치",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "B 주짓수 초보가 먼저 배울 탈출 기술",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "B 킥복싱 펀치 후 로우킥으로 끝나는 콤보",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "B 잽으로 미끼를 던지고 크로스를 맞히는 셋업",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "B 레슬링 기본 테이크다운 기술을 알려줘",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "B 가드를 단단히 지키는 상대를 공략하고 싶어",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "C1 같은 평점 버전 → 캐시 결과",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C2 평점 버전이 바뀌면 다시 계산 → 반영",
+   "ok": true,
+   "detail": [
+    [
+     "t:boxing__step-back",
+     91
+    ],
+    [
+     "t:mixed-martial-arts__check-hook",
+     84
+    ],
+    [
+     "t:muay-thai__teep-counter",
+     81
+    ],
+    [
+     "t:kickboxing__straight-knee",
+     75
+    ],
+    [
+     "t:kickboxing__circle-out",
+     69
+    ]
+   ]
+  },
+  {
+   "name": "C3 평점 끔 → 조정 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D0 라이브러리 결과에 여러 단계가 있음 (검증 가능)",
+   "ok": true,
+   "detail": {
+    "tiers": [
+     1,
+     2
+    ],
+    "n": 35
+   }
+  },
+  {
+   "name": "D1 별점 최고라도 더 직접적인 단계보다 위로 안 감",
+   "ok": true,
+   "detail": [
+    "lib:def1:68:t1",
+    "lib:v1:127:t1",
+    "lib:mma2:20:t1",
+    "lib:v1:103:t1",
+    "lib:mma2:34:t1",
+    "lib:mma2:18:t1",
+    "lib:v1:155:t1",
+    "lib:v1:118:t2",
+    "lib:v1:152:t2",
+    "lib:v1:106:t2",
+    "lib:v1:131:t2",
+    "lib:v1:123:t2"
+   ]
+  },
+  {
+   "name": "D2 같은 단계 안에서는 위로 올라감 + 근거 문구",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D3 관련도 숫자(목적 일치)는 평점으로 바뀌지 않음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D4 같은 결과 집합",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D5 평점 요청 대상 목록 제공",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

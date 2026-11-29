@@ -5,6 +5,7 @@ import { analyze } from './analyze';
 import { curatedLibrary, personalLibrary, type LibraryEntry } from './comboLibrary';
 import { BEHAVIOR_LABEL, BEHAVIOR_RULES, BEHAVIOR_WANTS, CATEGORY_WANTS, DIFFICULTY_LABEL, FEATURE_LABEL, GOAL_LABEL, GOAL_WANTS, MMA_ARTS, RANGE_LABEL, RANGE_WANTS } from './lexicon';
 import { masteryLabel, readPersonal, type PersonalContext } from './personal';
+import { ratingAdjust, ratingReason, ratingTarget, type RatingAdjust, type RatingLookup, type RatingTarget } from '../ratings/target';
 import { indexedById, resolveName, techniqueIndex, type IndexedTechnique } from './techniqueIndex';
 import type { Analysis, Feature, Filters, FinderResult, Recommendation, ScorePart, StepRef } from './types';
 
@@ -14,7 +15,7 @@ import type { Analysis, Feature, Filters, FinderResult, Recommendation, ScorePar
 
 type Wants = Partial<Record<Feature, number>>;
 
-const DEFAULT_FILTERS: Filters = { art: null, difficulty: null, kind: null, count: 5, personal: true, category: null };
+const DEFAULT_FILTERS: Filters = { art: null, difficulty: null, kind: null, count: 5, personal: true, category: null, ratings: true };
 const cache = new Map<string, FinderResult>();
 const CACHE_MAX = 40;
 
@@ -59,6 +60,31 @@ interface Scored<T> {
   parts: ScorePart[];
   score: number;
   reasons: string[];
+  rating?: RatingAdjust;
+  base?: number;
+}
+
+/** The rating target a card is rated under — the same rule the card's badge uses (RecommendationCard). */
+export function recTarget(rec: Pick<Recommendation, 'kind' | 'techniqueId' | 'steps'>): RatingTarget | null {
+  const multi = rec.steps.length > 1;
+  if (rec.techniqueId && !multi) return ratingTarget('technique', [rec.techniqueId]);
+  if (!rec.steps.every((s) => s.inDb && s.techniqueId)) return null;
+  return ratingTarget(rec.kind, rec.steps.map((s) => s.techniqueId));
+}
+
+/** Moves a scored item by its users' rating (bounded, shrunk toward 3★). Unrated items are left as they are. */
+function applyRating<T>(x: Scored<T>, t: RatingTarget | null, lookup: RatingLookup | null) {
+  if (!lookup || !t) return;
+  const r = ratingAdjust(lookup(t));
+  if (!r) return;
+  x.base = x.score;
+  x.rating = r;
+  x.score = Math.max(0, Math.min(100, x.score + r.delta));
+}
+
+function withRating(card: Recommendation, r: RatingAdjust | undefined, base: number | undefined): Recommendation {
+  if (!r) return card;
+  return { ...card, ratingAdj: r, baseScore: base, reasons: [...card.reasons, ratingReason(r)] };
 }
 
 function total(parts: ScorePart[]): number {
@@ -340,8 +366,10 @@ function seqKey(steps: StepRef[]): string {
 
 const SAFE_WANTS: Wants = { defense: 3, escape: 2.5, footwork: 2, distance: 2, tdDefense: 1.5 };
 
-export function runEngine(a: Analysis, filters: Filters, page: number, opts: { extraNotices?: FinderResult['notices'] } = {}): FinderResult {
+export function runEngine(a: Analysis, filters: Filters, page: number, opts: { extraNotices?: FinderResult['notices']; ratings?: RatingLookup } = {}): FinderResult {
   const t0 = performance.now();
+  // ratings only re-order candidates that already match; they never add or remove one
+  const rate = filters.ratings !== false && opts.ratings ? opts.ratings : null;
   const notices: FinderResult['notices'] = [...(opts.extraNotices ?? [])];
   const personal = filters.personal ? readPersonal() : null;
   let w = wantsOf(a, filters.category);
@@ -376,6 +404,10 @@ export function runEngine(a: Analysis, filters: Filters, page: number, opts: { e
   const dbCombos: Scored<IndexedTechnique>[] = [];
   const singles: Scored<IndexedTechnique>[] = [];
   for (const x of scoredT) (dbComboSteps(x.item) ? dbCombos : singles).push(x);
+  if (rate) {
+    for (const x of singles) applyRating(x, ratingTarget('technique', [x.item.t.id]), rate);
+    singles.sort((x, y) => y.score - x.score || y.item.richness - x.item.richness || x.item.t.name.localeCompare(y.item.t.name));
+  }
   // one card per technique name (the same move in several arts): keep the best-scoring art
   const seenName = new Set<string>();
   const uniqSingles = singles.filter((x) => {
@@ -388,6 +420,7 @@ export function runEngine(a: Analysis, filters: Filters, page: number, opts: { e
   // ---- setups and combos (library + mine + DB combination records + graph chains)
   const lib = a.safety.blocked ? [] : [...personalLibrary(), ...curatedLibrary()];
   const scoredE = lib.map((e) => scoreEntry(e, a, w, arts, mentionedIds, phase)).filter((x): x is Scored<LibraryEntry> => !!x);
+  if (rate) for (const sc of scoredE) applyRating(sc, sc.item.allInDb ? ratingTarget(sc.item.kind, sc.item.steps.map((st) => st.techniqueId)) : null, rate);
   scoredE.sort((x, y) => y.score - x.score || Number(y.item.allInDb) - Number(x.item.allInDb));
   const seenSeq = new Set<string>();
   const setups: Recommendation[] = [];
@@ -396,7 +429,7 @@ export function runEngine(a: Analysis, filters: Filters, page: number, opts: { e
     const k = seqKey(sc.item.steps);
     if (seenSeq.has(k)) continue;
     seenSeq.add(k);
-    (sc.item.kind === 'setup' ? setups : combos).push(entryCard(sc, lib));
+    (sc.item.kind === 'setup' ? setups : combos).push(withRating(entryCard(sc, lib), sc.rating, sc.base));
   }
   if (!a.safety.blocked) {
     for (const x of dbCombos) {
@@ -405,7 +438,10 @@ export function runEngine(a: Analysis, filters: Filters, page: number, opts: { e
       if (seenSeq.has(k)) continue;
       seenSeq.add(k);
       const card = techniqueCard(x, personal);
-      combos.push({ ...card, kind: 'combo', key: `dbc:${x.item.t.id}`, steps: withRoles(steps), originLabel: 'MARTIALDEX 기술 DB에 등록된 콤비네이션' });
+      const dbc: Recommendation = { ...card, kind: 'combo', key: `dbc:${x.item.t.id}`, steps: withRoles(steps), originLabel: 'MARTIALDEX 기술 DB에 등록된 콤비네이션' };
+      const sx: Scored<null> = { item: null, parts: [], score: dbc.score, reasons: [] };
+      applyRating(sx, recTarget(dbc), rate);
+      combos.push(withRating({ ...dbc, score: sx.score }, sx.rating, sx.base));
     }
     // graph chains: a recommended technique + a next technique the DB records for it
     for (const x of uniqSingles.slice(0, 8)) {
@@ -418,7 +454,9 @@ export function runEngine(a: Analysis, filters: Filters, page: number, opts: { e
         if (seenSeq.has(k)) continue;
         seenSeq.add(k);
         const parts: ScorePart[] = [...x.parts.filter((p) => p.key !== 'connection'), { key: 'connection', label: '기술 연결 관계', points: 15, max: 15 }];
-        combos.push({
+        const gScore: Scored<null> = { item: null, parts: [], score: Math.round(total(parts) * 0.95), reasons: [] };
+        applyRating(gScore, ratingTarget('combo', steps.map((st) => st.techniqueId)), rate);
+        const gCard: Recommendation = {
           ...techniqueCard(x, personal),
           key: `g:${x.item.t.id}>${nIt.t.id}`,
           kind: 'combo',
@@ -426,14 +464,15 @@ export function runEngine(a: Analysis, filters: Filters, page: number, opts: { e
           title: `${x.item.t.name} → ${nIt.t.name}`,
           steps,
           reasons: [`DB 기록: ${x.item.t.name}의 다음 연결(transitions)에 ${nIt.t.name}이(가) 있음`, ...x.reasons.slice(0, 2)],
-          score: Math.round(total(parts) * 0.95),
+          score: gScore.score,
           scoreParts: parts,
           origin: 'graph',
           originLabel: originLabel('graph'),
           successConditions: [],
           ifDifferent: [],
           hasMotion3d: hasMotion3d(x.item.t.id) || hasMotion3d(nIt.t.id),
-        });
+        };
+        combos.push(withRating(gCard, gScore.rating, gScore.base));
       }
     }
   }
@@ -442,7 +481,18 @@ export function runEngine(a: Analysis, filters: Filters, page: number, opts: { e
 
   const n = filters.count;
   const sliceP = <T,>(list: T[]) => list.slice(page * n, page * n + n);
-  const techCards = uniqSingles.map((x) => techniqueCard(x, personal));
+  const techCards = uniqSingles.map((x) => withRating(techniqueCard(x, personal), x.rating, x.base));
+  // what the page should fetch ratings for: the candidates near the top of every list (not only the shown page)
+  const seenT = new Set<string>();
+  const ratingTargets: RatingTarget[] = [];
+  for (const list of [techCards, setups, combos])
+    for (const r of list.slice(0, (page + 2) * n + 20)) {
+      const t = recTarget(r);
+      if (t && !seenT.has(`${t.type}|${t.key}`)) {
+        seenT.add(`${t.type}|${t.key}`);
+        ratingTargets.push(t);
+      }
+    }
   let techniques = sliceP(techCards);
   let setupsP = sliceP(setups);
   let combosP = sliceP(combos);
@@ -477,6 +527,8 @@ export function runEngine(a: Analysis, filters: Filters, page: number, opts: { e
     elapsedMs: Math.round(performance.now() - t0),
     cached: false,
     personalApplied: personal?.applied ?? [],
+    ratingTargets,
+    ratingsApplied: [...techniques, ...setupsP, ...combosP, ...alternatives].filter((r) => r.ratingAdj).length,
   };
 }
 
@@ -484,15 +536,16 @@ const PERSONAL_TTL_MS = 60_000;
 const cachedAt = new Map<string, number>();
 
 /** Rule analysis + DB search (no model call). The same query + filters + page within a minute → served from memory. */
-export function findTactics(query: string, filters: Partial<Filters> = {}, page = 0): FinderResult {
+export function findTactics(query: string, filters: Partial<Filters> = {}, page = 0, opts: { ratings?: RatingLookup; ratingsVersion?: number } = {}): FinderResult {
   const f: Filters = { ...DEFAULT_FILTERS, ...filters };
-  const key = JSON.stringify([query.trim().toLowerCase(), f, page]);
+  // ratings change the order → the cache entry belongs to one ratings version
+  const key = JSON.stringify([query.trim().toLowerCase(), f, page, f.ratings !== false && opts.ratings ? opts.ratingsVersion ?? -1 : 0]);
   const hit = cache.get(key);
   // personalised results depend on the user's records, which change — kept for a minute only
   if (hit && (!f.personal || Date.now() - (cachedAt.get(key) ?? 0) < PERSONAL_TTL_MS)) return { ...hit, cached: true, elapsedMs: 0 };
   const t0 = performance.now();
   const a = analyze(query, { category: f.category, art: f.art });
-  const result = runEngine(a, f, page);
+  const result = runEngine(a, f, page, { ratings: opts.ratings });
   result.elapsedMs = Math.round(performance.now() - t0);
   cache.set(key, result);
   cachedAt.set(key, Date.now());
@@ -509,17 +562,17 @@ export function findTactics(query: string, filters: Partial<Filters> = {}, page 
  * runs again on the refined analysis, and the AI may add one combination built from the recommended ids. The DB search
  * never waits on the model to start — the caller shows findTactics() first and replaces it with this when it arrives.
  */
-export async function findTacticsWithAi(query: string, filters: Partial<Filters> = {}, page = 0): Promise<FinderResult> {
+export async function findTacticsWithAi(query: string, filters: Partial<Filters> = {}, page = 0, opts: { ratings?: RatingLookup } = {}): Promise<FinderResult> {
   const { refineAnalysis, aiCombination } = await import('./aiRefine');
   const f: Filters = { ...DEFAULT_FILTERS, ...filters };
   const t0 = performance.now();
   const base = analyze(query, { category: f.category, art: f.art });
-  if (base.safety.blocked) return { ...runEngine(base, f, page), elapsedMs: Math.round(performance.now() - t0) };
+  if (base.safety.blocked) return { ...runEngine(base, f, page, { ratings: opts.ratings }), elapsedMs: Math.round(performance.now() - t0) };
   const refined = await refineAnalysis(base);
   const notices: FinderResult['notices'] = [];
   if (!refined.ai.ok) notices.push({ tone: 'warn', text: refined.ai.message ?? 'AI 분석을 하지 못했습니다. 규칙 분석과 기술 DB 검색 결과만 표시합니다.' });
   else if (refined.ai.message) notices.push({ tone: 'info', text: refined.ai.message });
-  const result = runEngine(refined, f, page, { extraNotices: notices });
+  const result = runEngine(refined, f, page, { extraNotices: notices, ratings: opts.ratings });
   if (refined.ai.ok && (!f.kind || f.kind === 'combo')) {
     const combo = await aiCombination(result);
     if (combo) result.combos = [combo, ...result.combos].slice(0, f.count);

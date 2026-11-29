@@ -1,21 +1,13 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../supabase/client';
-import { canonicalTechniqueId } from '../techniqueCanonical';
+import { targetId, type RatingSummary, type RatingTarget } from './target';
 
 // 기술·콤보·셋업 별점·리뷰 (migration 0068 technique_ratings / technique_rating_summary).
 // Reads work signed out (anyone can see averages and reviews); writes need a session and only touch the user's own
 // row — the server fills nickname / author / timestamps and RLS + column grants enforce the rest.
 // Nothing here is cached locally beyond the page session, and nothing is invented: no rating → no badge.
 
-export type RatingTargetType = 'technique' | 'combo' | 'setup';
-export interface RatingTarget {
-  type: RatingTargetType;
-  key: string;
-}
-export interface RatingSummary {
-  avg: number;
-  count: number;
-}
+export { ratingTarget, targetId, type RatingTarget, type RatingTargetType, type RatingSummary } from './target';
 export interface Review {
   id: string;
   userId: string;
@@ -27,20 +19,7 @@ export interface Review {
 }
 export type RatingsResult<T> = { ok: true; data: T } | { ok: false; code: 'NOT_CONFIGURED' | 'NOT_SIGNED_IN' | 'UNAVAILABLE' | 'ERROR'; message: string };
 
-const KEY_PART = /^[A-Za-z0-9_.:-]{1,120}$/;
 export const REVIEW_MAX = 1000;
-
-/** The rating target for a technique, or for an ordered sequence of techniques (all steps must be real DB ids). */
-export function ratingTarget(kind: 'technique' | 'combo' | 'setup' | 'alternative', ids: (string | null)[]): RatingTarget | null {
-  if (!ids.length || ids.some((x) => !x)) return null;
-  const parts = (ids as string[]).map((id) => canonicalTechniqueId(id));
-  if (parts.some((p) => !KEY_PART.test(p))) return null;
-  if (kind === 'technique' || kind === 'alternative' || parts.length === 1) return parts.length === 1 ? { type: 'technique', key: parts[0] } : null;
-  if (parts.length > 12) return null;
-  return { type: kind === 'setup' ? 'setup' : 'combo', key: parts.join('>') };
-}
-
-export const targetId = (t: RatingTarget) => `${t.type}|${t.key}`;
 
 // ---- summaries: one batched request for every badge on screen
 const summaries = new Map<string, RatingSummary | null>();
@@ -50,6 +29,9 @@ const fetchedAt = new Map<string, number>();
 const REVALIDATE_MS = 2000;
 const pending = new Map<string, RatingTarget>();
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
+let flushing: Promise<void> | null = null;
+/** bumps whenever any summary value changes — the recommendation cache keys on it */
+let version = 0;
 let unavailable = false;
 const EVENT = 'martialdex:ratings-changed';
 
@@ -64,6 +46,14 @@ function isMissing(err: { code?: string; message?: string } | null) {
 
 async function flush() {
   flushTimer = null;
+  const run: Promise<void> = doFlush().finally(() => {
+    if (flushing === run) flushing = null;
+  });
+  flushing = run;
+  return run;
+}
+
+async function doFlush() {
   if (!supabase || unavailable || !pending.size) return;
   const batch = [...pending.values()];
   pending.clear();
@@ -80,7 +70,10 @@ async function flush() {
     const found = new Map((data ?? []).map((r) => [`${r.target_type}|${r.target_key}`, { avg: Number(r.rating_avg), count: Number(r.rating_count) }]));
     for (const t of batch)
       if (chunk.includes(t.key)) {
-        summaries.set(targetId(t), found.get(targetId(t)) ?? null);
+        const next = found.get(targetId(t)) ?? null;
+        const prev = summaries.get(targetId(t));
+        if (prev === undefined ? next !== null : JSON.stringify(prev) !== JSON.stringify(next)) version++;
+        summaries.set(targetId(t), next);
         fetchedAt.set(targetId(t), Date.now());
       }
   }
@@ -92,6 +85,28 @@ function request(t: RatingTarget) {
   if (pending.has(id) || Date.now() - (fetchedAt.get(id) ?? 0) < REVALIDATE_MS) return;
   pending.set(id, t);
   if (!flushTimer) flushTimer = setTimeout(() => void flush(), 30);
+}
+
+/** Synchronous read of what is already fetched (the ranking uses this; it never waits on the network). */
+export function getSummary(t: RatingTarget): RatingSummary | null | undefined {
+  return summaries.get(targetId(t));
+}
+
+export function ratingsVersion(): number {
+  return version;
+}
+
+/** Fetches the summaries of many targets in batched requests and resolves when they are in (or failed). */
+export async function fetchSummaries(targets: RatingTarget[]): Promise<void> {
+  if (!supabase || unavailable) return;
+  for (const t of targets) request(t);
+  if (flushTimer) {
+    clearTimeout(flushTimer);
+    await flush();
+  }
+  // a flush already running may hold some of these targets (bounded: never spins on a settled promise)
+  for (let i = 0; flushing && i < 5; i++) await flushing;
+  if (pending.size) await flush();
 }
 
 /** Average + count for a target; undefined while loading or when unavailable, null when nobody rated it yet. */

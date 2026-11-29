@@ -4,6 +4,7 @@ import { getMartialArt } from '../loadData';
 import { canonicalTechniqueId } from '../techniqueCanonical';
 import { resolveTechnique } from '../userTechniques/service';
 import { analyze, normalize } from './analyze';
+import { ratingAdjust, ratingReason, ratingTarget, type RatingAdjust, type RatingLookup, type RatingTarget } from '../ratings/target';
 import { curatedLibrary, type LibraryEntry } from './comboLibrary';
 import { BEHAVIOR_LABEL, BEHAVIOR_RULES, FEATURE_LABEL, GOAL_LABEL, GOAL_WANTS, BEHAVIOR_WANTS, RECORD_FEATURE_RULES } from './lexicon';
 import { indexedById, techniqueIndex } from './techniqueIndex';
@@ -36,6 +37,8 @@ export interface LibraryHit {
   steps: StepRef[];
   tier: Tier;
   relevance: number;
+  /** users' rating — re-orders items WITHIN a tier only (relevance stays the purpose match) */
+  ratingAdj?: RatingAdjust | null;
   reasons: string[];
   sources: { label: string; url: string | null }[];
 }
@@ -51,6 +54,8 @@ export interface LibrarySearchResult {
   searched: { combos: number; tactics: number; library: number; otherAccount: number };
   notices: { tone: 'info' | 'warn'; text: string }[];
   elapsedMs: number;
+  /** rating targets of the hits (the page fetches these, then searches again) */
+  ratingTargets?: RatingTarget[];
 }
 
 const OWNER_KEY = 'mdx:last-auth-user-id';
@@ -368,9 +373,19 @@ function toHit(c: Candidate, j: { tier: Tier; relevance: number; reasons: string
   };
 }
 
-const sortHits = (x: LibraryHit, y: LibraryHit) => x.tier - y.tier || y.relevance - x.relevance || x.title.localeCompare(y.title);
+// tier first (how directly it serves the purpose) — ratings never lift an item above a more relevant tier; within a
+// tier, relevance moved by the users' rating
+const sortHits = (x: LibraryHit, y: LibraryHit) => x.tier - y.tier || y.relevance + (y.ratingAdj?.delta ?? 0) - (x.relevance + (x.ratingAdj?.delta ?? 0)) || x.title.localeCompare(y.title);
 
-export function searchLibrary(query: string, opts: { includeCurated?: boolean } = {}): LibrarySearchResult {
+function rate(h: LibraryHit, lookup: RatingLookup | null): LibraryHit {
+  if (!lookup) return h;
+  const t = ratingTarget(h.kind, h.steps.map((st) => st.techniqueId));
+  const r = t ? ratingAdjust(lookup(t)) : null;
+  return r ? { ...h, ratingAdj: r, reasons: [...h.reasons, ratingReason(r)] } : h;
+}
+
+export function searchLibrary(query: string, opts: { includeCurated?: boolean; ratings?: RatingLookup } = {}): LibrarySearchResult {
+  const lookup = opts.ratings ?? null;
   const t0 = performance.now();
   const a = analyze(query.replace(/가드\s*(를|을)?\s*무너뜨리?/g, '가드를 여'));
   const p = readPurpose(a);
@@ -390,12 +405,12 @@ export function searchLibrary(query: string, opts: { includeCurated?: boolean } 
   const mineHits: LibraryHit[] = [];
   for (const c of mine.list) {
     const j = judge(c, a, p);
-    if (j) mineHits.push(toHit(c, j));
+    if (j) mineHits.push(rate(toHit(c, j), lookup));
   }
   const libHits: LibraryHit[] = [];
   for (const c of curated) {
     const j = judge(c, a, p);
-    if (j) libHits.push(toHit(c, j));
+    if (j) libHits.push(rate(toHit(c, j), lookup));
   }
   // de-duplicate the library by step sequence (the same combo published twice)
   const seen = new Set<string>();
@@ -414,5 +429,14 @@ export function searchLibrary(query: string, opts: { includeCurated?: boolean } 
   if (mine.combos + mine.tactics === 0) notices.push({ tone: 'info', text: '저장된 콤보·셋업이 없습니다. 아래는 MARTIALDEX 라이브러리 결과입니다.' });
   else if (!mySetups.length && !myCombos.length) notices.push({ tone: 'info', text: '현재 저장된 콤보와 셋업 중 이 목적에 직접적으로 부합하는 항목을 찾지 못했습니다.' });
   if (mine.other) notices.push({ tone: 'info', text: `다른 계정 소유로 표시된 항목 ${mine.other}개는 검색하지 않았습니다.` });
-  return { query, analysis: a, mySetups, myCombos, library, related, searched: { combos: mine.combos, tactics: mine.tactics, library: curated.length, otherAccount: mine.other }, notices, elapsedMs: Math.round(performance.now() - t0) };
+  const seenT = new Set<string>();
+  const ratingTargets: RatingTarget[] = [];
+  for (const h of [...mySetups, ...myCombos, ...library, ...related].slice(0, 200)) {
+    const t = ratingTarget(h.kind, h.steps.map((st) => st.techniqueId));
+    if (t && !seenT.has(`${t.type}|${t.key}`)) {
+      seenT.add(`${t.type}|${t.key}`);
+      ratingTargets.push(t);
+    }
+  }
+  return { query, analysis: a, mySetups, myCombos, library, related, searched: { combos: mine.combos, tactics: mine.tactics, library: curated.length, otherAccount: mine.other }, notices, elapsedMs: Math.round(performance.now() - t0), ratingTargets };
 }

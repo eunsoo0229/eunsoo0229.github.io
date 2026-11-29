@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Icon from '../Icon';
 import Motion3dDemo from '../motion3d/Motion3dDemo';
 import { RatingBadge, ReviewToggle } from '../ratings/Ratings';
-import { ratingTarget } from '../../lib/ratings/service';
+import { recTarget } from '../../lib/tacticalFinder/recommend';
 import { createCombo } from '../../lib/combo/service';
 import { createTactic } from '../../lib/tactic/service';
 import { tacticalStore, useTacticalStore } from '../../lib/tacticalFinder/store';
@@ -46,7 +46,7 @@ export default function RecommendationCard({ rec, query }: { rec: Recommendation
   const motionId = rec.techniqueId && rec.hasMotion3d ? rec.techniqueId : rec.steps.find((s) => s.techniqueId && rec.hasMotion3d)?.techniqueId ?? null;
   const allInDb = rec.steps.every((s) => s.inDb && s.techniqueId);
   // technique → its id; combo/setup → the ordered step ids (only when every step is a real DB technique)
-  const target = rec.techniqueId && !multi ? ratingTarget('technique', [rec.techniqueId]) : allInDb ? ratingTarget(rec.kind, rec.steps.map((s) => s.techniqueId)) : null;
+  const target = recTarget(rec);
   const ids = rec.steps.map((s) => s.techniqueId).filter((x): x is string => !!x);
 
   function saveToLibrary() {
@@ -97,8 +97,18 @@ export default function RecommendationCard({ rec, query }: { rec: Recommendation
                   </span>
                 </li>
               ))}
+              {rec.ratingAdj && (
+                <li className="tf-score__rating" data-testid="tf-score-rating">
+                  <span>
+                    사용자 평점 ★{rec.ratingAdj.avg.toFixed(1)} ({rec.ratingAdj.count}명)
+                  </span>
+                  <span>
+                    {rec.baseScore} {rec.ratingAdj.delta >= 0 ? '+' : '−'} {Math.abs(rec.ratingAdj.delta)}
+                  </span>
+                </li>
+              )}
             </ul>
-            <p className="tf-muted">입력에 근거가 없는 항목은 계산에서 뺍니다. 성공률·확률이 아닙니다.</p>
+            <p className="tf-muted">입력에 근거가 없는 항목은 계산에서 뺍니다. 성공률·확률이 아닙니다.{rec.ratingAdj ? ' 사용자 평점은 평가 수가 적을수록 3점 쪽으로 당겨 계산하며 최대 ±8점만 더하거나 뺍니다.' : ''}</p>
           </details>
         )}
       </header>

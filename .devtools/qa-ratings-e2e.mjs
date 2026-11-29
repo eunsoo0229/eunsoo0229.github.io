@@ -53,6 +53,8 @@ async function ctxFor(user, viewport = { width: 1280, height: 900 }) {
   });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => pageErrors.push(`${user?.nickname ?? 'anon'}: ${e.message}`));
+  // render errors caught by the app's error boundary only reach the console
+  page.on('console', (m) => m.type() === 'error' && !/Failed to load resource|net::ERR|realtime\/v1\/websocket/.test(m.text()) && pageErrors.push(`${user?.nickname ?? 'anon'} console: ${m.text().slice(0, 240)}`));
   return { ctx, page };
 }
 async function search(page, q = '상대가 압박할 때 카운터') {
@@ -141,6 +143,39 @@ try {
   await a.page.waitForTimeout(800);
   check('MY COMBOS 카드 제목 옆 ★ 4.0 (1)', /4\.0\s*\(1\)/.test(await hit.getByTestId('rt-badge').innerText().catch(() => '')));
 
+  // ---- ratings in the ranking: 30 test users rate the 3rd card 5★ → it moves up; "평점 반영" off → original order
+  const order = async (page) => page.getByTestId('tf-sec-technique').getByTestId('tf-card').evaluateAll((els) => els.map((e) => e.dataset.key));
+  const scores = async (page) => page.getByTestId('tf-sec-technique').locator('.tf-score__num').allInnerTexts();
+  await search(a.page);
+  if (await a.page.getByTestId('tf-ratings').isChecked()) await a.page.getByTestId('tf-ratings').uncheck();
+  await a.page.waitForTimeout(600);
+  const offOrder = await order(a.page);
+  const third = a.page.getByTestId('tf-sec-technique').getByTestId('tf-card').nth(2);
+  const thirdKey = await third.getAttribute('data-key');
+  const thirdTarget = (await third.getByTestId('rt-toggle').getAttribute('data-target')).split('|');
+  const fake = Array.from({ length: 30 }, (_, i) => `00000000-0000-4000-9000-${String(i + 1).padStart(12, '0')}`);
+  for (const id of fake) await sb.sql('insert into auth.users (id, email, raw_user_meta_data) values ($1, $2, $3) on conflict do nothing', [id, `${id.slice(-4)}@test.local`, '{"nickname":"테스트"}']);
+  for (const id of fake) await sb.sql('insert into public.technique_ratings (target_type, target_key, user_id, rating) values ($1, $2, $3, 5)', [thirdTarget[0], thirdTarget[1], id]);
+  await a.page.waitForTimeout(2500);
+  await a.page.getByTestId('tf-ratings').check();
+  await a.page.waitForTimeout(1500);
+  const onOrder = await order(a.page);
+  const onScores = (await scores(a.page)).map(Number);
+  check('평점 반영: 30명 별 5개 받은 3위 카드가 위로 이동', onOrder.indexOf(thirdKey) >= 0 && onOrder.indexOf(thirdKey) < offOrder.indexOf(thirdKey), { offOrder, onOrder });
+  check('평점 반영: 화면 순서 = 점수 순서', onScores.every((x, i) => !i || onScores[i - 1] >= x), onScores);
+  const moved = a.page.locator(`[data-testid="tf-card"][data-key="${thirdKey}"]`);
+  await moved.getByTestId('tf-score').locator('summary').click();
+  const line = await moved.getByTestId('tf-score-rating').innerText().catch(() => '');
+  check('점수 내역에 "사용자 평점 ★5.0 (30명) … + 7"', /★5\.0 \(30명\)/.test(line) && /\+\s*7/.test(line), line);
+  check('추천 이유에 평점 근거', /사용자 평점 ★5\.0 \(30명\) → 순위 점수 \+7/.test(await moved.getByTestId('tf-reasons').innerText()));
+  check('하단에 평점 반영 표시', /평점 반영: 카드 \d+개/.test(await a.page.getByTestId('tf-timing').innerText()));
+  await a.page.getByTestId('tf-ratings').uncheck();
+  await a.page.waitForTimeout(600);
+  check('평점 반영 끔 → 원래 순서 그대로', JSON.stringify(await order(a.page)) === JSON.stringify(offOrder));
+  const pref = await a.page.evaluate(() => JSON.parse(localStorage.getItem('martialdex:tactical-prefs') || '{}').ratings);
+  check('끔 설정이 저장됨 (다음에도 유지)', pref === false, pref);
+  await a.page.getByTestId('tf-ratings').check();
+
   // ---- phone width: badge + open panel fit without sideways scroll
   const m = await ctxFor(A, { width: 390, height: 844 });
   await search(m.page);
@@ -163,6 +198,9 @@ try {
   check('0068 미적용 서버: "아직 사용할 수 없습니다" 안내', /사용할 수 없습니다/.test(await late.page.getByTestId('rt-unavailable').innerText()));
   check('페이지 오류 없음', pageErrors.length === 0, pageErrors.slice(0, 3));
   console.log(`  (차단한 외부 요청 호스트: ${[...blocked].join(', ') || '없음'})`);
+} catch (e) {
+  console.log('ERROR', e.message.split('\n')[0], '| page errors:', JSON.stringify(pageErrors.slice(0, 5)));
+  fail++;
 } finally {
   await browser.close();
   await vite.close();

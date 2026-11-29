@@ -38,6 +38,8 @@ export interface FinderPrefs {
   /** 검색 모드 — 'app' = 앱 데이터베이스(기본, AI 호출 없음), 'web' = Gemini 웹 검색(사용자가 고를 때만) */
   mode?: 'app' | 'web';
   tab?: 'technique' | 'combo';
+  /** 사용자 평점을 순위에 반영 (기본 켬) — both tabs */
+  ratings?: boolean;
 }
 
 function read<T>(key: string, fallback: T): T {

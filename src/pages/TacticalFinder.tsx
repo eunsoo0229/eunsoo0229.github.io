@@ -8,6 +8,7 @@ import { CATEGORY_WANTS, DIFFICULTY_LABEL } from '../lib/tacticalFinder/lexicon'
 import { searchLibrary, type LibrarySearchResult } from '../lib/tacticalFinder/libraryFinder';
 import { DEFAULT_FILTERS, findTactics, findTacticsWithAi } from '../lib/tacticalFinder/recommend';
 import { webSearch, type WebSearchResult, type WebTab } from '../lib/tacticalFinder/webSearch';
+import { fetchSummaries, getSummary, ratingsVersion } from '../lib/ratings/service';
 import { tacticalStore, useTacticalStore } from '../lib/tacticalFinder/store';
 import { techniqueIndex } from '../lib/tacticalFinder/techniqueIndex';
 import type { DifficultyPref, Filters, FinderResult, QuickCategory, Recommendation, RecKind } from '../lib/tacticalFinder/types';
@@ -60,7 +61,8 @@ export default function TacticalFinder() {
   const view = params.get('view') === 'saved' ? 'saved' : params.get('view') === 'history' ? 'history' : 'search';
   const prefs = useMemo(() => tacticalStore.prefs(), []);
   const [text, setText] = useState(params.get('q') ?? '');
-  const [filters, setFilters] = useState<Filters>({ ...DEFAULT_FILTERS, personal: prefs.personal });
+  const [filters, setFilters] = useState<Filters>({ ...DEFAULT_FILTERS, personal: prefs.personal, ratings: prefs.ratings !== false });
+  const comboRun = useRef(0);
   const [ai, setAi] = useState(prefs.ai);
   const [result, setResult] = useState<FinderResult | null>(null);
   const [aiBusy, setAiBusy] = useState(false);
@@ -100,7 +102,7 @@ export default function TacticalFinder() {
       .finally(() => id === webRun.current[t] && setWebBusy((b) => ({ ...b, [t]: false })));
   }
 
-  function runCombo(query: string) {
+  function runCombo(query: string, ratingsOn = filters.ratings !== false) {
     const q = query.trim();
     if (!q) {
       setError('찾고 싶은 셋업·콤보의 목적을 입력해 주세요. 예) 더블렉을 위한 셋업');
@@ -109,7 +111,16 @@ export default function TacticalFinder() {
     setError(null);
     if (mode === 'web') return runWeb('combo', q);
     try {
-      setComboResult(searchLibrary(q));
+      const useRatings = ratingsOn;
+      const r = searchLibrary(q, { ratings: useRatings ? getSummary : undefined });
+      setComboResult(r);
+      // then the users' ratings of these items, and the same search ranked with them
+      const id = ++comboRun.current;
+      const v0 = ratingsVersion();
+      if (useRatings && r.ratingTargets?.length)
+        void fetchSummaries(r.ratingTargets).then(() => {
+          if (id === comboRun.current && ratingsVersion() !== v0) setComboResult(searchLibrary(q, { ratings: getSummary }));
+        });
     } catch (e) {
       setError(`검색 중 오류가 났습니다: ${e instanceof Error ? e.message : String(e)}`);
     }
@@ -127,12 +138,21 @@ export default function TacticalFinder() {
     const id = ++runId.current;
     try {
       // the DB search answers at once; the AI refinement (if on) replaces it when it arrives
-      const r = findTactics(q, f, page);
+      const useRatings = f.ratings !== false;
+      const rOpts = () => (useRatings ? { ratings: getSummary, ratingsVersion: ratingsVersion() } : {});
+      const r = findTactics(q, f, page, rOpts());
       setResult(r);
+      // users' ratings of the top candidates arrive a moment later → the same search ranked with them (no AI call)
+      const v0 = ratingsVersion();
+      if (useRatings && !ai && r.ratingTargets?.length)
+        void fetchSummaries(r.ratingTargets).then(() => {
+          if (id === runId.current && ratingsVersion() !== v0) setResult(findTactics(q, f, page, rOpts()));
+        });
       if (page === 0) tacticalStore.addHistory(q || CATEGORY_WANTS[f.category!].label, f, r.techniques.length + r.setups.length + r.combos.length);
       if (ai && !r.analysis.safety.blocked && (q || f.category)) {
         setAiBusy(true);
-        findTacticsWithAi(q, f, page)
+        (useRatings && r.ratingTargets?.length ? fetchSummaries(r.ratingTargets) : Promise.resolve())
+          .then(() => findTacticsWithAi(q, f, page, useRatings ? { ratings: getSummary } : {}))
           .then((x) => id === runId.current && setResult(x))
           .catch((e) => id === runId.current && setResult({ ...r, notices: [...r.notices, { tone: 'warn', text: `AI 분석 오류: ${e instanceof Error ? e.message : String(e)} — 기술 DB 검색 결과만 표시합니다.` }] }))
           .finally(() => id === runId.current && setAiBusy(false));
@@ -153,6 +173,10 @@ export default function TacticalFinder() {
     const next = { ...filters, [k]: v };
     setFilters(next);
     if (k === 'personal') tacticalStore.setPrefs({ personal: v as boolean });
+    if (k === 'ratings') {
+      tacticalStore.setPrefs({ ratings: v as boolean });
+      if (comboResult) runCombo(comboText, v as boolean);
+    }
     if (result || k === 'category') run(text, next);
   }
 
@@ -252,7 +276,14 @@ export default function TacticalFinder() {
                 {error}
               </div>
             )}
-            {mode === 'app' && comboResult && <LibraryResults result={comboResult} />}
+            {mode === 'app' && comboResult && (
+              <>
+                <label className="tf-toggle tf-toggle--inline" title="같은 관련도 단계 안에서만 별점으로 순서를 조정합니다. 더 직접적인 단계보다 위로 올리지 않습니다.">
+                  <input type="checkbox" checked={filters.ratings !== false} onChange={(e) => setFilter('ratings', e.target.checked)} data-testid="tf-combo-ratings" /> 평점 반영 (같은 단계 안에서 순서 조정)
+                </label>
+                <LibraryResults result={comboResult} />
+              </>
+            )}
             {mode === 'web' && webBusy.combo && <WebLoading />}
             {mode === 'web' && !webBusy.combo && web.combo && <WebResults result={web.combo} />}
             {mode === 'web' && !webBusy.combo && !web.combo && <p className="tf-muted tf-small">웹 검색은 “웹 검색”을 누를 때만 실행됩니다 (Gemini 사용량 1회).</p>}
@@ -355,6 +386,9 @@ export default function TacticalFinder() {
               <label className="tf-toggle">
                 <input type="checkbox" checked={filters.personal} onChange={(e) => setFilter('personal', e.target.checked)} data-testid="tf-personal" /> 개인화 추천
               </label>
+              <label className="tf-toggle" title="다른 사용자들이 남긴 별점으로 순위를 조금(최대 ±8점) 조정합니다. 평가 수가 적으면 거의 움직이지 않습니다.">
+                <input type="checkbox" checked={filters.ratings !== false} onChange={(e) => setFilter('ratings', e.target.checked)} data-testid="tf-ratings" /> 평점 반영
+              </label>
               <label className="tf-toggle" title="설정한 AI 엔진(기본: 로컬 엔진)으로 입력을 한 번 더 분석하고 AI 조합 1개를 추가합니다. 꺼져 있으면 AI를 호출하지 않습니다.">
                 <input
                   type="checkbox"
@@ -422,6 +456,7 @@ export default function TacticalFinder() {
                   <span className="tf-muted" data-testid="tf-timing">
                     {result.cached ? '같은 검색 결과를 다시 사용' : `기술 DB 검색 ${result.elapsedMs}ms`}
                     {result.personalApplied.length > 0 && filters.personal ? ` · 개인화: ${result.personalApplied.join(', ')}` : filters.personal ? ' · 개인화 데이터 없음' : ' · 개인화 꺼짐'}
+                    {filters.ratings === false ? ' · 평점 반영 꺼짐' : result.ratingsApplied ? ` · 평점 반영: 카드 ${result.ratingsApplied}개` : ' · 평점 반영(평가된 카드 없음)'}
                   </span>
                   <div className="tf-foot__actions">
                     {result.page > 0 && (
