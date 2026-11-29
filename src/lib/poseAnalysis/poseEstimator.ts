@@ -18,7 +18,7 @@ const MODEL_PATH = './mediapipe/models/pose_landmarker_lite.task';
 async function createFromOptionsWithFallback(
   MpPoseLandmarker: typeof MpPoseLandmarkerType,
   vision: Awaited<ReturnType<typeof FilesetResolverType.forVisionTasks>>,
-  runningOptions: { runningMode: 'VIDEO' | 'IMAGE'; numPoses: number }
+  runningOptions: { runningMode: 'VIDEO' | 'IMAGE'; numPoses: number; minPoseDetectionConfidence?: number; minPosePresenceConfidence?: number }
 ): Promise<MpPoseLandmarkerType> {
   try {
     return await MpPoseLandmarker.createFromOptions(vision, {
@@ -82,12 +82,18 @@ export interface MultiPoseLandmarker {
   close(): void;
 }
 
-export async function createMultiPoseLandmarker(numPoses: number): Promise<MultiPoseLandmarker> {
+/**
+ * `sensitive`: lower detection/presence thresholds (default 0.5 → 0.3). Sparring clips are small, blurred and
+ * overlapping — at 0.5 the second fighter is usually dropped. Used for the crop pass (one person per crop, so a
+ * false positive is bounded by the box) and the no-Gemini fallback.
+ */
+export async function createMultiPoseLandmarker(numPoses: number, opts: { sensitive?: boolean } = {}): Promise<MultiPoseLandmarker> {
   const { FilesetResolver, PoseLandmarker: MpPoseLandmarker } = await import('@mediapipe/tasks-vision');
   const vision = await FilesetResolver.forVisionTasks(WASM_BASE);
   const landmarker = await createFromOptionsWithFallback(MpPoseLandmarker, vision, {
     runningMode: 'IMAGE',
     numPoses,
+    ...(opts.sensitive ? { minPoseDetectionConfidence: 0.3, minPosePresenceConfidence: 0.3 } : {}),
   });
 
   return {

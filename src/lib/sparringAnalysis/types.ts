@@ -92,7 +92,7 @@ export interface StyleComparisonResult {
   improvementAreas: string[];
 }
 
-export type AnalysisLimitationCode = 'low_resolution' | 'person_lost' | 'people_overlap' | 'short_clip' | 'single_person_detected';
+export type AnalysisLimitationCode = 'low_resolution' | 'person_lost' | 'people_overlap' | 'short_clip' | 'single_person_detected' | 'people_detection_local';
 
 export interface AnalysisLimitation {
   code: AnalysisLimitationCode;
@@ -338,6 +338,8 @@ export interface IdentificationSummary {
   excludedFrames: number;
   /** meFrames / observedFrames (null when attire couldn't be compared at all). */
   consistency: number | null;
+  /** How people were found in the sampled frames (Gemini boxes + per-person pose, or the on-device fallback). Absent on older sessions. */
+  peopleDetection?: import('./peopleSampler').PeopleSamplingReport;
 }
 
 export interface SparringSession {

@@ -5,11 +5,12 @@ import { getSparringVideo, resolvePlayableSrc } from '../lib/sparringVideo/servi
 import { SPARRING_SPORTS } from '../lib/sparringAnalysis/martialArtCriteria';
 import ArtIcon from '../components/ArtIcon';
 import { formatDuration, readVideoMeta, validateVideoFile, type VideoMeta } from '../lib/sparringAnalysis/videoMeta';
-import { createMultiPoseLandmarker } from '../lib/poseAnalysis/poseEstimator';
 import { ALL_LANDMARK_NAMES } from '../lib/poseAnalysis/landmarks';
 import { point } from '../lib/poseAnalysis/geometry';
 import type { PoseFrame } from '../lib/poseAnalysis/types';
-import { AnalysisCancelledError, buildSampleTimestamps, samplePosesFromVideo, seekTo } from '../lib/sparringAnalysis/frameSampler';
+import { AnalysisCancelledError, buildSampleTimestamps } from '../lib/sparringAnalysis/frameSampler';
+import { detectPeopleAt, samplePeopleFromVideo } from '../lib/sparringAnalysis/peopleSampler';
+import { boxTorso } from '../lib/sparringAnalysis/geminiPeople';
 import { centroidOf, trackSelectedPerson, trackOpponent, trackingLossRatio } from '../lib/sparringAnalysis/personTracker';
 import { computePostureSegments } from '../lib/sparringAnalysis/postureMetrics';
 import { detectMotionEvents } from '../lib/sparringAnalysis/motionEventDetector';
@@ -67,6 +68,8 @@ export default function SparringAnalysis() {
   const [attire, setAttire] = useState<SparringAttire>(() => ({ me: emptyAttire(), opponent: emptyAttire(), gi: null }));
   const [candidateColors, setCandidateColors] = useState<PersonColors[]>([]);
   const [stage, setStage] = useState<string>('');
+  /** How the people on the person-select screen were found — shown so a local fallback is never silent. */
+  const [detectNotice, setDetectNotice] = useState<{ detector: 'gemini' | 'local'; reason?: string } | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   // 촬영한 영상 → 분석: /sparring?video=<id> loads a recording from 스파링 영상 목록 into the SAME pipeline as an upload.
   const [searchParams] = useSearchParams();
@@ -138,6 +141,29 @@ export default function SparringAnalysis() {
     setStep('preview');
   }
 
+  // The person boxes are fractions of the PICTURE, but the <video> is letterboxed (width 100%, max-height 480px),
+  // so the overlay must cover only the displayed picture, not the whole element — otherwise every box is shifted.
+  const [overlayRect, setOverlayRect] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
+  useEffect(() => {
+    const v = videoRef.current;
+    if (step !== 'personSelect' || !v) return;
+    const update = () => {
+      const cw = v.clientWidth;
+      const ch = v.clientHeight;
+      const vw = v.videoWidth;
+      const vh = v.videoHeight;
+      if (!cw || !ch || !vw || !vh) return setOverlayRect(null);
+      const scale = Math.min(cw / vw, ch / vh);
+      const width = vw * scale;
+      const height = vh * scale;
+      setOverlayRect({ left: (cw - width) / 2, top: (ch - height) / 2, width, height });
+    };
+    update();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    ro?.observe(v);
+    return () => ro?.disconnect();
+  }, [step, candidates]);
+
   async function handleVideoLoaded() {
     const video = videoRef.current;
     if (!video || !videoFile) return;
@@ -162,33 +188,47 @@ export default function SparringAnalysis() {
     if (!video || !videoMeta) return;
     setStep('personLoading');
     setError(null);
-    const t = Math.min(videoMeta.durationSec / 2, Math.max(0, videoMeta.durationSec - 0.1));
+    // The scene the user moved the player to ("다른 장면 선택"), else the middle of the clip.
+    const max = Math.max(0, videoMeta.durationSec - 0.1);
+    const t = video.currentTime > 0.05 && video.currentTime < max ? video.currentTime : Math.min(videoMeta.durationSec / 2, max);
     try {
-      const landmarker = await createMultiPoseLandmarker(NUM_POSES);
-      await seekTo(video, t);
-      const poses = landmarker.detect(video);
-      landmarker.close();
+      const found = await detectPeopleAt(video, t, NUM_POSES);
+      setDetectNotice({ detector: found.detector, reason: found.fallbackReason });
       // Real pixel colours under each detected person at this frame (for the attire suggestion).
       const img = grabFrame(video);
 
       const list: PersonCandidate[] = [];
       const colors: PersonColors[] = [];
-      poses.forEach((pose, i) => {
-        const bbox = bboxOf(pose);
-        const centroid = centroidOf(pose);
-        if (bbox && centroid) {
-          list.push({ index: list.length, label: `사람 ${String.fromCharCode(65 + list.length)}`, centroid, bbox });
-          colors.push(img ? measurePersonColors(img, pose) : { top: null, bottom: null, gloves: null });
-        }
-      });
+      const noColors: PersonColors = { top: null, bottom: null, gloves: null };
+      const label = (desc?: string) => `사람 ${String.fromCharCode(65 + list.length)}${desc ? ` · ${desc}` : ''}`;
+      if (found.detector === 'gemini') {
+        // Gemini boxes are the people; the pose inside each (when found) gives the tracker its starting point.
+        found.boxes.forEach((box, i) => {
+          const pose = found.poses[i];
+          const centroid = (pose && centroidOf(pose)) || boxTorso(box);
+          list.push({ index: list.length, label: label(box.desc), centroid, bbox: { minX: box.minX, minY: box.minY, maxX: box.maxX, maxY: box.maxY } });
+          colors.push(img && pose ? measurePersonColors(img, pose) : noColors);
+        });
+      } else {
+        found.poses.forEach((pose) => {
+          if (!pose) return;
+          const bbox = bboxOf(pose);
+          const centroid = centroidOf(pose);
+          if (bbox && centroid) {
+            list.push({ index: list.length, label: label(), centroid, bbox });
+            colors.push(img ? measurePersonColors(img, pose) : noColors);
+          }
+        });
+      }
       setCandidateColors(colors);
 
       setReferenceTimestamp(t);
+      setCandidates(list);
+      setSelectedIndex(null);
       if (list.length === 0) {
         setStep('personNotFound');
         return;
       }
-      setCandidates(list);
       setStep('personSelect');
     } catch {
       setError('사람 감지 모듈을 불러오지 못했습니다. 앱을 다시 시작한 뒤 시도해주세요.');
@@ -217,7 +257,7 @@ export default function SparringAnalysis() {
     try {
       setStage('영상 프레임에서 사람·자세 찾는 중');
       const timestamps = buildSampleTimestamps(videoMeta.durationSec);
-      const samples = await samplePosesFromVideo(video, timestamps, NUM_POSES, (done, total) => setAnalyzeProgress({ done, total }), {
+      const { samples, report: peopleReport } = await samplePeopleFromVideo(video, timestamps, NUM_POSES, (done, total) => setAnalyzeProgress({ done, total }), {
         measureColors: attireUsed,
         signal: controller.signal,
       });
@@ -255,6 +295,7 @@ export default function SparringAnalysis() {
         unclearFrames: identity.filter((x) => x === 'unclear').length,
         excludedFrames: identity.filter((x) => x === 'opponent').length,
         consistency: observedIds.length ? Math.round((identity.filter((x) => x === 'me').length / observedIds.length) * 100) / 100 : null,
+        peopleDetection: peopleReport,
       };
       if (controller.signal.aborted) throw new AnalysisCancelledError();
       setStage('동작·자세 분석 중');
@@ -287,6 +328,9 @@ export default function SparringAnalysis() {
       const overallScores = computeOverallScores(postureSegments, motionEvents, usableCount, videoMeta.durationSec, sportProfile);
       const weakAreas = computeWeakAreas(overallScores, postureSegments, sportProfile);
       const limitations = detectLimitations({ width: videoMeta.width, height: videoMeta.height }, videoMeta.durationSec, lossRatio, maxPeopleAtOnce);
+      if (peopleReport.detector === 'local') {
+        limitations.push({ code: 'people_detection_local', message: `Gemini로 사람을 찾지 못해 기기 내 감지로 분석했습니다${peopleReport.fallbackReason ? ` (${peopleReport.fallbackReason})` : ''}. 두 사람이 붙어 있는 장면에서는 한 명만 잡힐 수 있습니다.` });
+      }
 
       // Best-effort AI stages — never throw, never block the pipeline. Gated
       // on 'overall'/'attackDefense' since these are the two scopes whose
@@ -587,7 +631,7 @@ export default function SparringAnalysis() {
             <div className="video-preview-frame">
               <video ref={videoRef} src={videoUrl} controls onLoadedMetadata={handleVideoLoaded} onError={handleVideoError} className="video-preview-el" />
               {step === 'personSelect' && (
-                <div className="person-picker-overlay">
+                <div className="person-picker-overlay" data-testid="person-picker-overlay" style={overlayRect ? { inset: 'auto', left: overlayRect.left, top: overlayRect.top, width: overlayRect.width, height: overlayRect.height } : undefined}>
                   {candidates.map((c) => (
                     <button
                       key={c.index}
@@ -641,7 +685,14 @@ export default function SparringAnalysis() {
               </div>
             )}
 
-            {step === 'personLoading' && <p className="video-status-message">사람을 감지하는 중… (로컬 처리, 잠시 걸릴 수 있습니다)</p>}
+            {step === 'personLoading' && <p className="video-status-message">사람을 찾는 중… (이 장면의 정지 이미지 1장을 Gemini로 보냅니다)</p>}
+            {detectNotice && (step === 'personSelect' || step === 'personNotFound') && (
+              <p className={detectNotice.detector === 'gemini' ? 'technique-row__sub' : 'ai-inline-warning'} data-testid="people-detector">
+                {detectNotice.detector === 'gemini'
+                  ? `Gemini가 이 장면에서 ${candidates.length}명을 찾았습니다.`
+                  : `Gemini를 쓰지 못해 기기 내 감지로 찾았습니다${detectNotice.reason ? ` — ${detectNotice.reason}` : ''}. 두 사람이 붙어 있으면 한 명만 잡힐 수 있습니다.`}
+              </p>
+            )}
 
             {step === 'personNotFound' && (
               <>
@@ -704,7 +755,15 @@ export default function SparringAnalysis() {
                       </p>
                     ))}
                 </div>
-                <p>영상에서 사람을 클릭하세요.</p>
+                <p>영상에서 사람을 클릭하거나 아래에서 고르세요.</p>
+                {/* Boxes of fighters who are tangled up overlap on the video — this row keeps every person pickable. */}
+                <div className="person-picker-list" data-testid="person-picker-list">
+                  {candidates.map((c) => (
+                    <button key={c.index} type="button" className={`btn btn-sm ${selectedIndex === c.index ? 'btn-primary' : 'btn-secondary'}`} aria-pressed={selectedIndex === c.index} onClick={() => setSelectedIndex(c.index)}>
+                      {c.label}
+                    </button>
+                  ))}
+                </div>
                 {selectedIndex !== null && <p>선택한 사람: {candidates[selectedIndex]?.label}</p>}
                 <div className="modal-actions modal-actions--start">
                   <button className="btn btn-secondary" onClick={handleDetectPeople}>
@@ -753,6 +812,7 @@ export default function SparringAnalysis() {
               영상을 프레임 단위로 살펴보며 지정하신 분이 맞는지 추적하고 있습니다. 영상 길이에 따라 시간이 걸릴 수
               있습니다.
             </p>
+            <p className="technique-row__sub">사람 찾기에는 영상에서 뽑은 정지 이미지를 Gemini로 보냅니다(영상 파일 자체는 보내지 않음). Gemini를 쓸 수 없으면 기기 내 감지로 대신합니다.</p>
             {stage && <p data-testid="analysis-stage">현재 단계: {stage}</p>}
             {analyzeProgress && (
               <div className="progress-track">

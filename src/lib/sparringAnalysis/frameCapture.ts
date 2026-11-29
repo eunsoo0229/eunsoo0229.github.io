@@ -17,11 +17,11 @@ function dataUrlToImagePart(dataUrl: string): AiImagePart | null {
 }
 
 /** Seeks the video to `timestampSec` and grabs one downscaled JPEG frame — null only if canvas 2D context is unavailable (never guesses a placeholder image). */
-export async function captureFrameAt(video: HTMLVideoElement, timestampSec: number): Promise<AiImagePart | null> {
+export async function captureFrameAt(video: HTMLVideoElement, timestampSec: number, maxWidth = FRAME_MAX_WIDTH): Promise<AiImagePart | null> {
   await seekTo(video, timestampSec);
   const vw = video.videoWidth || FRAME_MAX_WIDTH;
   const vh = video.videoHeight || Math.round(FRAME_MAX_WIDTH * 0.75);
-  const width = Math.min(FRAME_MAX_WIDTH, vw);
+  const width = Math.min(maxWidth, vw);
   const height = Math.max(1, Math.round(width * (vh / vw)));
   const canvas = document.createElement('canvas');
   canvas.width = width;

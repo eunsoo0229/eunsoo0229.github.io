@@ -2280,6 +2280,12 @@ textarea.select {
   border-color: var(--accent);
   background: rgba(226, 86, 76, 0.25);
 }
+.person-picker-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
 
 /* ---------- Technique graph (16단계) ---------- */
 .graph-svg {
