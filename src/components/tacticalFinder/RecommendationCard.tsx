@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../Icon';
 import Motion3dDemo from '../motion3d/Motion3dDemo';
+import { RatingBadge, ReviewToggle } from '../ratings/Ratings';
+import { ratingTarget } from '../../lib/ratings/service';
 import { createCombo } from '../../lib/combo/service';
 import { createTactic } from '../../lib/tactic/service';
 import { tacticalStore, useTacticalStore } from '../../lib/tacticalFinder/store';
@@ -43,6 +45,8 @@ export default function RecommendationCard({ rec, query }: { rec: Recommendation
   const multi = rec.steps.length > 1;
   const motionId = rec.techniqueId && rec.hasMotion3d ? rec.techniqueId : rec.steps.find((s) => s.techniqueId && rec.hasMotion3d)?.techniqueId ?? null;
   const allInDb = rec.steps.every((s) => s.inDb && s.techniqueId);
+  // technique → its id; combo/setup → the ordered step ids (only when every step is a real DB technique)
+  const target = rec.techniqueId && !multi ? ratingTarget('technique', [rec.techniqueId]) : allInDb ? ratingTarget(rec.kind, rec.steps.map((s) => s.techniqueId)) : null;
   const ids = rec.steps.map((s) => s.techniqueId).filter((x): x is string => !!x);
 
   function saveToLibrary() {
@@ -74,6 +78,7 @@ export default function RecommendationCard({ rec, query }: { rec: Recommendation
             ) : (
               rec.title
             )}
+            <RatingBadge target={target} />
           </h3>
           <div className="tf-card__origin">{rec.originLabel}</div>
         </div>
@@ -234,6 +239,7 @@ export default function RecommendationCard({ rec, query }: { rec: Recommendation
             <Icon name="plus" /> {rec.kind === 'setup' ? '내 전술 셋업에 저장' : '내 콤보 북에 저장'}
           </button>
         )}
+        <ReviewToggle target={target} title={rec.title} />
         <span className="tf-rate" role="group" aria-label="이 추천이 유용했나요?">
           <button type="button" className={`tf-btn tf-btn--icon${rating === true ? ' is-on' : ''}`} onClick={() => tacticalStore.rate(rec.key, query, true)} data-testid="tf-useful" aria-pressed={rating === true} title="유용해요">
             👍

@@ -6,11 +6,14 @@ import { TIER_LABEL, type LibraryHit } from '../../lib/tacticalFinder/libraryFin
 import { indexedById } from '../../lib/tacticalFinder/techniqueIndex';
 import type { WebItem } from '../../lib/tacticalFinder/webSearch';
 import { StepChip, detailHref } from './RecommendationCard';
+import { RatingBadge, ReviewToggle } from '../ratings/Ratings';
+import { ratingTarget } from '../../lib/ratings/service';
 
 const SOURCE_LABEL: Record<LibraryHit['source'], string> = { 'my-combo': '내 콤보 북', 'my-tactic': '내 전술 셋업', 'curated-library': 'MARTIALDEX 라이브러리' };
 
 /** A saved combo / tactic (or a sourced library entry) found by the SETUP & COMBO FINDER — read only. */
 export function LibraryHitCard({ hit }: { hit: LibraryHit }) {
+  const target = ratingTarget(hit.kind, hit.steps.map((s) => s.techniqueId));
   const links =
     hit.source === 'my-combo' && hit.id
       ? [
@@ -29,7 +32,10 @@ export function LibraryHitCard({ hit }: { hit: LibraryHit }) {
             {hit.artLabel && <span className="tf-art">{hit.artLabel}</span>}
             {hit.difficulty && <span className="tf-tag">난이도 {hit.difficulty === 'basic' ? '초급' : hit.difficulty === 'intermediate' ? '중급' : hit.difficulty === 'advanced' ? '고급' : hit.difficulty}</span>}
           </div>
-          <h3 className="tf-card__title">{hit.title}</h3>
+          <h3 className="tf-card__title">
+            {hit.title}
+            <RatingBadge target={target} />
+          </h3>
           <div className="tf-card__origin">{SOURCE_LABEL[hit.source]}</div>
         </div>
         <div className="tf-tier" data-testid="tf-tier" title="입력한 목적과의 관련도 — 저장된 내용에서 찾은 근거로 계산합니다. 성공률이 아닙니다.">
@@ -76,15 +82,14 @@ export function LibraryHitCard({ hit }: { hit: LibraryHit }) {
             ))}
         </div>
       )}
-      {links.length > 0 && (
-        <div className="tf-actions">
-          {links.map((l) => (
-            <Link key={l.to} to={l.to} className="tf-btn" data-testid="tf-hit-link">
-              {l.label}
-            </Link>
-          ))}
-        </div>
-      )}
+      <div className="tf-actions">
+        {links.map((l) => (
+          <Link key={l.to} to={l.to} className="tf-btn" data-testid="tf-hit-link">
+            {l.label}
+          </Link>
+        ))}
+        <ReviewToggle target={target} title={hit.title} />
+      </div>
     </article>
   );
 }
@@ -99,6 +104,7 @@ export function WebItemCard({ item, query }: { item: WebItem; query: string }) {
   const ids = item.steps.map((s) => s.techniqueId);
   const savable = item.kind !== 'technique' && ids.length >= 2 && ids.every(Boolean);
   const single = item.kind === 'technique' ? item.steps[0]?.techniqueId ?? null : null;
+  const target = item.kind === 'technique' ? (single ? ratingTarget('technique', [single]) : null) : ratingTarget(item.kind, ids);
   function save(target: 'combo' | 'tactic') {
     const techniqueIds = ids as string[];
     const src = item.sources.filter((s) => s.grounded).map((s) => s.url);
@@ -119,7 +125,10 @@ export function WebItemCard({ item, query }: { item: WebItem; query: string }) {
               {VERIFY_LABEL[item.verification]}
             </span>
           </div>
-          <h3 className="tf-card__title">{single && art ? <Link to={detailHref({ techniqueId: single, martialArt: art })!}>{item.name}</Link> : item.name}</h3>
+          <h3 className="tf-card__title">
+            {single && art ? <Link to={detailHref({ techniqueId: single, martialArt: art })!}>{item.name}</Link> : item.name}
+            <RatingBadge target={target} />
+          </h3>
           <div className="tf-card__origin">웹 검색 (Gemini · Google 검색)</div>
         </div>
       </header>
@@ -187,6 +196,12 @@ export function WebItemCard({ item, query }: { item: WebItem; query: string }) {
               {msg}
             </span>
           )}
+          <ReviewToggle target={target} title={item.name} />
+        </div>
+      )}
+      {item.kind === 'technique' && target && (
+        <div className="tf-actions">
+          <ReviewToggle target={target} title={item.name} />
         </div>
       )}
     </article>

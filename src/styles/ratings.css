@@ -1,0 +1,156 @@
+/* 기술·콤보·셋업 별점·리뷰 — used inside TACTICAL FINDER cards (navy/cyan tokens come from .tf-page; the fallbacks
+   keep it readable anywhere else). */
+.rt-badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  margin-left: 8px;
+  font-size: 0.72em;
+  font-weight: 700;
+  color: #f5c451;
+  white-space: nowrap;
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+.rt-badge__count {
+  font-weight: 400;
+  color: var(--tf-muted, #8d9bb0);
+}
+.rt-panel-wrap {
+  flex-basis: 100%;
+}
+.rt-panel {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--tf-line, rgba(120, 190, 255, 0.14));
+  border-radius: 10px;
+  background: var(--tf-panel, #111824);
+}
+.rt-form {
+  display: grid;
+  gap: 8px;
+}
+.rt-form__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 600;
+}
+.rt-form__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.rt-form__actions {
+  display: inline-flex;
+  gap: 6px;
+}
+.rt-textarea {
+  font: inherit;
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--tf-text, #e8eef7);
+  background: var(--tf-panel-2, #162031);
+  border: 1px solid var(--tf-line, rgba(120, 190, 255, 0.14));
+  border-radius: 8px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+.rt-textarea:focus {
+  outline: 2px solid var(--tf-cyan, #4fd1e8);
+  outline-offset: 1px;
+}
+.rt-stars {
+  display: inline-flex;
+  gap: 2px;
+  color: rgba(255, 255, 255, 0.22);
+  line-height: 1;
+}
+.rt-stars .is-on {
+  color: #f5c451;
+}
+.rt-stars--sm {
+  font-size: 13px;
+}
+.rt-stars--md {
+  font-size: 22px;
+}
+.rt-stars--input button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 2px;
+  cursor: pointer;
+  min-width: 32px;
+  min-height: 32px;
+}
+.rt-stars--input button.is-on {
+  color: #f5c451;
+}
+.rt-stars--input button:focus-visible {
+  outline: 2px solid var(--tf-cyan, #4fd1e8);
+  border-radius: 4px;
+}
+.rt-list {
+  display: grid;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.rt-review {
+  display: grid;
+  gap: 4px;
+  padding: 8px 0;
+  border-top: 1px solid var(--tf-line, rgba(120, 190, 255, 0.14));
+}
+.rt-review header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.rt-review p {
+  margin: 0;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rt-mine {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--tf-cyan, #4fd1e8);
+  color: var(--tf-cyan, #4fd1e8);
+}
+.rt-muted {
+  color: var(--tf-muted, #8d9bb0);
+  margin: 0;
+}
+.rt-small {
+  font-size: 12px;
+}
+.rt-msg {
+  margin: 0;
+  font-size: 13px;
+}
+.rt-msg--ok {
+  color: var(--tf-cyan, #4fd1e8);
+}
+.rt-msg--warn {
+  color: var(--tf-warn, #e0a458);
+}
+.rt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

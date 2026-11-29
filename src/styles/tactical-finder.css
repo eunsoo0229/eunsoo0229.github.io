@@ -290,6 +290,8 @@
   background: linear-gradient(180deg, var(--tf-panel-2), var(--tf-panel));
   display: grid;
   gap: 10px;
+  /* cards in one row share a height; keep the content at the top instead of spreading it across the extra space */
+  align-content: start;
   transition: transform 200ms var(--mx-ease, ease), border-color 200ms;
   min-width: 0;
 }
