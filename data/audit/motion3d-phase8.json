@@ -1,0 +1,450 @@
+{
+ "generatedBy": "scripts/motion3d/phase8_report.py (Phase 8: 킥 10종 + 러닝 더 파이프 + 수플렉스)",
+ "clips": {
+  "kickboxing-high-kick-m2m-v1": {
+   "techniqueIds": [
+    "kickboxing__high-kick"
+   ],
+   "title": "하이킥 (오소독스, 오른발 머리 높이 라운드킥)",
+   "variant": "오소독스",
+   "file": "public/motion3d/anims/kickboxing-high-kick-m2m-v1.glb",
+   "durationSec": 2.4,
+   "frames": 72,
+   "phases": [
+    "준비·앞발 피벗 0.00–0.63s",
+    "실행: 골반 완전 회전·머리 높이 타격 0.63–1.33s",
+    "회수·발 내리기 1.33–1.90s",
+    "가드 복귀 1.90–2.40s"
+   ],
+   "review": "data/audit/motion3d-kickboxing-high-kick-m2m-v1-duo-review.json",
+   "reviewImage": "data/audit/motion3d-phase8/kickboxing-high-kick-m2m-v1.png",
+   "reviewStats": {
+    "lowestSkinM": -0.0006,
+    "plantedSlideMaxM": 0.0,
+    "plantedSlideTotalM": 0.0,
+    "pelvisStepMaxM": 0.0269,
+    "selfContactMax": {
+     "A": 0
+    },
+    "bodyPenetrationMax": 0,
+    "gripContactMax": 0
+   },
+   "knownIssues": [
+    "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+    "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨"
+   ],
+   "art": "킥복싱",
+   "selectionReason": "라운드킥 머리 높이 — 지지발을 가장 많이 돌리고 몸이 킥 반대쪽으로 기울어지는 선을 여러 각도에서 확인"
+  },
+  "kickboxing-low-kick-m2m-v1": {
+   "techniqueIds": [
+    "kickboxing__low-kick"
+   ],
+   "title": "로우킥 (오소독스, 오른발 정강이로 허벅지 바깥)",
+   "variant": "오소독스",
+   "file": "public/motion3d/anims/kickboxing-low-kick-m2m-v1.glb",
+   "durationSec": 2.4,
+   "frames": 72,
+   "phases": [
+    "준비·앞발 피벗 0.00–0.63s",
+    "실행: 골반 회전·정강이로 내려 찍기 0.63–1.33s",
+    "회수·발 내리기 1.33–1.90s",
+    "가드 복귀 1.90–2.40s"
+   ],
+   "review": "data/audit/motion3d-kickboxing-low-kick-m2m-v1-duo-review.json",
+   "reviewImage": "data/audit/motion3d-phase8/kickboxing-low-kick-m2m-v1.png",
+   "reviewStats": {
+    "lowestSkinM": -0.0006,
+    "plantedSlideMaxM": 0.0,
+    "plantedSlideTotalM": 0.0,
+    "pelvisStepMaxM": 0.0269,
+    "selfContactMax": {
+     "A": 0
+    },
+    "bodyPenetrationMax": 0,
+    "gripContactMax": 0
+   },
+   "knownIssues": [
+    "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+    "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨"
+   ],
+   "art": "킥복싱",
+   "selectionReason": "정강이를 비스듬히 내려 찍는 로우킥 — 바디킥보다 짧은 회전, 무릎이 약간 굽은 타격"
+  },
+  "muaythai-lead-middle-kick-m2m-v1": {
+   "techniqueIds": [
+    "muay-thai__lead-round-kick"
+   ],
+   "title": "앞발 미들킥 (몸통) — 스위치 킥 (오소독스, 왼발)",
+   "variant": "미들 (몸통)",
+   "file": "public/motion3d/anims/muaythai-lead-middle-kick-m2m-v1.glb",
+   "durationSec": 3.2,
+   "frames": 96,
+   "phases": [
+    "스위치 스텝 (발 바꾸기) 0.00–1.03s",
+    "실행: 골반 회전·정강이 타격 1.03–1.73s",
+    "회수·사우스포 가드 1.73–2.80s",
+    "스위치 복귀 2.80–3.20s"
+   ],
+   "review": "data/audit/motion3d-muaythai-lead-middle-kick-m2m-v1-duo-review.json",
+   "reviewImage": "data/audit/motion3d-phase8/muaythai-lead-middle-kick-m2m-v1.png",
+   "reviewStats": {
+    "lowestSkinM": -0.0006,
+    "plantedSlideMaxM": 0.0,
+    "plantedSlideTotalM": 0.0,
+    "pelvisStepMaxM": 0.0269,
+    "selfContactMax": {
+     "A": 0
+    },
+    "bodyPenetrationMax": 0,
+    "gripContactMax": 0
+   },
+   "knownIssues": [
+    "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+    "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨"
+   ],
+   "art": "무에타이",
+   "selectionReason": "앞발 미들킥을 스위치 킥으로 — 발 바꾸기(작은 홉) 후 반대발 라운드킥"
+  },
+  "muaythai-lead-high-kick-m2m-v1": {
+   "techniqueIds": [
+    "muay-thai__lead-round-kick"
+   ],
+   "title": "앞발 하이킥 (머리) — 스위치 킥 (오소독스, 왼발)",
+   "variant": "하이 (머리)",
+   "file": "public/motion3d/anims/muaythai-lead-high-kick-m2m-v1.glb",
+   "durationSec": 3.2,
+   "frames": 96,
+   "phases": [
+    "스위치 스텝 (발 바꾸기) 0.00–1.03s",
+    "실행: 골반 회전·정강이 타격 1.03–1.73s",
+    "회수·사우스포 가드 1.73–2.80s",
+    "스위치 복귀 2.80–3.20s"
+   ],
+   "review": "data/audit/motion3d-muaythai-lead-high-kick-m2m-v1-duo-review.json",
+   "reviewImage": "data/audit/motion3d-phase8/muaythai-lead-high-kick-m2m-v1.png",
+   "reviewStats": {
+    "lowestSkinM": -0.0006,
+    "plantedSlideMaxM": 0.0,
+    "plantedSlideTotalM": 0.0,
+    "pelvisStepMaxM": 0.0269,
+    "selfContactMax": {
+     "A": 0
+    },
+    "bodyPenetrationMax": 0,
+    "gripContactMax": 0
+   },
+   "knownIssues": [
+    "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+    "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨"
+   ],
+   "art": "무에타이",
+   "selectionReason": "앞발 하이킥(스위치) — 미들과 같은 기술, 머리 높이 변형"
+  },
+  "muaythai-lead-low-kick-m2m-v1": {
+   "techniqueIds": [
+    "muay-thai__lead-low-kick"
+   ],
+   "title": "앞발 로우킥 (오소독스, 왼발로 허벅지 안쪽)",
+   "variant": "오소독스",
+   "file": "public/motion3d/anims/muaythai-lead-low-kick-m2m-v1.glb",
+   "durationSec": 1.8667,
+   "frames": 56,
+   "phases": [
+    "준비·체중 뒤로 0.00–0.50s",
+    "실행: 무릎 안으로·정강이 타격 0.50–1.00s",
+    "회수·발 내리기 1.00–1.33s",
+    "가드 복귀 1.33–1.87s"
+   ],
+   "review": "data/audit/motion3d-muaythai-lead-low-kick-m2m-v1-duo-review.json",
+   "reviewImage": "data/audit/motion3d-phase8/muaythai-lead-low-kick-m2m-v1.png",
+   "reviewStats": {
+    "lowestSkinM": -0.0006,
+    "plantedSlideMaxM": 0.0,
+    "plantedSlideTotalM": 0.0,
+    "pelvisStepMaxM": 0.015,
+    "selfContactMax": {
+     "A": 0
+    },
+    "bodyPenetrationMax": 0,
+    "gripContactMax": 0
+   },
+   "knownIssues": [
+    "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+    "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨"
+   ],
+   "art": "무에타이",
+   "selectionReason": "스위치 없이 체중을 뒤로 빼고 앞다리 정강이로 허벅지 안쪽"
+  },
+  "taekwondo-lead-hook-kick-m2m-v1": {
+   "techniqueIds": [
+    "taekwondo__후려차기"
+   ],
+   "title": "앞발 훅킥 (후려차기, 오소독스, 왼발 뒤꿈치)",
+   "variant": "오소독스",
+   "file": "public/motion3d/anims/taekwondo-lead-hook-kick-m2m-v1.glb",
+   "durationSec": 2.4,
+   "frames": 72,
+   "phases": [
+    "준비·뒷발 피벗(옆으로 서기) 0.00–0.60s",
+    "실행: 뻗었다가 뒤꿈치로 후려치기 0.60–1.33s",
+    "회수·발 내리기 1.33–1.80s",
+    "가드 복귀 1.80–2.40s"
+   ],
+   "review": "data/audit/motion3d-taekwondo-lead-hook-kick-m2m-v1-duo-review.json",
+   "reviewImage": "data/audit/motion3d-phase8/taekwondo-lead-hook-kick-m2m-v1.png",
+   "reviewStats": {
+    "lowestSkinM": -0.0006,
+    "plantedSlideMaxM": 0.0085,
+    "plantedSlideTotalM": 0.017,
+    "pelvisStepMaxM": 0.0108,
+    "selfContactMax": {
+     "A": 0
+    },
+    "bodyPenetrationMax": 0,
+    "gripContactMax": 0
+   },
+   "knownIssues": [
+    "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+    "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨",
+    "발이 딛거나 떼는 순간 발볼 이동 키당 최대 0.9 cm (클립 전체 1.7 cm)"
+   ],
+   "art": "태권도 (후려차기)",
+   "selectionReason": "앞발 훅킥 — 옆으로 서서 목표 바깥으로 뻗은 뒤 뒤꿈치로 당겨 치는 궤적"
+  },
+  "kickboxing-spinning-back-kick-m2m-v1": {
+   "techniqueIds": [
+    "kickboxing__spinning-back-kick"
+   ],
+   "title": "스피닝 백킥 (오소독스, 오른발 뒤꿈치 몸통)",
+   "variant": "오소독스",
+   "file": "public/motion3d/anims/kickboxing-spinning-back-kick-m2m-v1.glb",
+   "durationSec": 2.8,
+   "frames": 84,
+   "phases": [
+    "준비·회전: 앞발 가로질러 딛기, 어깨 너머로 보기 0.00–0.73s",
+    "실행: 무릎 접기·뒤꿈치 직선 뒤차기 0.73–1.40s",
+    "회수: 무릎 접기·되돌아 회전·착지 1.40–2.07s",
+    "가드 복귀: 앞발·뒷발 제자리로 2.07–2.80s"
+   ],
+   "review": "data/audit/motion3d-kickboxing-spinning-back-kick-m2m-v1-duo-review.json",
+   "reviewImage": "data/audit/motion3d-phase8/kickboxing-spinning-back-kick-m2m-v1.png",
+   "reviewStats": {
+    "lowestSkinM": -0.0006,
+    "plantedSlideMaxM": 0.0,
+    "plantedSlideTotalM": 0.0,
+    "pelvisStepMaxM": 0.1071,
+    "selfContactMax": {
+     "A": 23
+    },
+    "bodyPenetrationMax": 0,
+    "gripContactMax": 0
+   },
+   "knownIssues": [
+    "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+    "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨",
+    "자기 몸 부위 접촉(인접하지 않은 부위) 최대 A 23 삼각형 쌍 — 회전·전환 중 팔·허벅지가 스치는 순간 (data/audit 검수 JSON 키별 기록)"
+   ],
+   "art": "킥복싱 (무에타이 스피닝 백킥과 병합)",
+   "selectionReason": "앞발 가로 딛기 → 회전 → 어깨 너머로 보기 → 뒤꿈치 직선 — 영상 한 각도로는 회전 순서가 안 보임"
+  },
+  "kickboxing-spinning-hook-kick-m2m-v1": {
+   "techniqueIds": [
+    "kickboxing__wheel-kick"
+   ],
+   "title": "스피닝 훅킥 (뒤후려차기, 오소독스, 오른발 뒤꿈치)",
+   "variant": "오소독스",
+   "file": "public/motion3d/anims/kickboxing-spinning-hook-kick-m2m-v1.glb",
+   "durationSec": 2.6667,
+   "frames": 80,
+   "phases": [
+    "준비·회전: 앞발 피벗, 어깨 너머로 보기 0.00–0.67s",
+    "실행: 다리 펴서 머리 높이로 휘두르기 0.67–1.33s",
+    "회수: 회전 마무리·착지 1.33–1.93s",
+    "가드 복귀: 앞발·뒷발 제자리로 1.93–2.67s"
+   ],
+   "review": "data/audit/motion3d-kickboxing-spinning-hook-kick-m2m-v1-duo-review.json",
+   "reviewImage": "data/audit/motion3d-phase8/kickboxing-spinning-hook-kick-m2m-v1.png",
+   "reviewStats": {
+    "lowestSkinM": -0.0006,
+    "plantedSlideMaxM": 0.0,
+    "plantedSlideTotalM": 0.0,
+    "pelvisStepMaxM": 0.0981,
+    "selfContactMax": {
+     "A": 30
+    },
+    "bodyPenetrationMax": 0,
+    "gripContactMax": 0
+   },
+   "knownIssues": [
+    "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+    "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨",
+    "자기 몸 부위 접촉(인접하지 않은 부위) 최대 A 30 삼각형 쌍 — 회전·전환 중 팔·허벅지가 스치는 순간 (data/audit 검수 JSON 키별 기록)"
+   ],
+   "art": "킥복싱 (휠 킥)",
+   "selectionReason": "한 바퀴 회전하며 편 다리가 머리 높이로 지나가는 궤적"
+  },
+  "kickboxing-brazilian-kick-m2m-v1": {
+   "techniqueIds": [
+    "kickboxing__question-mark-kick"
+   ],
+   "title": "브라질리언 킥 (퀘스천 마크 킥, 오소독스, 오른발)",
+   "variant": "오소독스",
+   "file": "public/motion3d/anims/kickboxing-brazilian-kick-m2m-v1.glb",
+   "durationSec": 2.4,
+   "frames": 72,
+   "phases": [
+    "준비: 로우·미들킥처럼 무릎 들기 0.00–0.73s",
+    "실행: 지지발 더 돌리기·무릎 높이·위에서 내려 차기 0.73–1.40s",
+    "회수·발 내리기 1.40–1.90s",
+    "가드 복귀 1.90–2.40s"
+   ],
+   "review": "data/audit/motion3d-kickboxing-brazilian-kick-m2m-v1-duo-review.json",
+   "reviewImage": "data/audit/motion3d-phase8/kickboxing-brazilian-kick-m2m-v1.png",
+   "reviewStats": {
+    "lowestSkinM": -0.0006,
+    "plantedSlideMaxM": 0.0137,
+    "plantedSlideTotalM": 0.014,
+    "pelvisStepMaxM": 0.0312,
+    "selfContactMax": {
+     "A": 0
+    },
+    "bodyPenetrationMax": 0,
+    "gripContactMax": 0
+   },
+   "knownIssues": [
+    "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+    "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨",
+    "발이 딛거나 떼는 순간 발볼 이동 키당 최대 1.4 cm (클립 전체 1.4 cm)"
+   ],
+   "art": "킥복싱 (무에타이 퀘스천 마크 킥과 병합)",
+   "selectionReason": "로우·미들처럼 시작해 지지발을 더 돌리고 위에서 내려 차는 물음표 궤적"
+  },
+  "mma-oblique-kick-m2m-v1": {
+   "techniqueIds": [
+    "mixed-martial-arts__oblique-kick"
+   ],
+   "title": "오블리크 킥 (오소독스, 왼발바닥으로 상대 앞무릎)",
+   "variant": "오소독스",
+   "file": "public/motion3d/anims/mma-oblique-kick-m2m-v1.glb",
+   "durationSec": 1.8,
+   "frames": 54,
+   "phases": [
+    "준비·체중 뒤로 0.00–0.47s",
+    "실행: 무릎 들기·발바닥으로 밀어 밟기 0.47–0.93s",
+    "회수·발 내리기 0.93–1.33s",
+    "가드 복귀 1.33–1.80s"
+   ],
+   "review": "data/audit/motion3d-mma-oblique-kick-m2m-v1-duo-review.json",
+   "reviewImage": "data/audit/motion3d-phase8/mma-oblique-kick-m2m-v1.png",
+   "reviewStats": {
+    "lowestSkinM": -0.0006,
+    "plantedSlideMaxM": 0.0,
+    "plantedSlideTotalM": 0.0,
+    "pelvisStepMaxM": 0.0369,
+    "selfContactMax": {
+     "A": 0
+    },
+    "bodyPenetrationMax": 0,
+    "gripContactMax": 0
+   },
+   "knownIssues": [
+    "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+    "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨"
+   ],
+   "art": "MMA (공유 라이브러리 기술)",
+   "selectionReason": "앞발 발바닥으로 상대 앞무릎 라인을 밀어 밟는 거리 조절 킥 — 휘두르는 킥과 다른 밀기 동작"
+  },
+  "wrestling-running-the-pipe-m2m-v1": {
+   "techniqueIds": [
+    "wrestling__running-the-pipe"
+   ],
+   "title": "러닝 더 파이프 (싱글렉 마무리, 2인 시연)",
+   "variant": "2인 시연",
+   "file": "public/motion3d/anims/wrestling-running-the-pipe-m2m-v1.glb",
+   "durationSec": 4.0,
+   "frames": 120,
+   "phases": [
+    "준비·레벨 체인지 0.00–0.73s",
+    "진입: 머리 안쪽·무릎 뒤 깍지 0.73–1.20s",
+    "다리 확보: 가슴을 다리에 붙여 들기 1.20–1.73s",
+    "파이프 돌기: 안쪽 발 앞으로·바깥 발 뒤로·코너 돌기 1.73–2.80s",
+    "마무리: 무릎 대고 다리 컨트롤 2.80–4.00s"
+   ],
+   "review": "data/audit/motion3d-wrestling-running-the-pipe-m2m-v1-duo-review.json",
+   "reviewImage": "data/audit/motion3d-phase8/wrestling-running-the-pipe-m2m-v1.png",
+   "reviewStats": {
+    "lowestSkinM": 0.0008,
+    "plantedSlideMaxM": 0.0181,
+    "plantedSlideTotalM": 0.027,
+    "pelvisStepMaxM": 0.0803,
+    "selfContactMax": {
+     "A": 0,
+     "B": 0
+    },
+    "bodyPenetrationMax": 437,
+    "gripContactMax": 1059
+   },
+   "knownIssues": [
+    "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+    "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨",
+    "발이 딛거나 떼는 순간 발볼 이동 키당 최대 1.8 cm (클립 전체 2.7 cm)",
+    "2인 밀착 부위 겹침 최대 437 삼각형 쌍, 손 접촉 최대 1059 — 분절형 마네킹 한계 (잡은 손가락이 상대 표면에 묻힘)",
+    "상대가 공중에 뜨거나 넘어지는 구간은 동작을 단순화·감속한 시범 — 실제 훈련은 코치 지도와 매트 위에서"
+   ],
+   "art": "레슬링 (주짓수와 병합)",
+   "selectionReason": "싱글렉 마무리 — 안쪽 발 앞으로·바깥 발 뒤로 코너를 도는 발 순서 (던지기가 아님)",
+   "coaching": "공개 코칭 자료(싱글렉 마무리 — Bloody Elbow 'Running the Pipe', Coaches Insider, BJJ Fanatics 루스탐 치예프 싱글렉 마무리, Blackbelt Whitehat 싱글렉)의 공통 원리: 머리 안쪽·가슴과 다리 사이 공간 없음, 안쪽 발 앞으로·바깥 발 뒤로 코너 돌기, 옆으로 던지는 동작이 아님",
+   "safety": {
+    "headToPartnerTorsoMinM": 0.244,
+    "partnerPelvisAtEndM": 0.182
+   }
+  },
+  "wrestling-suplex-m2m-v1": {
+   "techniqueIds": [
+    "wrestling__suplex"
+   ],
+   "title": "수플렉스 (뒤 바디록 → 옆으로 넘기기, 2인 안전 시연)",
+   "variant": "2인 안전 시연",
+   "file": "public/motion3d/anims/wrestling-suplex-m2m-v1.glb",
+   "durationSec": 4.0,
+   "frames": 120,
+   "phases": [
+    "바디 록: 허리 깍지 0.00–0.47s",
+    "골반 넣기: 상대 골반 아래로 0.47–1.00s",
+    "들기: 다리·골반으로 들어 올리기 1.00–1.47s",
+    "아치·회전: 어깨 너머로 보며 옆으로 1.47–2.13s",
+    "착지·상위 포지션 2.13–4.00s"
+   ],
+   "review": "data/audit/motion3d-wrestling-suplex-m2m-v1-duo-review.json",
+   "reviewImage": "data/audit/motion3d-phase8/wrestling-suplex-m2m-v1.png",
+   "reviewStats": {
+    "lowestSkinM": 0.0008,
+    "plantedSlideMaxM": 0.0135,
+    "plantedSlideTotalM": 0.186,
+    "pelvisStepMaxM": 0.0884,
+    "selfContactMax": {
+     "A": 413,
+     "B": 627
+    },
+    "bodyPenetrationMax": 858,
+    "gripContactMax": 1666
+   },
+   "knownIssues": [
+    "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+    "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨",
+    "발이 딛거나 떼는 순간 발볼 이동 키당 최대 1.4 cm (클립 전체 18.6 cm)",
+    "자기 몸 부위 접촉(인접하지 않은 부위) 최대 A 413, B 627 삼각형 쌍 — 회전·전환 중 팔·허벅지가 스치는 순간 (data/audit 검수 JSON 키별 기록)",
+    "2인 밀착 부위 겹침 최대 858 삼각형 쌍, 손 접촉 최대 1666 — 분절형 마네킹 한계 (잡은 손가락이 상대 표면에 묻힘)",
+    "상대가 공중에 뜨거나 넘어지는 구간은 동작을 단순화·감속한 시범 — 실제 훈련은 코치 지도와 매트 위에서"
+   ],
+   "art": "레슬링",
+   "selectionReason": "뒤 바디록 수플렉스 — 골반 넣기·들기·아치와 회전, 옆으로 넘겨 등·어깨로 착지 (안전 시범)",
+   "coaching": "공개 코칭 자료(Evolve MMA 'The Beginner's Guide To The Suplex', Breaking Muscle 'The Suplex', Black Belt Wiki)의 공통 원리: 단단한 바디 록, 상대 골반 아래로 내 골반, 다리·골반으로 들기, 어깨 너머로 보며 아치·회전, 중간에 멈추지 않기",
+   "safety": {
+    "headToPartnerTorsoMinM": 0.048,
+    "partnerPelvisAtEndM": 0.212
+   }
+  }
+ }
+}

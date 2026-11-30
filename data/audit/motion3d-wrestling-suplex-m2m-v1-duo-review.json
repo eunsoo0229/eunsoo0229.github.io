@@ -1,0 +1,7972 @@
+{
+ "blend": "wrestling-suplex-m2m-v1.blend",
+ "keys": [
+  {
+   "key": 0,
+   "interBodyPairs": {
+    "A.hand~B.torso": 52,
+    "A.arm~B.torso": 209
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 211,
+     "forearm_r~chest": 38
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0012,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.17,
+      0.0701,
+      0.0152
+     ],
+     "r": [
+      -0.17,
+      0.1301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 52,
+   "bodyPenetration": 209
+  },
+  {
+   "key": 1,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 93,
+    "A.hand~B.torso": 55,
+    "A.arm~B.torso": 188
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 211,
+     "forearm_r~chest": 38
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0012,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.17,
+      0.0701,
+      0.0152
+     ],
+     "r": [
+      -0.17,
+      0.1301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 148,
+   "bodyPenetration": 188,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 2,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 121,
+    "A.hand~B.torso": 57,
+    "A.arm~B.torso": 197
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 211,
+     "forearm_r~chest": 38
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0012,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.17,
+      0.0701,
+      0.0152
+     ],
+     "r": [
+      -0.17,
+      0.1301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 178,
+   "bodyPenetration": 197,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 3,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 121,
+    "A.hand~B.torso": 57,
+    "A.arm~B.torso": 197
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 211,
+     "forearm_r~chest": 38
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0012,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.17,
+      0.0701,
+      0.0152
+     ],
+     "r": [
+      -0.17,
+      0.1301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 178,
+   "bodyPenetration": 197,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 4,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 121,
+    "A.hand~B.torso": 57,
+    "A.arm~B.torso": 197
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 211,
+     "forearm_r~chest": 38
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0012,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.17,
+      0.0701,
+      0.0152
+     ],
+     "r": [
+      -0.17,
+      0.1301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 178,
+   "bodyPenetration": 197,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 5,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 121,
+    "A.hand~B.torso": 57,
+    "A.arm~B.torso": 197
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 211,
+     "forearm_r~chest": 38
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0012,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.17,
+      0.0701,
+      0.0152
+     ],
+     "r": [
+      -0.17,
+      0.1301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 178,
+   "bodyPenetration": 197,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 6,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 121,
+    "A.hand~B.torso": 57,
+    "A.arm~B.torso": 197
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 211,
+     "forearm_r~chest": 38
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0012,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.17,
+      0.0701,
+      0.0152
+     ],
+     "r": [
+      -0.17,
+      0.1301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 178,
+   "bodyPenetration": 197,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 7,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 121,
+    "A.hand~B.torso": 57,
+    "A.arm~B.torso": 197
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 211,
+     "forearm_r~chest": 38
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0012,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.17,
+      0.0701,
+      0.0152
+     ],
+     "r": [
+      -0.17,
+      0.1301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 178,
+   "bodyPenetration": 197,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 8,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 121,
+    "A.hand~B.torso": 57,
+    "A.arm~B.torso": 197
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 211,
+     "forearm_r~chest": 38
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0012,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.17,
+      0.0701,
+      0.0152
+     ],
+     "r": [
+      -0.17,
+      0.1301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 178,
+   "bodyPenetration": 197,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 9,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 121,
+    "A.hand~B.torso": 57,
+    "A.arm~B.torso": 197
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 211,
+     "forearm_r~chest": 38
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0012,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.17,
+      0.0701,
+      0.0152
+     ],
+     "r": [
+      -0.17,
+      0.1301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 178,
+   "bodyPenetration": 197,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 10,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 121,
+    "A.hand~B.torso": 57,
+    "A.arm~B.torso": 197
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 211,
+     "forearm_r~chest": 38
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0012,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.17,
+      0.0701,
+      0.0152
+     ],
+     "r": [
+      -0.17,
+      0.1301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 178,
+   "bodyPenetration": 197,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 11,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 121,
+    "A.hand~B.torso": 57,
+    "A.arm~B.torso": 197
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 211,
+     "forearm_r~chest": 38
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0012,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.17,
+      0.0701,
+      0.0152
+     ],
+     "r": [
+      -0.17,
+      0.1301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 178,
+   "bodyPenetration": 197,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 12,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 121,
+    "A.hand~B.torso": 57,
+    "A.arm~B.torso": 197
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 211,
+     "forearm_r~chest": 38
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0012,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.17,
+      0.0701,
+      0.0152
+     ],
+     "r": [
+      -0.17,
+      0.1301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 178,
+   "bodyPenetration": 197,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 13,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 51,
+    "A.hand~B.torso": 50,
+    "A.arm~B.torso": 199,
+    "A.head~B.head": 9,
+    "A.head~B.torso": 20
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 67,
+     "forearm_r~chest": 257
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0012,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0115,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.17,
+      0.0566,
+      0.0291
+     ],
+     "r": [
+      -0.1713,
+      0.1257,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 101,
+   "bodyPenetration": 228,
+   "plantedSlideM": {
+    "A.l": 0.0135,
+    "A.r": 0.0046,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 14,
+   "interBodyPairs": {
+    "A.arm~B.torso": 238,
+    "A.hand~B.torso": 22,
+    "A.head~B.head": 22,
+    "A.head~B.torso": 35
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_r~chest": 67
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0277,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.1699,
+      0.0247,
+      0.0633
+     ],
+     "r": [
+      -0.1745,
+      0.1151,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 22,
+   "bodyPenetration": 295,
+   "plantedSlideM": {
+    "A.r": 0.0111,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 15,
+   "interBodyPairs": {
+    "A.arm~B.torso": 229,
+    "A.hand~B.hand": 97,
+    "A.head~B.head": 32,
+    "A.head~B.torso": 42
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0277,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.17,
+      -0.006,
+      0.0981
+     ],
+     "r": [
+      -0.1777,
+      0.1045,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 97,
+   "bodyPenetration": 303,
+   "plantedSlideM": {
+    "A.r": 0.0111,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 16,
+   "interBodyPairs": {
+    "A.arm~B.torso": 218,
+    "A.hand~B.hand": 291,
+    "A.head~B.head": 41,
+    "A.head~B.torso": 51
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0115,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.17,
+      -0.0183,
+      0.1126
+     ],
+     "r": [
+      -0.179,
+      0.1001,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 291,
+   "bodyPenetration": 310,
+   "plantedSlideM": {
+    "A.r": 0.0046,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 17,
+   "interBodyPairs": {
+    "A.arm~B.torso": 228,
+    "A.hand~B.torso": 5,
+    "A.hand~B.hand": 487,
+    "A.head~B.head": 45,
+    "A.head~B.torso": 54
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0115,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.1583,
+      -0.0564,
+      0.1126
+     ],
+     "r": [
+      -0.1803,
+      0.0957,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 492,
+   "bodyPenetration": 327,
+   "plantedSlideM": {
+    "A.r": 0.0046,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 18,
+   "interBodyPairs": {
+    "A.thigh~B.leg": 30,
+    "A.leg~B.leg": 73,
+    "A.torso~B.torso": 98,
+    "A.arm~B.torso": 189,
+    "A.arm~B.thigh": 31,
+    "A.hand~B.torso": 8,
+    "A.hand~B.arm": 130,
+    "A.hand~B.hand": 437,
+    "A.head~B.head": 48,
+    "A.head~B.torso": 71
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0277,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.13,
+      -0.1483,
+      0.1126
+     ],
+     "r": [
+      -0.1835,
+      0.0851,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 575,
+   "bodyPenetration": 540,
+   "plantedSlideM": {
+    "A.r": 0.0111,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 19,
+   "interBodyPairs": {
+    "A.thigh~B.leg": 35,
+    "A.thigh~B.thigh": 12,
+    "A.leg~B.leg": 153,
+    "A.torso~B.torso": 170,
+    "A.arm~B.torso": 152,
+    "A.arm~B.thigh": 46,
+    "A.hand~B.torso": 18,
+    "A.hand~B.arm": 303,
+    "A.hand~B.hand": 204,
+    "A.head~B.torso": 83,
+    "A.head~B.head": 47
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0277,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.1017,
+      -0.2403,
+      0.1126
+     ],
+     "r": [
+      -0.1867,
+      0.0745,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 525,
+   "bodyPenetration": 698,
+   "plantedSlideM": {
+    "A.r": 0.0111,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 20,
+   "interBodyPairs": {
+    "A.leg~B.leg": 170,
+    "A.thigh~B.leg": 27,
+    "A.thigh~B.thigh": 24,
+    "A.torso~B.torso": 182,
+    "A.arm~B.torso": 150,
+    "A.arm~B.thigh": 41,
+    "A.hand~B.torso": 16,
+    "A.hand~B.arm": 172,
+    "A.hand~B.hand": 59,
+    "A.head~B.torso": 90,
+    "A.head~B.head": 47
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0115,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.09,
+      -0.2783,
+      0.1126
+     ],
+     "r": [
+      -0.188,
+      0.0701,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 247,
+   "bodyPenetration": 731,
+   "plantedSlideM": {
+    "A.r": 0.0046,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 21,
+   "interBodyPairs": {
+    "A.leg~B.leg": 167,
+    "A.thigh~B.thigh": 22,
+    "A.thigh~B.leg": 33,
+    "A.torso~B.torso": 179,
+    "A.arm~B.torso": 147,
+    "A.arm~B.thigh": 41,
+    "A.hand~B.torso": 25,
+    "A.hand~B.arm": 98,
+    "A.hand~B.hand": 23,
+    "A.head~B.torso": 90,
+    "A.head~B.head": 43
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0131,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.0825,
+      -0.2919,
+      0.099
+     ],
+     "r": [
+      -0.1895,
+      0.0651,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 146,
+   "bodyPenetration": 722,
+   "plantedSlideM": {
+    "A.r": 0.0052,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 22,
+   "interBodyPairs": {
+    "A.torso~B.thigh": 12,
+    "A.torso~B.torso": 172,
+    "A.arm~B.thigh": 50,
+    "A.arm~B.torso": 136,
+    "A.thigh~B.thigh": 23,
+    "A.thigh~B.leg": 40,
+    "A.leg~B.leg": 172,
+    "A.hand~B.torso": 23,
+    "A.head~B.torso": 85,
+    "A.head~B.head": 37
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0262,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.0675,
+      -0.3188,
+      0.0722
+     ],
+     "r": [
+      -0.1925,
+      0.0551,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 23,
+   "bodyPenetration": 727,
+   "plantedSlideM": {
+    "A.r": 0.0104,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 23,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 55,
+    "A.arm~B.torso": 131,
+    "A.torso~B.thigh": 21,
+    "A.torso~B.torso": 171,
+    "A.thigh~B.thigh": 24,
+    "A.thigh~B.leg": 60,
+    "A.leg~B.leg": 180,
+    "A.hand~B.torso": 21,
+    "A.head~B.torso": 83,
+    "A.head~B.head": 29
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0131,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.06,
+      -0.3322,
+      0.0589
+     ],
+     "r": [
+      -0.194,
+      0.0501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 21,
+   "bodyPenetration": 754,
+   "plantedSlideM": {
+    "A.r": 0.0052,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 24,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 71,
+    "A.arm~B.torso": 117,
+    "A.torso~B.thigh": 44,
+    "A.thigh~B.leg": 66,
+    "A.thigh~B.thigh": 10,
+    "A.torso~B.torso": 160,
+    "A.leg~B.leg": 160,
+    "A.hand~B.torso": 21,
+    "A.head~B.torso": 87,
+    "A.head~B.head": 28
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0065,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0131,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.06,
+      -0.2756,
+      0.0363
+     ],
+     "r": [
+      -0.1922,
+      -0.0024,
+      0.0462
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 21,
+   "bodyPenetration": 743,
+   "plantedSlideM": {
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 25,
+   "interBodyPairs": {
+    "A.torso~B.thigh": 81,
+    "A.torso~B.torso": 168,
+    "A.arm~B.torso": 117,
+    "A.arm~B.thigh": 82,
+    "A.thigh~B.leg": 71,
+    "A.leg~B.leg": 124,
+    "A.hand~B.torso": 21,
+    "A.head~B.torso": 94,
+    "A.head~B.head": 21
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0131,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.062,
+      -0.2179,
+      0.0152
+     ],
+     "r": [
+      -0.19,
+      -0.0522,
+      0.0789
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 21,
+   "bodyPenetration": 758,
+   "plantedSlideM": {
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 26,
+   "interBodyPairs": {
+    "A.torso~B.thigh": 84,
+    "A.torso~B.torso": 155,
+    "A.arm~B.thigh": 82,
+    "A.arm~B.torso": 121,
+    "A.thigh~B.leg": 80,
+    "A.leg~B.leg": 129,
+    "A.hand~B.torso": 21,
+    "A.head~B.torso": 94,
+    "A.head~B.head": 23
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0025,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.0609,
+      -0.221,
+      0.0152
+     ],
+     "r": [
+      -0.191,
+      -0.0449,
+      0.0725
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 21,
+   "bodyPenetration": 768,
+   "plantedSlideM": {
+    "A.l": 0.0033,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 27,
+   "interBodyPairs": {
+    "A.torso~B.thigh": 93,
+    "A.torso~B.torso": 152,
+    "A.arm~B.torso": 125,
+    "A.arm~B.thigh": 84,
+    "A.thigh~B.leg": 75,
+    "A.leg~B.leg": 139,
+    "A.hand~B.torso": 26,
+    "A.head~B.torso": 90,
+    "A.head~B.head": 23
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0065,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.0579,
+      -0.229,
+      0.0152
+     ],
+     "r": [
+      -0.1937,
+      -0.0252,
+      0.056
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 26,
+   "bodyPenetration": 781,
+   "plantedSlideM": {
+    "A.l": 0.0085,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 28,
+   "interBodyPairs": {
+    "A.torso~B.thigh": 93,
+    "A.torso~B.torso": 156,
+    "A.arm~B.torso": 123,
+    "A.arm~B.thigh": 81,
+    "A.thigh~B.thigh": 5,
+    "A.thigh~B.leg": 64,
+    "A.leg~B.leg": 132,
+    "A.hand~B.torso": 27,
+    "A.head~B.torso": 97,
+    "A.head~B.head": 12
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0081,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.0541,
+      -0.2388,
+      0.0152
+     ],
+     "r": [
+      -0.1968,
+      0.0002,
+      0.0363
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 27,
+   "bodyPenetration": 763,
+   "plantedSlideM": {
+    "A.l": 0.0105,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 29,
+   "interBodyPairs": {
+    "A.torso~B.thigh": 100,
+    "A.torso~B.torso": 160,
+    "A.arm~B.torso": 123,
+    "A.arm~B.thigh": 78,
+    "A.thigh~B.thigh": 8,
+    "A.thigh~B.leg": 63,
+    "A.leg~B.leg": 126,
+    "A.hand~B.torso": 31,
+    "A.head~B.torso": 98,
+    "A.head~B.head": 10
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0065,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.0511,
+      -0.2468,
+      0.0152
+     ],
+     "r": [
+      -0.1992,
+      0.0217,
+      0.0209
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 31,
+   "bodyPenetration": 766,
+   "plantedSlideM": {
+    "A.l": 0.0085,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 30,
+   "interBodyPairs": {
+    "A.torso~B.thigh": 102,
+    "A.torso~B.torso": 161,
+    "A.arm~B.thigh": 78,
+    "A.arm~B.torso": 122,
+    "A.thigh~B.thigh": 8,
+    "A.thigh~B.leg": 63,
+    "A.leg~B.leg": 132,
+    "A.hand~B.torso": 31,
+    "A.head~B.torso": 104,
+    "A.head~B.head": 8
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0008
+   },
+   "pelvisStepM": {
+    "A": 0.0025,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.2,
+      0.0301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3899,
+      0.0152
+     ],
+     "r": [
+      -0.15,
+      -0.3899,
+      0.0152
+     ]
+    }
+   },
+   "gripContact": 31,
+   "bodyPenetration": 778,
+   "plantedSlideM": {
+    "A.l": 0.0033,
+    "A.r": 0.0084,
+    "B.l": 0.0,
+    "B.r": 0.0
+   }
+  },
+  {
+   "key": 31,
+   "interBodyPairs": {
+    "A.torso~B.thigh": 102,
+    "A.torso~B.torso": 157,
+    "A.arm~B.torso": 123,
+    "A.arm~B.thigh": 78,
+    "A.thigh~B.thigh": 8,
+    "A.thigh~B.leg": 71,
+    "A.leg~B.leg": 130,
+    "A.hand~B.torso": 27,
+    "A.head~B.torso": 99,
+    "A.head~B.head": 10
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0053
+   },
+   "pelvisStepM": {
+    "A": 0.0056,
+    "B": 0.0065
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.2,
+      0.0301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.391,
+      0.02
+     ],
+     "r": [
+      -0.15,
+      -0.391,
+      0.02
+     ]
+    }
+   },
+   "gripContact": 27,
+   "bodyPenetration": 778,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0,
+    "B.l": 0.0011,
+    "B.r": 0.0011
+   }
+  },
+  {
+   "key": 32,
+   "interBodyPairs": {
+    "A.torso~B.thigh": 105,
+    "A.torso~B.torso": 152,
+    "A.arm~B.torso": 121,
+    "A.arm~B.thigh": 81,
+    "A.thigh~B.thigh": 9,
+    "A.thigh~B.leg": 75,
+    "A.leg~B.leg": 116,
+    "A.hand~B.torso": 27,
+    "A.head~B.head": 12,
+    "A.head~B.torso": 97
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0185
+   },
+   "pelvisStepM": {
+    "A": 0.0165,
+    "B": 0.0191
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.2,
+      0.0301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.15,
+      -0.3941,
+      0.0341
+     ],
+     "r": [
+      -0.15,
+      -0.3941,
+      0.0341
+     ]
+    }
+   },
+   "gripContact": 27,
+   "bodyPenetration": 768,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0,
+    "B.l": 0.0031,
+    "B.r": 0.0031
+   }
+  },
+  {
+   "key": 33,
+   "interBodyPairs": {
+    "A.torso~B.torso": 152,
+    "A.torso~B.thigh": 101,
+    "A.arm~B.torso": 123,
+    "A.arm~B.thigh": 91,
+    "A.thigh~B.thigh": 11,
+    "A.thigh~B.leg": 86,
+    "A.leg~B.leg": 89,
+    "A.head~B.torso": 94,
+    "A.hand~B.torso": 21,
+    "A.head~B.head": 20
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0393
+   },
+   "pelvisStepM": {
+    "A": 0.0262,
+    "B": 0.0305
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.2,
+      0.0301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.1499,
+      -0.3991,
+      0.0566
+     ],
+     "r": [
+      -0.1499,
+      -0.3991,
+      0.0566
+     ]
+    }
+   },
+   "gripContact": 21,
+   "bodyPenetration": 767,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 34,
+   "interBodyPairs": {
+    "A.torso~B.thigh": 93,
+    "A.torso~B.torso": 153,
+    "A.arm~B.thigh": 99,
+    "A.arm~B.torso": 119,
+    "A.thigh~B.leg": 93,
+    "A.leg~B.leg": 99,
+    "A.head~B.torso": 94,
+    "A.hand~B.torso": 16,
+    "A.head~B.head": 24
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.0915
+   },
+   "pelvisStepM": {
+    "A": 0.0342,
+    "B": 0.0397
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.2,
+      0.0301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.1485,
+      -0.4092,
+      0.1118
+     ],
+     "r": [
+      -0.1485,
+      -0.4092,
+      0.1118
+     ]
+    }
+   },
+   "gripContact": 16,
+   "bodyPenetration": 774,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 35,
+   "interBodyPairs": {
+    "A.torso~B.thigh": 81,
+    "A.arm~B.torso": 152,
+    "A.arm~B.thigh": 95,
+    "A.torso~B.torso": 155,
+    "A.thigh~B.leg": 107,
+    "A.leg~B.leg": 98,
+    "A.hand~B.torso": 4,
+    "A.head~B.torso": 88,
+    "A.head~B.head": 25
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.1453
+   },
+   "pelvisStepM": {
+    "A": 0.0398,
+    "B": 0.0462
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.2,
+      0.0301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.1474,
+      -0.419,
+      0.1693
+     ],
+     "r": [
+      -0.1474,
+      -0.419,
+      0.1693
+     ]
+    }
+   },
+   "gripContact": 4,
+   "bodyPenetration": 801,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 36,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 92,
+    "A.arm~B.torso": 155,
+    "A.torso~B.thigh": 76,
+    "A.torso~B.torso": 149,
+    "A.thigh~B.leg": 86,
+    "A.leg~B.leg": 111,
+    "A.head~B.torso": 81,
+    "A.head~B.head": 19
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.1917
+   },
+   "pelvisStepM": {
+    "A": 0.0427,
+    "B": 0.0496
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.2,
+      0.0301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.1469,
+      -0.4275,
+      0.2197
+     ],
+     "r": [
+      -0.1469,
+      -0.4275,
+      0.2197
+     ]
+    }
+   },
+   "gripContact": 0,
+   "bodyPenetration": 769,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 37,
+   "interBodyPairs": {
+    "A.arm~B.torso": 143,
+    "A.arm~B.thigh": 103,
+    "A.torso~B.thigh": 89,
+    "A.torso~B.torso": 138,
+    "A.thigh~B.leg": 77,
+    "A.leg~B.leg": 98,
+    "A.head~B.torso": 76,
+    "A.head~B.head": 12
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.2261
+   },
+   "pelvisStepM": {
+    "A": 0.0427,
+    "B": 0.0496
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.2,
+      0.0301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.147,
+      -0.4345,
+      0.2579
+     ],
+     "r": [
+      -0.147,
+      -0.4345,
+      0.2579
+     ]
+    }
+   },
+   "gripContact": 0,
+   "bodyPenetration": 736,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 38,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 113,
+    "A.arm~B.torso": 151,
+    "A.torso~B.thigh": 128,
+    "A.torso~B.torso": 132,
+    "A.thigh~B.leg": 84,
+    "A.leg~B.leg": 84,
+    "A.head~B.torso": 70
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.2473
+   },
+   "pelvisStepM": {
+    "A": 0.0398,
+    "B": 0.0462
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.2,
+      0.0301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.1476,
+      -0.4403,
+      0.2825
+     ],
+     "r": [
+      -0.1476,
+      -0.4403,
+      0.2825
+     ]
+    }
+   },
+   "gripContact": 0,
+   "bodyPenetration": 762,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 39,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 118,
+    "A.arm~B.torso": 158,
+    "A.torso~B.thigh": 158,
+    "A.torso~B.torso": 127,
+    "A.thigh~B.thigh": 83,
+    "A.thigh~B.leg": 98,
+    "A.leg~B.leg": 58,
+    "A.head~B.torso": 58
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_r~chest": 232
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.2568
+   },
+   "pelvisStepM": {
+    "A": 0.0342,
+    "B": 0.0397
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.1972,
+      0.0199,
+      0.0352
+     ]
+    },
+    "B": {
+     "l": [
+      0.1484,
+      -0.4451,
+      0.295
+     ],
+     "r": [
+      -0.1484,
+      -0.4451,
+      0.295
+     ]
+    }
+   },
+   "gripContact": 0,
+   "bodyPenetration": 858,
+   "plantedSlideM": {
+    "A.l": 0.0
+   }
+  },
+  {
+   "key": 40,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 104,
+    "A.arm~B.torso": 165,
+    "A.torso~B.torso": 120,
+    "A.torso~B.thigh": 189,
+    "A.thigh~B.thigh": 84,
+    "A.thigh~B.leg": 100,
+    "A.leg~B.leg": 29,
+    "A.head~B.torso": 47
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 85,
+     "forearm_r~chest": 213
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.2747
+   },
+   "pelvisStepM": {
+    "A": 0.0262,
+    "B": 0.0305
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.194,
+      0.0082,
+      0.059
+     ]
+    },
+    "B": {
+     "l": [
+      0.148,
+      -0.4488,
+      0.3156
+     ],
+     "r": [
+      -0.148,
+      -0.4488,
+      0.3156
+     ]
+    }
+   },
+   "gripContact": 0,
+   "bodyPenetration": 838,
+   "plantedSlideM": {
+    "A.l": 0.0
+   }
+  },
+  {
+   "key": 41,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 97,
+    "A.arm~B.torso": 166,
+    "A.torso~B.torso": 99,
+    "A.torso~B.thigh": 189,
+    "A.thigh~B.thigh": 88,
+    "A.thigh~B.leg": 113,
+    "A.leg~B.leg": 15,
+    "A.head~B.torso": 40
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 218,
+     "forearm_r~chest": 204
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.2927
+   },
+   "pelvisStepM": {
+    "A": 0.0165,
+    "B": 0.0191
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.1922,
+      0.0011,
+      0.0741
+     ]
+    },
+    "B": {
+     "l": [
+      0.1473,
+      -0.4509,
+      0.3353
+     ],
+     "r": [
+      -0.1473,
+      -0.4509,
+      0.3353
+     ]
+    }
+   },
+   "gripContact": 0,
+   "bodyPenetration": 807,
+   "plantedSlideM": {
+    "A.l": 0.0
+   }
+  },
+  {
+   "key": 42,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 96,
+    "A.arm~B.torso": 166,
+    "A.torso~B.torso": 100,
+    "A.torso~B.thigh": 191,
+    "A.thigh~B.thigh": 88,
+    "A.thigh~B.leg": 101,
+    "A.leg~B.leg": 12,
+    "A.head~B.torso": 33
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 147,
+     "forearm_r~chest": 111
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.2976
+   },
+   "pelvisStepM": {
+    "A": 0.0056,
+    "B": 0.0065
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.1915,
+      -0.0013,
+      0.0793
+     ]
+    },
+    "B": {
+     "l": [
+      0.147,
+      -0.4516,
+      0.342
+     ],
+     "r": [
+      -0.147,
+      -0.4516,
+      0.342
+     ]
+    }
+   },
+   "gripContact": 0,
+   "bodyPenetration": 787,
+   "plantedSlideM": {
+    "A.l": 0.0
+   }
+  },
+  {
+   "key": 43,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 96,
+    "A.arm~B.torso": 166,
+    "A.torso~B.torso": 100,
+    "A.torso~B.thigh": 191,
+    "A.thigh~B.thigh": 88,
+    "A.thigh~B.leg": 101,
+    "A.leg~B.leg": 12,
+    "A.head~B.torso": 33
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 147,
+     "forearm_r~chest": 111
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.2976
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.1915,
+      -0.0013,
+      0.0793
+     ]
+    },
+    "B": {
+     "l": [
+      0.147,
+      -0.4516,
+      0.342
+     ],
+     "r": [
+      -0.147,
+      -0.4516,
+      0.342
+     ]
+    }
+   },
+   "gripContact": 0,
+   "bodyPenetration": 787,
+   "plantedSlideM": {
+    "A.l": 0.0
+   }
+  },
+  {
+   "key": 44,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 96,
+    "A.arm~B.torso": 166,
+    "A.torso~B.torso": 100,
+    "A.torso~B.thigh": 191,
+    "A.thigh~B.thigh": 88,
+    "A.thigh~B.leg": 101,
+    "A.leg~B.leg": 12,
+    "A.head~B.torso": 33
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 147,
+     "forearm_r~chest": 111
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.2976
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.1915,
+      -0.0013,
+      0.0793
+     ]
+    },
+    "B": {
+     "l": [
+      0.147,
+      -0.4516,
+      0.342
+     ],
+     "r": [
+      -0.147,
+      -0.4516,
+      0.342
+     ]
+    }
+   },
+   "gripContact": 0,
+   "bodyPenetration": 787,
+   "plantedSlideM": {
+    "A.l": 0.0
+   }
+  },
+  {
+   "key": 45,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 96,
+    "A.arm~B.torso": 166,
+    "A.torso~B.torso": 100,
+    "A.torso~B.thigh": 191,
+    "A.thigh~B.thigh": 88,
+    "A.thigh~B.leg": 101,
+    "A.leg~B.leg": 12,
+    "A.head~B.torso": 33
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 147,
+     "forearm_r~chest": 111
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.2976
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.1915,
+      -0.0013,
+      0.0793
+     ]
+    },
+    "B": {
+     "l": [
+      0.147,
+      -0.4516,
+      0.342
+     ],
+     "r": [
+      -0.147,
+      -0.4516,
+      0.342
+     ]
+    }
+   },
+   "gripContact": 0,
+   "bodyPenetration": 787,
+   "plantedSlideM": {
+    "A.l": 0.0
+   }
+  },
+  {
+   "key": 46,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 96,
+    "A.arm~B.torso": 166,
+    "A.torso~B.torso": 100,
+    "A.torso~B.thigh": 191,
+    "A.thigh~B.thigh": 88,
+    "A.thigh~B.leg": 101,
+    "A.leg~B.leg": 12,
+    "A.head~B.torso": 33
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 147,
+     "forearm_r~chest": 111
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.2976
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.1915,
+      -0.0013,
+      0.0793
+     ]
+    },
+    "B": {
+     "l": [
+      0.147,
+      -0.4516,
+      0.342
+     ],
+     "r": [
+      -0.147,
+      -0.4516,
+      0.342
+     ]
+    }
+   },
+   "gripContact": 0,
+   "bodyPenetration": 787,
+   "plantedSlideM": {
+    "A.l": 0.0
+   }
+  },
+  {
+   "key": 47,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 95,
+    "A.arm~B.torso": 166,
+    "A.torso~B.torso": 104,
+    "A.torso~B.thigh": 195,
+    "A.thigh~B.thigh": 87,
+    "A.thigh~B.leg": 106,
+    "A.leg~B.leg": 17,
+    "A.head~B.torso": 49
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_l~chest": 229,
+     "forearm_r~chest": 57
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.2998
+   },
+   "pelvisStepM": {
+    "A": 0.0033,
+    "B": 0.0084
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.1922,
+      0.0006,
+      0.0756
+     ]
+    },
+    "B": {
+     "l": [
+      0.1435,
+      -0.4579,
+      0.3431
+     ],
+     "r": [
+      -0.1528,
+      -0.4579,
+      0.3439
+     ]
+    }
+   },
+   "gripContact": 0,
+   "bodyPenetration": 819,
+   "plantedSlideM": {
+    "A.l": 0.0
+   }
+  },
+  {
+   "key": 48,
+   "interBodyPairs": {
+    "A.torso~B.thigh": 148,
+    "A.arm~B.thigh": 106,
+    "A.arm~B.torso": 164,
+    "A.torso~B.torso": 119,
+    "A.thigh~B.thigh": 73,
+    "A.thigh~B.leg": 56,
+    "A.leg~B.leg": 17,
+    "A.head~B.torso": 55
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_r~chest": 44
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.331
+   },
+   "pelvisStepM": {
+    "A": 0.0096,
+    "B": 0.0245
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.194,
+      0.0061,
+      0.065
+     ]
+    },
+    "B": {
+     "l": [
+      0.1315,
+      -0.4773,
+      0.3752
+     ],
+     "r": [
+      -0.1683,
+      -0.4773,
+      0.3705
+     ]
+    }
+   },
+   "gripContact": 0,
+   "bodyPenetration": 738,
+   "plantedSlideM": {
+    "A.l": 0.0
+   }
+  },
+  {
+   "key": 49,
+   "interBodyPairs": {
+    "A.torso~B.thigh": 70,
+    "A.hand~B.thigh": 19,
+    "A.arm~B.torso": 157,
+    "A.arm~B.thigh": 116,
+    "A.torso~B.torso": 115,
+    "A.thigh~B.leg": 65,
+    "A.leg~B.leg": 25,
+    "A.head~B.torso": 78,
+    "A.head~B.arm": 59
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_r~chest": 34
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0013,
+    "B": 0.4142
+   },
+   "pelvisStepM": {
+    "A": 0.015,
+    "B": 0.0387
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.1964,
+      0.0144,
+      0.0484
+     ]
+    },
+    "B": {
+     "l": [
+      0.1098,
+      -0.5063,
+      0.4659
+     ],
+     "r": [
+      -0.1897,
+      -0.5063,
+      0.4555
+     ]
+    }
+   },
+   "gripContact": 19,
+   "bodyPenetration": 685,
+   "plantedSlideM": {
+    "A.l": 0.0
+   }
+  },
+  {
+   "key": 50,
+   "interBodyPairs": {
+    "A.torso~B.torso": 94,
+    "A.arm~B.torso": 153,
+    "A.arm~B.thigh": 98,
+    "A.hand~B.thigh": 269,
+    "A.torso~B.thigh": 60,
+    "A.thigh~B.leg": 70,
+    "A.head~B.arm": 87,
+    "A.head~B.torso": 29
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {
+     "forearm_r~chest": 61
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0014,
+    "B": 0.507
+   },
+   "pelvisStepM": {
+    "A": 0.0189,
+    "B": 0.0497
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.1989,
+      0.0245,
+      0.0275
+     ]
+    },
+    "B": {
+     "l": [
+      0.0821,
+      -0.5423,
+      0.5837
+     ],
+     "r": [
+      -0.2172,
+      -0.5424,
+      0.5662
+     ]
+    }
+   },
+   "gripContact": 269,
+   "bodyPenetration": 591,
+   "plantedSlideM": {
+    "A.l": 0.0
+   }
+  },
+  {
+   "key": 51,
+   "interBodyPairs": {
+    "A.torso~B.torso": 65,
+    "A.torso~B.thigh": 63,
+    "A.arm~B.torso": 169,
+    "A.arm~B.thigh": 125,
+    "A.hand~B.thigh": 410,
+    "A.head~B.arm": 90,
+    "A.head~B.hand": 50
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 28
+    },
+    "B": {
+     "forearm_r~chest": 39
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0015,
+    "B": 0.6131
+   },
+   "pelvisStepM": {
+    "A": 0.021,
+    "B": 0.0566
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.2,
+      0.0301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.0505,
+      -0.5815,
+      0.7197
+     ],
+     "r": [
+      -0.2486,
+      -0.5816,
+      0.6939
+     ]
+    }
+   },
+   "gripContact": 460,
+   "bodyPenetration": 512,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0057
+   }
+  },
+  {
+   "key": 52,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 115,
+    "A.torso~B.thigh": 33,
+    "A.arm~B.torso": 130,
+    "A.hand~B.thigh": 183,
+    "A.hand~B.torso": 43,
+    "A.head~B.arm": 93,
+    "A.head~B.hand": 23
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 596,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 51
+    },
+    "B": {
+     "forearm_r~chest": 31,
+     "forearm_l~forearm_r": 596
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0016,
+    "B": 0.7244
+   },
+   "pelvisStepM": {
+    "A": 0.021,
+    "B": 0.059
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.2,
+      0.0301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      0.0176,
+      -0.6195,
+      0.8623
+     ],
+     "r": [
+      -0.2814,
+      -0.6198,
+      0.828
+     ]
+    }
+   },
+   "gripContact": 249,
+   "bodyPenetration": 371,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 53,
+   "interBodyPairs": {
+    "A.arm~B.torso": 99,
+    "A.arm~B.thigh": 77,
+    "A.hand~B.thigh": 182,
+    "A.hand~B.torso": 345,
+    "A.head~B.arm": 76
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 116,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 53
+    },
+    "B": {
+     "forearm_r~chest": 26,
+     "forearm_l~forearm_r": 116
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0018,
+    "B": 0.8326
+   },
+   "pelvisStepM": {
+    "A": 0.0189,
+    "B": 0.0566
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.2,
+      0.0301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.0142,
+      -0.6532,
+      0.999
+     ],
+     "r": [
+      -0.3128,
+      -0.6536,
+      0.9566
+     ]
+    }
+   },
+   "gripContact": 527,
+   "bodyPenetration": 252,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 54,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 66,
+    "A.arm~B.torso": 21,
+    "A.hand~B.torso": 330,
+    "A.hand~B.thigh": 202,
+    "A.head~B.hand": 333,
+    "A.head~B.arm": 46
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 21,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 50
+    },
+    "B": {
+     "forearm_r~chest": 37,
+     "forearm_l~forearm_r": 21
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0019,
+    "B": 0.9285
+   },
+   "pelvisStepM": {
+    "A": 0.015,
+    "B": 0.0497
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.2,
+      0.0301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.0423,
+      -0.6807,
+      1.118
+     ],
+     "r": [
+      -0.3403,
+      -0.6812,
+      1.0685
+     ]
+    }
+   },
+   "gripContact": 865,
+   "bodyPenetration": 133,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 55,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 70,
+    "A.hand~B.torso": 207,
+    "A.hand~B.thigh": 453,
+    "A.head~B.hand": 307
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 50
+    },
+    "B": {
+     "forearm_r~chest": 36
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0019,
+    "B": 1.0037
+   },
+   "pelvisStepM": {
+    "A": 0.0096,
+    "B": 0.0387
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.2,
+      0.0301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.0644,
+      -0.701,
+      1.2097
+     ],
+     "r": [
+      -0.3617,
+      -0.7016,
+      1.1547
+     ]
+    }
+   },
+   "gripContact": 967,
+   "bodyPenetration": 70,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 56,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 22,
+    "A.hand~B.thigh": 635,
+    "A.hand~B.torso": 178,
+    "A.head~B.hand": 148
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 51
+    },
+    "B": {
+     "forearm_r~chest": 44
+    }
+   },
+   "lowestSkin": {
+    "A": 0.002,
+    "B": 1.0522
+   },
+   "pelvisStepM": {
+    "A": 0.0033,
+    "B": 0.0245
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.05,
+      -0.2499,
+      0.0152
+     ],
+     "r": [
+      -0.2,
+      0.0301,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.0784,
+      -0.7134,
+      1.2674
+     ],
+     "r": [
+      -0.3753,
+      -0.7141,
+      1.2089
+     ]
+    }
+   },
+   "gripContact": 961,
+   "bodyPenetration": 22,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 57,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 18,
+    "A.hand~B.thigh": 458,
+    "A.hand~B.torso": 400
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 50
+    },
+    "B": {
+     "forearm_r~chest": 41
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0124,
+    "B": 1.0551
+   },
+   "pelvisStepM": {
+    "A": 0.0146,
+    "B": 0.0084
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.0513,
+      -0.2568,
+      0.0264
+     ],
+     "r": [
+      -0.2039,
+      0.0246,
+      0.0266
+     ]
+    },
+    "B": {
+     "l": [
+      -0.0832,
+      -0.7176,
+      1.2871
+     ],
+     "r": [
+      -0.38,
+      -0.7183,
+      1.2274
+     ]
+    }
+   },
+   "gripContact": 858,
+   "bodyPenetration": 18,
+   "plantedSlideM": {
+    "A.l": 0.007,
+    "A.r": 0.0067
+   }
+  },
+  {
+   "key": 58,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 36,
+    "A.hand~B.thigh": 332,
+    "A.arm~B.torso": 30,
+    "A.hand~B.torso": 622
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 37,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 53,
+     "forearm_l~forearm_r": 37
+    },
+    "B": {
+     "forearm_r~chest": 41
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0394,
+    "B": 1.0474
+   },
+   "pelvisStepM": {
+    "A": 0.0383,
+    "B": 0.0082
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.0555,
+      -0.2734,
+      0.0573
+     ],
+     "r": [
+      -0.2137,
+      0.011,
+      0.0579
+     ]
+    },
+    "B": {
+     "l": [
+      -0.0859,
+      -0.7174,
+      1.2771
+     ],
+     "r": [
+      -0.3827,
+      -0.7181,
+      1.2179
+     ]
+    }
+   },
+   "gripContact": 954,
+   "bodyPenetration": 66,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 59,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 55,
+    "A.arm~B.torso": 43,
+    "A.hand~B.torso": 435,
+    "A.hand~B.thigh": 296
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 255,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 49,
+     "forearm_l~forearm_r": 255
+    },
+    "B": {
+     "forearm_r~chest": 45
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0674,
+    "B": 1.0245
+   },
+   "pelvisStepM": {
+    "A": 0.0474,
+    "B": 0.0242
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.0619,
+      -0.291,
+      0.0986
+     ],
+     "r": [
+      -0.2245,
+      -0.0035,
+      0.0992
+     ]
+    },
+    "B": {
+     "l": [
+      -0.0938,
+      -0.7167,
+      1.2474
+     ],
+     "r": [
+      -0.3908,
+      -0.7174,
+      1.1897
+     ]
+    }
+   },
+   "gripContact": 731,
+   "bodyPenetration": 98,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 60,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 82,
+    "A.arm~B.torso": 47,
+    "A.hand~B.torso": 648,
+    "A.hand~B.thigh": 436,
+    "A.arm~B.hand": 24
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 328,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 47,
+     "forearm_l~forearm_r": 328
+    },
+    "B": {
+     "forearm_r~chest": 35
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0871,
+    "B": 0.9873
+   },
+   "pelvisStepM": {
+    "A": 0.0383,
+    "B": 0.0394
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.0677,
+      -0.3026,
+      0.134
+     ],
+     "r": [
+      -0.2323,
+      -0.0133,
+      0.1345
+     ]
+    },
+    "B": {
+     "l": [
+      -0.1067,
+      -0.7155,
+      1.199
+     ],
+     "r": [
+      -0.404,
+      -0.7162,
+      1.1438
+     ]
+    }
+   },
+   "gripContact": 1108,
+   "bodyPenetration": 129,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 61,
+   "interBodyPairs": {
+    "A.arm~B.thigh": 70,
+    "A.arm~B.torso": 46,
+    "A.hand~B.thigh": 297,
+    "A.hand~B.torso": 851,
+    "A.arm~B.hand": 238
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 365,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 48,
+     "forearm_l~forearm_r": 365
+    },
+    "B": {
+     "forearm_r~chest": 33,
+     "forearm_r~thigh_l": 4
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0965,
+    "B": 0.9314
+   },
+   "pelvisStepM": {
+    "A": 0.0146,
+    "B": 0.0533
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.07,
+      -0.3063,
+      0.148
+     ],
+     "r": [
+      -0.235,
+      -0.0165,
+      0.1484
+     ]
+    },
+    "B": {
+     "l": [
+      -0.1242,
+      -0.7138,
+      1.1335
+     ],
+     "r": [
+      -0.4218,
+      -0.7144,
+      1.0815
+     ]
+    }
+   },
+   "gripContact": 1386,
+   "bodyPenetration": 116,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 62,
+   "interBodyPairs": {
+    "A.hand~B.torso": 514,
+    "A.arm~B.hand": 466,
+    "A.arm~B.arm": 61,
+    "A.arm~B.thigh": 38,
+    "A.arm~B.torso": 24,
+    "A.hand~B.thigh": 160
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 372,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 34,
+     "forearm_l~forearm_r": 372
+    },
+    "B": {
+     "forearm_r~chest": 29,
+     "forearm_r~thigh_l": 32
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0965,
+    "B": 0.8597
+   },
+   "pelvisStepM": {
+    "A": 0.0093,
+    "B": 0.0653
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.0746,
+      -0.3056,
+      0.1484
+     ],
+     "r": [
+      -0.2277,
+      -0.0257,
+      0.1476
+     ]
+    },
+    "B": {
+     "l": [
+      -0.1457,
+      -0.7117,
+      1.0529
+     ],
+     "r": [
+      -0.4436,
+      -0.7122,
+      1.005
+     ]
+    }
+   },
+   "gripContact": 1140,
+   "bodyPenetration": 123,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 63,
+   "interBodyPairs": {
+    "A.arm~B.hand": 722,
+    "A.hand~B.torso": 62,
+    "A.torso~B.hand": 468,
+    "A.arm~B.arm": 44,
+    "A.arm~B.thigh": 34,
+    "A.hand~B.thigh": 73,
+    "A.arm~B.torso": 3,
+    "A.hand~B.hand": 157
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 232,
+     "handToHand": 104
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 22,
+     "forearm_l~forearm_r": 336
+    },
+    "B": {
+     "forearm_r~chest": 19,
+     "forearm_r~thigh_l": 226
+    }
+   },
+   "lowestSkin": {
+    "A": 0.097,
+    "B": 0.7766
+   },
+   "pelvisStepM": {
+    "A": 0.0272,
+    "B": 0.0751
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.088,
+      -0.3035,
+      0.1498
+     ],
+     "r": [
+      -0.2063,
+      -0.0523,
+      0.1454
+     ]
+    },
+    "B": {
+     "l": [
+      -0.1704,
+      -0.7089,
+      0.96
+     ],
+     "r": [
+      -0.4687,
+      -0.7094,
+      0.9168
+     ]
+    }
+   },
+   "gripContact": 1482,
+   "bodyPenetration": 81,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 64,
+   "interBodyPairs": {
+    "A.torso~B.hand": 78,
+    "A.hand~B.torso": 56,
+    "A.arm~B.hand": 576,
+    "A.arm~B.arm": 17,
+    "A.arm~B.thigh": 34,
+    "A.hand~B.hand": 752,
+    "A.hand~B.thigh": 94,
+    "A.hand~B.arm": 49
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 197,
+     "handToHand": 173
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 18,
+     "forearm_l~forearm_r": 370
+    },
+    "B": {
+     "forearm_r~thigh_l": 353
+    }
+   },
+   "lowestSkin": {
+    "A": 0.0986,
+    "B": 0.6855
+   },
+   "pelvisStepM": {
+    "A": 0.0429,
+    "B": 0.0824
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.1092,
+      -0.3,
+      0.1522
+     ],
+     "r": [
+      -0.1722,
+      -0.0939,
+      0.1425
+     ]
+    },
+    "B": {
+     "l": [
+      -0.1976,
+      -0.7056,
+      0.8579
+     ],
+     "r": [
+      -0.4962,
+      -0.706,
+      0.8197
+     ]
+    }
+   },
+   "gripContact": 1605,
+   "bodyPenetration": 51,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 65,
+   "interBodyPairs": {
+    "A.torso~B.arm": 30,
+    "A.thigh~B.arm": 17,
+    "A.thigh~B.hand": 242,
+    "A.hand~B.thigh": 243,
+    "A.hand~B.arm": 389,
+    "A.torso~B.hand": 18,
+    "A.arm~B.thigh": 28,
+    "A.hand~B.hand": 149,
+    "A.hand~B.torso": 37
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 30,
+     "handToHand": 134
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 16,
+     "forearm_l~forearm_r": 164,
+     "thigh_l~thigh_r": 7
+    },
+    "B": {
+     "forearm_r~thigh_l": 503
+    }
+   },
+   "lowestSkin": {
+    "A": 0.1021,
+    "B": 0.5896
+   },
+   "pelvisStepM": {
+    "A": 0.0551,
+    "B": 0.0869
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.1365,
+      -0.2949,
+      0.1558
+     ],
+     "r": [
+      -0.1278,
+      -0.1464,
+      0.1396
+     ]
+    },
+    "B": {
+     "l": [
+      -0.2264,
+      -0.7018,
+      0.75
+     ],
+     "r": [
+      -0.5252,
+      -0.7021,
+      0.7172
+     ]
+    }
+   },
+   "gripContact": 1078,
+   "bodyPenetration": 75,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 66,
+   "interBodyPairs": {
+    "A.torso~B.hand": 481,
+    "A.thigh~B.arm": 46,
+    "A.thigh~B.hand": 432,
+    "A.torso~B.arm": 1,
+    "A.hand~B.thigh": 560,
+    "A.hand~B.torso": 193
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 16
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 24,
+     "forearm_l~forearm_r": 16,
+     "thigh_l~thigh_r": 28
+    },
+    "B": {
+     "forearm_r~chest": 4,
+     "forearm_r~thigh_l": 158
+    }
+   },
+   "lowestSkin": {
+    "A": 0.093,
+    "B": 0.4738
+   },
+   "pelvisStepM": {
+    "A": 0.0628,
+    "B": 0.0884
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.1677,
+      -0.2881,
+      0.1604
+     ],
+     "r": [
+      -0.0765,
+      -0.2048,
+      0.1374
+     ]
+    },
+    "B": {
+     "l": [
+      -0.2557,
+      -0.6975,
+      0.6399
+     ],
+     "r": [
+      -0.5548,
+      -0.6976,
+      0.6127
+     ]
+    }
+   },
+   "gripContact": 1666,
+   "bodyPenetration": 47,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 67,
+   "interBodyPairs": {
+    "A.torso~B.hand": 13,
+    "A.hand~B.thigh": 34
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 28,
+     "forearm_l~thigh_r": 50,
+     "forearm_r~thigh_r": 15,
+     "thigh_l~thigh_r": 50
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0736,
+    "B": 0.3363
+   },
+   "pelvisStepM": {
+    "A": 0.0655,
+    "B": 0.0869
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.2,
+      -0.2798,
+      0.1655
+     ],
+     "r": [
+      -0.0229,
+      -0.2635,
+      0.1358
+     ]
+    },
+    "B": {
+     "l": [
+      -0.2845,
+      -0.6928,
+      0.5317
+     ],
+     "r": [
+      -0.5838,
+      -0.6929,
+      0.5099
+     ]
+    }
+   },
+   "gripContact": 47,
+   "bodyPenetration": 0,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 68,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 216,
+    "A.arm~B.thigh": 3
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 30,
+     "forearm_l~thigh_r": 137,
+     "thigh_l~thigh_r": 41,
+     "shin_l~chest": 28
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0557,
+    "B": 0.2248
+   },
+   "pelvisStepM": {
+    "A": 0.0628,
+    "B": 0.0824
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.2307,
+      -0.2707,
+      0.1704
+     ],
+     "r": [
+      0.0284,
+      -0.3178,
+      0.1344
+     ]
+    },
+    "B": {
+     "l": [
+      -0.3118,
+      -0.6879,
+      0.4289
+     ],
+     "r": [
+      -0.6113,
+      -0.6879,
+      0.4123
+     ]
+    }
+   },
+   "gripContact": 216,
+   "bodyPenetration": 3,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 69,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 318,
+    "A.arm~B.thigh": 23
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~chest": 26,
+     "forearm_l~thigh_r": 78,
+     "forearm_l~shin_r": 10,
+     "thigh_l~thigh_r": 38,
+     "shin_l~chest": 56
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0419,
+    "B": 0.1495
+   },
+   "pelvisStepM": {
+    "A": 0.0551,
+    "B": 0.0751
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.2575,
+      -0.2619,
+      0.1746
+     ],
+     "r": [
+      0.0728,
+      -0.3638,
+      0.1329
+     ]
+    },
+    "B": {
+     "l": [
+      -0.3368,
+      -0.683,
+      0.3352
+     ],
+     "r": [
+      -0.6364,
+      -0.6831,
+      0.3233
+     ]
+    }
+   },
+   "gripContact": 318,
+   "bodyPenetration": 23,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 70,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 273,
+    "A.arm~B.thigh": 29
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~thigh_r": 81,
+     "forearm_l~shin_r": 19,
+     "thigh_l~thigh_r": 44,
+     "shin_l~chest": 61
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0321,
+    "B": 0.0983
+   },
+   "pelvisStepM": {
+    "A": 0.0429,
+    "B": 0.0653
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.2781,
+      -0.2544,
+      0.1776
+     ],
+     "r": [
+      0.1069,
+      -0.3986,
+      0.1315
+     ]
+    },
+    "B": {
+     "l": [
+      -0.3585,
+      -0.6786,
+      0.2537
+     ],
+     "r": [
+      -0.6582,
+      -0.6786,
+      0.2459
+     ]
+    }
+   },
+   "gripContact": 273,
+   "bodyPenetration": 29,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 71,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 272,
+    "A.arm~B.thigh": 32
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~thigh_r": 32,
+     "forearm_l~shin_r": 31,
+     "thigh_l~thigh_r": 46,
+     "shin_l~chest": 63
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0262,
+    "B": 0.0653
+   },
+   "pelvisStepM": {
+    "A": 0.0272,
+    "B": 0.0533
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.2911,
+      -0.2495,
+      0.1794
+     ],
+     "r": [
+      0.1283,
+      -0.4204,
+      0.1304
+     ]
+    },
+    "B": {
+     "l": [
+      -0.3762,
+      -0.6747,
+      0.1874
+     ],
+     "r": [
+      -0.676,
+      -0.6747,
+      0.1829
+     ]
+    }
+   },
+   "gripContact": 272,
+   "bodyPenetration": 32,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 72,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 239,
+    "A.arm~B.thigh": 27
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~thigh_r": 25,
+     "forearm_l~shin_r": 19,
+     "thigh_l~thigh_r": 46,
+     "shin_l~chest": 60,
+     "shin_r~chest": 22
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0243,
+    "B": 0.0449
+   },
+   "pelvisStepM": {
+    "A": 0.0093,
+    "B": 0.0394
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.2956,
+      -0.2478,
+      0.18
+     ],
+     "r": [
+      0.1356,
+      -0.4278,
+      0.13
+     ]
+    },
+    "B": {
+     "l": [
+      -0.3893,
+      -0.6718,
+      0.1383
+     ],
+     "r": [
+      -0.6892,
+      -0.6718,
+      0.1363
+     ]
+    }
+   },
+   "gripContact": 239,
+   "bodyPenetration": 27,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 73,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 235,
+    "A.arm~B.thigh": 18
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~thigh_r": 29,
+     "forearm_l~shin_r": 16,
+     "thigh_l~thigh_r": 46,
+     "shin_l~chest": 60,
+     "shin_r~chest": 22
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0243,
+    "B": 0.0265
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0242
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.2956,
+      -0.2478,
+      0.18
+     ],
+     "r": [
+      0.1356,
+      -0.4278,
+      0.13
+     ]
+    },
+    "B": {
+     "l": [
+      -0.3973,
+      -0.6699,
+      0.1082
+     ],
+     "r": [
+      -0.6973,
+      -0.6699,
+      0.1077
+     ]
+    }
+   },
+   "gripContact": 235,
+   "bodyPenetration": 18,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 74,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 219,
+    "A.arm~B.thigh": 20
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~thigh_r": 27,
+     "forearm_l~shin_r": 20,
+     "thigh_l~thigh_r": 46,
+     "shin_l~chest": 60,
+     "shin_r~chest": 22
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0243,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0082
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.2956,
+      -0.2478,
+      0.18
+     ],
+     "r": [
+      0.1356,
+      -0.4278,
+      0.13
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 219,
+   "bodyPenetration": 20,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 75,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 219,
+    "A.arm~B.thigh": 20
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~thigh_r": 27,
+     "forearm_l~shin_r": 21,
+     "thigh_l~thigh_r": 46,
+     "shin_l~chest": 60,
+     "shin_r~chest": 22
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0243,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.2956,
+      -0.2478,
+      0.18
+     ],
+     "r": [
+      0.1356,
+      -0.4278,
+      0.13
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 219,
+   "bodyPenetration": 20,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 76,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 219,
+    "A.arm~B.thigh": 20
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~thigh_r": 27,
+     "forearm_l~shin_r": 21,
+     "thigh_l~thigh_r": 46,
+     "shin_l~chest": 60,
+     "shin_r~chest": 22
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0243,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.2956,
+      -0.2478,
+      0.18
+     ],
+     "r": [
+      0.1356,
+      -0.4278,
+      0.13
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 219,
+   "bodyPenetration": 20,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 77,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 219,
+    "A.arm~B.thigh": 20
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~thigh_r": 27,
+     "forearm_l~shin_r": 21,
+     "thigh_l~thigh_r": 46,
+     "shin_l~chest": 60,
+     "shin_r~chest": 22
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0243,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.2956,
+      -0.2478,
+      0.18
+     ],
+     "r": [
+      0.1356,
+      -0.4278,
+      0.13
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 219,
+   "bodyPenetration": 20,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 78,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 219,
+    "A.arm~B.thigh": 20
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~thigh_r": 27,
+     "forearm_l~shin_r": 21,
+     "thigh_l~thigh_r": 46,
+     "shin_l~chest": 60,
+     "shin_r~chest": 22
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0243,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.2956,
+      -0.2478,
+      0.18
+     ],
+     "r": [
+      0.1356,
+      -0.4278,
+      0.13
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 219,
+   "bodyPenetration": 20,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 79,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 248,
+    "A.arm~B.thigh": 21
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "forearm_l~thigh_r": 26,
+     "forearm_l~shin_r": 6,
+     "thigh_l~thigh_r": 46,
+     "shin_l~chest": 63,
+     "shin_r~chest": 22
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0317,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0122,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.2885,
+      -0.2381,
+      0.1813
+     ],
+     "r": [
+      0.1357,
+      -0.3894,
+      0.1337
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 248,
+   "bodyPenetration": 21,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 80,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 254,
+    "A.arm~B.thigh": 30
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "thigh_l~thigh_r": 48,
+     "shin_l~chest": 47,
+     "shin_r~chest": 22
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0534,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0343,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.2645,
+      -0.2091,
+      0.1828
+     ],
+     "r": [
+      0.1311,
+      -0.2799,
+      0.1415
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 254,
+   "bodyPenetration": 30,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 81,
+   "interBodyPairs": {
+    "A.hand~B.torso": 594,
+    "A.hand~B.thigh": 305,
+    "A.arm~B.thigh": 34
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "shin_r~thigh_l": 39,
+     "thigh_l~thigh_r": 56,
+     "shin_r~chest": 4
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0828,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0496,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.2177,
+      -0.1565,
+      0.18
+     ],
+     "r": [
+      0.1074,
+      -0.1087,
+      0.1451
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 899,
+   "bodyPenetration": 34,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 82,
+   "interBodyPairs": {
+    "A.hand~B.torso": 460,
+    "A.hand~B.thigh": 282,
+    "A.arm~B.thigh": 52
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "shin_r~thigh_l": 48,
+     "thigh_l~thigh_r": 87
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.104,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.055,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.1588,
+      -0.0712,
+      0.1761
+     ],
+     "r": [
+      0.0698,
+      0.1209,
+      0.1473
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 742,
+   "bodyPenetration": 52,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 83,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 258,
+    "A.hand~B.torso": 905,
+    "A.arm~B.thigh": 39
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "shin_r~thigh_l": 36,
+     "thigh_l~thigh_r": 86
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.1104,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0496,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.1209,
+      0.0233,
+      0.1821
+     ],
+     "r": [
+      0.062,
+      0.3495,
+      0.1656
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 1163,
+   "bodyPenetration": 39,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 84,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 254,
+    "A.hand~B.torso": 499,
+    "A.thigh~B.arm": 23,
+    "A.arm~B.thigh": 25
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "thigh_l~thigh_r": 65
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.1219,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0343,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.1072,
+      0.0871,
+      0.1924
+     ],
+     "r": [
+      0.0738,
+      0.4993,
+      0.1864
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 753,
+   "bodyPenetration": 48,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 85,
+   "interBodyPairs": {
+    "A.thigh~B.arm": 71,
+    "A.hand~B.thigh": 264,
+    "A.hand~B.torso": 397,
+    "A.arm~B.thigh": 20
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {
+     "thigh_l~thigh_r": 31
+    },
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.1301,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0122,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.1042,
+      0.1086,
+      0.1969
+     ],
+     "r": [
+      0.0799,
+      0.5501,
+      0.1946
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 661,
+   "bodyPenetration": 91,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 86,
+   "interBodyPairs": {
+    "A.thigh~B.arm": 89,
+    "A.hand~B.thigh": 320,
+    "A.hand~B.torso": 357,
+    "A.arm~B.thigh": 20
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0856,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0114,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.1084,
+      0.1258,
+      0.1928
+     ],
+     "r": [
+      0.086,
+      0.5635,
+      0.1907
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 677,
+   "bodyPenetration": 109,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 87,
+   "interBodyPairs": {
+    "A.hand~B.torso": 309,
+    "A.hand~B.thigh": 306,
+    "A.thigh~B.arm": 29,
+    "A.arm~B.thigh": 11,
+    "A.arm~B.torso": 4
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0703,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0311,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.1203,
+      0.1731,
+      0.1816
+     ],
+     "r": [
+      0.1029,
+      0.6001,
+      0.1801
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 615,
+   "bodyPenetration": 44,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 88,
+   "interBodyPairs": {
+    "A.hand~B.thigh": 252,
+    "A.hand~B.torso": 227,
+    "A.arm~B.torso": 10
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.1021,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0424,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.1377,
+      0.2383,
+      0.1664
+     ],
+     "r": [
+      0.1266,
+      0.6501,
+      0.1656
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 479,
+   "bodyPenetration": 10,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 89,
+   "interBodyPairs": {
+    "A.hand~B.torso": 368,
+    "A.arm~B.torso": 13,
+    "A.hand~B.thigh": 101,
+    "A.thigh~B.arm": 12
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0887,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0424,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.1564,
+      0.304,
+      0.1515
+     ],
+     "r": [
+      0.1511,
+      0.7001,
+      0.1513
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 469,
+   "bodyPenetration": 25,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 90,
+   "interBodyPairs": {
+    "A.hand~B.torso": 480,
+    "A.thigh~B.arm": 88
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0754,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0311,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.1708,
+      0.3524,
+      0.1411
+     ],
+     "r": [
+      0.1695,
+      0.7367,
+      0.1411
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 480,
+   "bodyPenetration": 88,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 91,
+   "interBodyPairs": {
+    "A.hand~B.torso": 415,
+    "A.thigh~B.arm": 101
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0706,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0114,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.1763,
+      0.3701,
+      0.1374
+     ],
+     "r": [
+      0.1763,
+      0.7501,
+      0.1374
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 415,
+   "bodyPenetration": 101,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 92,
+   "interBodyPairs": {
+    "A.hand~B.torso": 333,
+    "A.thigh~B.arm": 104
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0602,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0079,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.1807,
+      0.3697,
+      0.1183
+     ],
+     "r": [
+      0.1807,
+      0.7512,
+      0.1183
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 333,
+   "bodyPenetration": 104,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 93,
+   "interBodyPairs": {
+    "A.arm~B.torso": 43,
+    "A.hand~B.torso": 204,
+    "A.hand~B.thigh": 25,
+    "A.thigh~B.arm": 113
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0431,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0206,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.1975,
+      0.3689,
+      0.0749
+     ],
+     "r": [
+      0.1975,
+      0.7528,
+      0.0749
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 229,
+   "bodyPenetration": 156,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 94,
+   "interBodyPairs": {
+    "A.arm~B.torso": 76,
+    "A.hand~B.torso": 275,
+    "A.hand~B.thigh": 60,
+    "A.thigh~B.arm": 129
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0222,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0255,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.2256,
+      0.3687,
+      0.0364
+     ],
+     "r": [
+      0.2256,
+      0.7527,
+      0.0364
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 335,
+   "bodyPenetration": 205,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 95,
+   "interBodyPairs": {
+    "A.arm~B.torso": 76,
+    "A.hand~B.torso": 313,
+    "A.thigh~B.arm": 94,
+    "A.hand~B.thigh": 32
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0079,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0206,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.2506,
+      0.3695,
+      0.0187
+     ],
+     "r": [
+      0.2506,
+      0.751,
+      0.0187
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 345,
+   "bodyPenetration": 170,
+   "plantedSlideM": {}
+  },
+  {
+   "key": 96,
+   "interBodyPairs": {
+    "A.arm~B.head": 20,
+    "A.arm~B.torso": 80,
+    "A.hand~B.torso": 293,
+    "A.thigh~B.arm": 98,
+    "A.hand~B.thigh": 32,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0079,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 325,
+   "bodyPenetration": 212,
+   "plantedSlideM": {
+    "A.l": 0.0094,
+    "A.r": 0.0094
+   }
+  },
+  {
+   "key": 97,
+   "interBodyPairs": {
+    "A.arm~B.head": 20,
+    "A.arm~B.torso": 80,
+    "A.hand~B.torso": 293,
+    "A.thigh~B.arm": 98,
+    "A.hand~B.thigh": 32,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 325,
+   "bodyPenetration": 212,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 98,
+   "interBodyPairs": {
+    "A.arm~B.head": 20,
+    "A.arm~B.torso": 80,
+    "A.hand~B.torso": 283,
+    "A.thigh~B.arm": 98,
+    "A.hand~B.thigh": 31,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 314,
+   "bodyPenetration": 212,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 99,
+   "interBodyPairs": {
+    "A.arm~B.head": 18,
+    "A.arm~B.torso": 80,
+    "A.hand~B.torso": 278,
+    "A.thigh~B.arm": 98,
+    "A.hand~B.thigh": 31,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 309,
+   "bodyPenetration": 210,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 100,
+   "interBodyPairs": {
+    "A.arm~B.head": 18,
+    "A.arm~B.torso": 82,
+    "A.hand~B.torso": 274,
+    "A.thigh~B.arm": 98,
+    "A.hand~B.thigh": 31,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 305,
+   "bodyPenetration": 212,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 101,
+   "interBodyPairs": {
+    "A.arm~B.torso": 82,
+    "A.hand~B.torso": 269,
+    "A.arm~B.head": 18,
+    "A.thigh~B.arm": 98,
+    "A.hand~B.thigh": 31,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 300,
+   "bodyPenetration": 212,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 102,
+   "interBodyPairs": {
+    "A.arm~B.torso": 79,
+    "A.hand~B.torso": 270,
+    "A.arm~B.head": 18,
+    "A.thigh~B.arm": 98,
+    "A.hand~B.thigh": 30,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 300,
+   "bodyPenetration": 209,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 103,
+   "interBodyPairs": {
+    "A.arm~B.torso": 79,
+    "A.hand~B.torso": 269,
+    "A.arm~B.head": 14,
+    "A.thigh~B.arm": 98,
+    "A.hand~B.thigh": 32,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 301,
+   "bodyPenetration": 205,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 104,
+   "interBodyPairs": {
+    "A.arm~B.torso": 79,
+    "A.hand~B.torso": 262,
+    "A.arm~B.head": 7,
+    "A.thigh~B.arm": 98,
+    "A.hand~B.thigh": 31,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 293,
+   "bodyPenetration": 198,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 105,
+   "interBodyPairs": {
+    "A.arm~B.torso": 78,
+    "A.hand~B.torso": 248,
+    "A.thigh~B.arm": 98,
+    "A.hand~B.thigh": 48,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 296,
+   "bodyPenetration": 190,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 106,
+   "interBodyPairs": {
+    "A.arm~B.torso": 76,
+    "A.hand~B.torso": 227,
+    "A.thigh~B.arm": 98,
+    "A.hand~B.thigh": 53,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 280,
+   "bodyPenetration": 188,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 107,
+   "interBodyPairs": {
+    "A.arm~B.torso": 76,
+    "A.hand~B.torso": 223,
+    "A.hand~B.thigh": 62,
+    "A.thigh~B.arm": 98,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 285,
+   "bodyPenetration": 188,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 108,
+   "interBodyPairs": {
+    "A.arm~B.torso": 76,
+    "A.hand~B.torso": 222,
+    "A.hand~B.thigh": 66,
+    "A.thigh~B.arm": 98,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 288,
+   "bodyPenetration": 188,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 109,
+   "interBodyPairs": {
+    "A.arm~B.torso": 80,
+    "A.hand~B.torso": 222,
+    "A.hand~B.thigh": 74,
+    "A.thigh~B.arm": 98,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 296,
+   "bodyPenetration": 192,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 110,
+   "interBodyPairs": {
+    "A.arm~B.torso": 80,
+    "A.hand~B.torso": 216,
+    "A.hand~B.thigh": 76,
+    "A.thigh~B.arm": 98,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 292,
+   "bodyPenetration": 192,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 111,
+   "interBodyPairs": {
+    "A.arm~B.torso": 80,
+    "A.hand~B.torso": 214,
+    "A.hand~B.thigh": 82,
+    "A.thigh~B.arm": 98,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 296,
+   "bodyPenetration": 192,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 112,
+   "interBodyPairs": {
+    "A.arm~B.torso": 79,
+    "A.hand~B.torso": 217,
+    "A.hand~B.thigh": 80,
+    "A.thigh~B.arm": 98,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 297,
+   "bodyPenetration": 191,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 113,
+   "interBodyPairs": {
+    "A.arm~B.torso": 81,
+    "A.hand~B.torso": 207,
+    "A.hand~B.thigh": 78,
+    "A.thigh~B.arm": 98,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 285,
+   "bodyPenetration": 193,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 114,
+   "interBodyPairs": {
+    "A.arm~B.torso": 77,
+    "A.hand~B.torso": 201,
+    "A.hand~B.thigh": 82,
+    "A.thigh~B.arm": 98,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 283,
+   "bodyPenetration": 189,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 115,
+   "interBodyPairs": {
+    "A.arm~B.torso": 74,
+    "A.hand~B.torso": 195,
+    "A.hand~B.thigh": 84,
+    "A.thigh~B.arm": 98,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 279,
+   "bodyPenetration": 186,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 116,
+   "interBodyPairs": {
+    "A.arm~B.torso": 75,
+    "A.hand~B.torso": 198,
+    "A.hand~B.thigh": 81,
+    "A.thigh~B.arm": 98,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 279,
+   "bodyPenetration": 187,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 117,
+   "interBodyPairs": {
+    "A.arm~B.torso": 76,
+    "A.hand~B.torso": 184,
+    "A.hand~B.thigh": 80,
+    "A.thigh~B.arm": 98,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 264,
+   "bodyPenetration": 188,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 118,
+   "interBodyPairs": {
+    "A.arm~B.torso": 76,
+    "A.hand~B.torso": 182,
+    "A.hand~B.thigh": 80,
+    "A.thigh~B.arm": 98,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 262,
+   "bodyPenetration": 188,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 119,
+   "interBodyPairs": {
+    "A.arm~B.torso": 76,
+    "A.hand~B.torso": 183,
+    "A.hand~B.thigh": 79,
+    "A.thigh~B.arm": 98,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 262,
+   "bodyPenetration": 188,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  },
+  {
+   "key": 120,
+   "interBodyPairs": {
+    "A.arm~B.torso": 76,
+    "A.hand~B.torso": 181,
+    "A.hand~B.thigh": 81,
+    "A.thigh~B.arm": 98,
+    "A.leg~B.arm": 14
+   },
+   "selfArms": {
+    "A": {
+     "armToArm": 0,
+     "handToHand": 0
+    },
+    "B": {
+     "armToArm": 0,
+     "handToHand": 0
+    }
+   },
+   "selfContact": {
+    "A": {},
+    "B": {}
+   },
+   "lowestSkin": {
+    "A": 0.0054,
+    "B": 0.0109
+   },
+   "pelvisStepM": {
+    "A": 0.0,
+    "B": 0.0
+   },
+   "balls": {
+    "A": {
+     "l": [
+      0.26,
+      0.3701,
+      0.0152
+     ],
+     "r": [
+      0.26,
+      0.7501,
+      0.0152
+     ]
+    },
+    "B": {
+     "l": [
+      -0.4,
+      -0.6693,
+      0.0981
+     ],
+     "r": [
+      -0.7,
+      -0.6693,
+      0.0981
+     ]
+    }
+   },
+   "gripContact": 262,
+   "bodyPenetration": 188,
+   "plantedSlideM": {
+    "A.l": 0.0,
+    "A.r": 0.0
+   }
+  }
+ ]
+}

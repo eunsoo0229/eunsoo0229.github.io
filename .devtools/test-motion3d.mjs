@@ -37,14 +37,14 @@ try {
   // several versions of one technique are allowed only as different stances / variants of the SAME technique
   const versions = new Map();
   for (const c of data.clips) versions.set(c.techniqueIds[0], [...(versions.get(c.techniqueIds[0]) ?? []), c]);
-  check('[데이터] 클립마다 기술 1개, 한 기술의 여러 클립은 스탠스·버전이 서로 다름 (잽·크로스·훅 + Phase 7 신규 10종)', data.clips.length === 20 && data.clips.every((c) => c.techniqueIds.length === 1) && [...versions.values()].every((cs) => new Set(cs.map((c) => `${c.stance}|${c.variant}`)).size === cs.length) && versions.size === 15, ids);
+  check('[데이터] 클립마다 기술 1개, 한 기술의 여러 클립은 스탠스·버전이 서로 다름 (잽·크로스·훅 + Phase 7 신규 10종 + Phase 8 킥 10종·레슬링 2종)', data.clips.length === 32 && data.clips.every((c) => c.techniqueIds.length === 1) && [...versions.values()].every((cs) => new Set(cs.map((c) => `${c.stance}|${c.variant}`)).size === cs.length) && versions.size === 26, ids);
   const sp = data.clips.filter((c) => c.stance === 'southpaw' && c.actors.length === 1);
   check('[스탠스] 사우스포 클립 3개: 앞손 = 오른손, 같은 기술의 오소독스 클립이 있음, 별도 GLB', sp.length === 3 && sp.every((c) => c.leadHand === 'right' && c.rearHand === 'left' && data.clips.some((o) => o.stance === 'orthodox' && o.techniqueIds[0] === c.techniqueIds[0] && o.file !== c.file && o.frameCount === c.frameCount)));
   // Phase 7 clips are demonstrations only (no `measure`: not used as a pose-measurement reference)
-  const solo = data.clips.filter((c) => c.actors.length === 1 && c.pipeline.version !== '4 (Phase 7)');
+  const solo = data.clips.filter((c) => c.actors.length === 1 && !['4 (Phase 7)', '5 (Phase 8)'].includes(c.pipeline.version));
   check('[데이터] 1인 측정 기준 클립: 측정·스탠스 필드 (stance, leadHand, rearHand, captureAngles, measure, version)', solo.length === 7 && solo.every((c) => ['stance', 'leadHand', 'rearHand', 'captureAngles', 'measure', 'version'].every((k) => k in c)));
   const duo = data.clips.filter((c) => c.actors.length === 2);
-  check('[2인] 더블렉·리어 네이키드 초크: 배우 2명(A_/B_ 접두사, 흰색 시연자 / 빨간색 상대), 측정 기준 아님(measure 없음)', duo.map((c) => c.techniqueIds[0]).sort().join() === 'bjj__rear-naked-choke,wrestling__basic-double-leg,wrestling__basic-double-leg' && duo.every((c) => c.actors[0].nodePrefix === 'A_' && c.actors[1].nodePrefix === 'B_' && c.actors[0].role === 'performer' && c.actors[1].role === 'partner' && /흰색/.test(c.actors[0].label) && /빨간색/.test(c.actors[1].label) && c.actors[0].color && c.actors[1].color && !c.measure && cat.validateClip(c, data).clip));
+  check('[2인] 더블렉·리어 네이키드 초크·러닝 더 파이프·수플렉스: 배우 2명(A_/B_ 접두사, 흰색 시연자 / 빨간색 상대), 측정 기준 아님(measure 없음)', duo.map((c) => c.techniqueIds[0]).sort().join() === 'bjj__rear-naked-choke,wrestling__basic-double-leg,wrestling__basic-double-leg,wrestling__running-the-pipe,wrestling__suplex' && duo.every((c) => c.actors[0].nodePrefix === 'A_' && c.actors[1].nodePrefix === 'B_' && c.actors[0].role === 'performer' && c.actors[1].role === 'partner' && /흰색/.test(c.actors[0].label) && /빨간색/.test(c.actors[1].label) && c.actors[0].color && c.actors[1].color && !c.measure && cat.validateClip(c, data).clip));
   const base = data.clips.find((c) => c.clipId === 'boxing-jab-nw-v2'); // the mocap clip: embedded character, Mixamo rig
   const bad = (patch) => cat.validateClip({ ...base, ...patch }, data);
   check('[검증] 경로 탈출/다른 확장자 거부', !bad({ file: '../secret.glb' }).clip && !bad({ file: 'motion3d/x.fbx' }).clip && !bad({ file: 'https://x/y.glb' }).clip);
@@ -380,7 +380,9 @@ try {
   const processed = new Set(fs.readdirSync(path.join(APP, 'data/processed')).filter((f) => !f.startsWith('_')).flatMap((f) => JSON.parse(fs.readFileSync(path.join(APP, 'data/processed', f), 'utf8')).techniques.map((t) => t.id)));
   check('[Phase 7] 11개 클립 등록, 연결 기술 ID는 모두 기술 DB(data/processed)에 있는 기술', Object.keys(P7).every((id) => data.clips.some((c) => c.clipId === id)) && Object.keys(P7).every((id) => data.clips.find((c) => c.clipId === id).techniqueIds.every((t) => processed.has(t))));
   check('[Phase 7] 이전 RNC v2는 retiredClips로 이동, 파일 보존 (기술 상세는 v3만)', data.retiredClips.some((r) => r.clipId === 'bjj-rear-naked-choke-m2m-v2' && r.retired?.replacedBy === 'bjj-rear-naked-choke-m2m-v3') && fs.existsSync(path.join(APP, 'public/motion3d/anims/bjj-rear-naked-choke-m2m-v2.glb')) && cat.motionClipsFor('bjj__rear-naked-choke').map((c) => c.clipId).join() === 'bjj-rear-naked-choke-m2m-v3');
-  for (const [id, techs] of Object.entries(P7)) {
+  // per-clip checks (Phase 7, reused by Phase 8). `loops: false` = a two-person demonstration that ends on the mat
+  // (the double leg's convention): repeat wraps the end back to the start, so the last key is not the first key.
+  async function clipChecks(id, techs, { loops = true } = {}) {
     const c = data.clips.find((x) => x.clipId === id);
     const f = path.join(APP, 'public', c.file);
     check(`[${id}] 기술 상세 연결: ${techs.join(' / ')} (정규 병합 포함)`, techs.every((t) => cat.motionClipsFor(t).some((x) => x.clipId === id)), techs.map((t) => cat.motionClipsFor(t).map((x) => x.clipId)));
@@ -408,7 +410,7 @@ try {
       } else seamPos = Math.max(seamPos, Math.hypot(...[0, 1, 2].map((k) => out[0][k] - out.at(-1)[k])));
     }
     check(`[${id}] 쿼터니언 단위 길이·NaN 없음`, bad === 0, bad);
-    check(`[${id}] 반복 재생: 마지막 키 = 첫 키 (회전 < 0.5°, 골반 < 1 mm) — 끝에서 처음으로 끊김 없이 이어짐`, seamRot < 0.5 && seamPos < 0.001, { deg: +seamRot.toFixed(3), mm: +(seamPos * 1000).toFixed(2) });
+    if (loops) check(`[${id}] 반복 재생: 마지막 키 = 첫 키 (회전 < 0.5°, 골반 < 1 mm) — 끝에서 처음으로 끊김 없이 이어짐`, seamRot < 0.5 && seamPos < 0.001, { deg: +seamRot.toFixed(3), mm: +(seamPos * 1000).toFixed(2) });
     // the solver keeps elbow / knee bend planes and forearm roll continuous (rig_kit continuity + hinge); the largest remaining
     // steps are fast but continuous moves (a kick swing, a hand leaving the mat) — a flip would be 90-180 deg
     check(`[${id}] 관절 회전이 키마다 튀지 않음 (손가락 제외 키당 ≤ 70°, 뒤집힘 없음)`, maxStepDeg <= 70, +maxStepDeg.toFixed(1));
@@ -449,6 +451,48 @@ try {
     check(`[${id}] 메시 검수 (Blender, 매 키): 바닥 아래 피부 ≤ 15 mm, 디딘 발 미끄러짐 키당 < 6 cm, 골반 키당 < 12 cm — 수치는 knownIssues에 기록`, rv.keys.length === c.frameCount + 1 && lowest >= -0.015 && slide < 0.06 && Math.max(...rv.keys.map((k) => Math.max(...Object.values(k.pelvisStepM)))) < 0.12 && JSON.stringify(c.source.reviewStats.lowestSkinM) === JSON.stringify(+lowest.toFixed(4)), { lowest, slide });
     check(`[${id}] 검수 이미지(정면·45°·측면·후면) 존재`, fs.existsSync(path.join(APP, c.source.reviewImage)));
     if (!duoClip) check(`[${id}] 1인: 자기 몸 관통(인접하지 않은 부위) 최대 ≤ 150 삼각형 쌍`, Math.max(...rv.keys.map((k) => Object.values(k.selfContact?.A ?? {}).reduce((s, v) => s + v, 0))) <= 150);
+  }
+  for (const [id, techs] of Object.entries(P7)) await clipChecks(id, techs);
+  // ---- Phase 8: kicks (rear / lead / switch / spinning) + two wrestling demonstrations
+  const P8 = {
+    'kickboxing-high-kick-m2m-v1': ['kickboxing__high-kick'],
+    'kickboxing-low-kick-m2m-v1': ['kickboxing__low-kick'],
+    'muaythai-lead-middle-kick-m2m-v1': ['muay-thai__lead-round-kick'],
+    'muaythai-lead-high-kick-m2m-v1': ['muay-thai__lead-round-kick'],
+    'muaythai-lead-low-kick-m2m-v1': ['muay-thai__lead-low-kick'],
+    'taekwondo-lead-hook-kick-m2m-v1': ['taekwondo__후려차기'],
+    'kickboxing-spinning-back-kick-m2m-v1': ['kickboxing__spinning-back-kick', 'muay-thai__spinning-back-kick'],
+    'kickboxing-spinning-hook-kick-m2m-v1': ['kickboxing__wheel-kick'],
+    'kickboxing-brazilian-kick-m2m-v1': ['kickboxing__question-mark-kick', 'muay-thai__question-mark-kick'],
+    'mma-oblique-kick-m2m-v1': ['mixed-martial-arts__oblique-kick'],
+    'wrestling-running-the-pipe-m2m-v1': ['wrestling__running-the-pipe', 'bjj__running-the-pipe'],
+    'wrestling-suplex-m2m-v1': ['wrestling__suplex'],
+  };
+  // a clip's technique must be a real technique of the app: an official record, or one the reviewed split relation
+  // (technique-canonical.json newTechniques, e.g. "Lead Round Kick / Rear Round Kick" -> muay-thai__lead-round-kick) created
+  const splitNew = new Set(JSON.parse(fs.readFileSync(path.join(APP, 'data/curated/technique-canonical.json'), 'utf8')).newTechniques.map((t) => t.id));
+  // the oblique kick's record lives in the shared library (prod add_teq, 2026-11-30) — marked on the clip, not in the bundle
+  const library = new Set(data.clips.filter((c) => c.techniqueSource === 'add_teq').flatMap((c) => c.techniqueIds));
+  check('[Phase 8] 12개 클립 등록 (pipeline 5), 연결 기술은 기술 DB 공식 기록·검토된 분리 기술, 또는 공유 라이브러리 표시(techniqueSource) 기술', Object.keys(P8).every((id) => data.clips.some((c) => c.clipId === id && c.pipeline.version === '5 (Phase 8)')) && Object.keys(P8).every((id) => data.clips.find((c) => c.clipId === id).techniqueIds.every((t) => processed.has(t) || splitNew.has(t) || library.has(t))) && library.size === 1 && library.has('mixed-martial-arts__oblique-kick'));
+  check('[Phase 8] 앞발 라운드킥: 미들·하이 두 변형(같은 기술, 변형 이름이 다름, 둘 다 스위치 킥 96키·접촉 48)', cat.motionClipsFor('muay-thai__lead-round-kick').map((c) => c.variant).sort().join() === '미들 (몸통),하이 (머리)' && cat.motionClipsFor('muay-thai__lead-round-kick').every((c) => c.frameCount === 96 && c.contactKey === 48));
+  for (const [id, techs] of Object.entries(P8)) await clipChecks(id, techs, { loops: !id.startsWith('wrestling-') });
+  {
+    // kick shape from the authoring logs (character frame: y = towards the opponent, z = up)
+    const log = (art, id) => JSON.parse(fs.readFileSync(path.join(APP, `assets/3d/motion-library/${art}/${id}.json`), 'utf8'));
+    const at = (l, k) => l.keys.find((x) => x.key === k).joints;
+    const hi = log('kickboxing', 'kickboxing-high-kick-m2m-v1');
+    const lo = log('kickboxing', 'kickboxing-low-kick-m2m-v1');
+    const hit = (l) => at(l, l.meta.contactKey);
+    check('[Phase 8 킥 높이] 접촉 키 차는 발목 높이: 로우 < 0.6 m < 바디(기존) < 하이 1.3 m 이상, 지지발은 바닥', hit(lo).foot_r[2] < 0.6 && hit(hi).foot_r[2] >= 1.3 && hit(hi).ball_l[2] < 0.03 && hit(lo).ball_l[2] < 0.03, { low: hit(lo).foot_r[2], high: hit(hi).foot_r[2] });
+    const sw = log('muay-thai', 'muaythai-lead-middle-kick-m2m-v1');
+    check('[Phase 8 스위치] 앞발 미들킥: 접촉 키에 왼발이 차고(높이 ≥ 0.8 m) 오른발이 지지, 시작·끝은 오소독스 발 위치', hit(sw).foot_l[2] >= 0.8 && hit(sw).ball_r[2] < 0.03 && JSON.stringify(sw.keys[0].joints.ball_l) === JSON.stringify(sw.keys.at(-1).joints.ball_l), { kick: hit(sw).foot_l[2] });
+    const sb = log('kickboxing', 'kickboxing-spinning-back-kick-m2m-v1');
+    const sh = log('kickboxing', 'kickboxing-spinning-hook-kick-m2m-v1');
+    check('[Phase 8 회전] 스피닝 백킥: 접촉 키에 뒤꿈치가 상대 쪽(y ≥ 0.8 m)·몸통 높이(0.8–1.2 m), 스피닝 훅킥: 머리 높이(≥ 1.3 m)', hit(sb).foot_r[1] >= 0.8 && hit(sb).foot_r[2] >= 0.8 && hit(sb).foot_r[2] <= 1.2 && hit(sh).foot_r[2] >= 1.3, { back: hit(sb).foot_r, hook: hit(sh).foot_r });
+    const pipe = log('wrestling', 'wrestling-running-the-pipe-m2m-v1');
+    const sup = log('wrestling', 'wrestling-suplex-m2m-v1');
+    check('[Phase 8 레슬링] 파이프·수플렉스: 마지막 키에 B가 매트에 누움(골반 ≤ 0.3 m), A의 머리는 B 몸통과 떨어짐(모든 키 ≥ 0 m) — 2인 안전 시범', [pipe, sup].every((l) => l.keys.at(-1).pelvisB[2] <= 0.3 && l.keys.every((k) => k.headToPartnerTorsoM >= 0)), [pipe, sup].map((l) => l.keys.at(-1).pelvisB[2]));
+    check('[Phase 8 수플렉스] 들기 구간에 B의 발이 바닥에서 떨어짐(B 최저 피부 ≥ 0.2 m), 넘기기는 A의 오른쪽(회전 끝에 B 골반 x < 0)', (() => { const rv = JSON.parse(fs.readFileSync(path.join(APP, 'data/audit/motion3d-wrestling-suplex-m2m-v1-duo-review.json'), 'utf8')); return rv.keys.filter((k) => k.key >= 42 && k.key <= 46).every((k) => k.lowestSkin.B >= 0.2); })() && sup.keys.at(-1).pelvisB[0] < 0);
   }
   // RNC v3 safety + shape, from the authoring log (bone distances measured every key on the solved skeletons)
   const rnc3 = JSON.parse(fs.readFileSync(path.join(APP, 'assets/3d/motion-library/bjj/bjj-rear-naked-choke-m2m-v3.json'), 'utf8'));

@@ -1,7 +1,7 @@
 // UI QA — Phase 7 3D clips (RNC v3 + 10 new techniques) in the real app, plus a regression pass over the earlier
 // clips. Headless Chrome (no window, no sound; WebGL via SwiftShader) against the production build (`vite preview`).
 // Local only: no sign-in, no Supabase / AI calls — the technique pages and the 3D files are bundled.
-//   npm run build && node .devtools/qa-motion3d-phase7.mjs
+//   npm run build && node .devtools/qa-motion3d-phase7.mjs            (Phase 8 clips: QA_PIPELINE='5 (Phase 8)' node …)
 // Per clip, at a phone (390 px, touch) and a desktop (1280 px) viewport: the detail page shows the clip, it loads,
 // plays, pauses and resumes, the speed changes the clip-time rate, repeat wraps the end to the start, the camera
 // presets turn the view, the canvas is drawn (front and side screenshots differ), and no page error is raised.
@@ -17,7 +17,12 @@ const BASE = `http://localhost:${PORT}`;
 const SHOTS = process.env.QA_SHOTS ?? fs.mkdtempSync(path.join(os.tmpdir(), 'mdex-m3d-p7-'));
 fs.mkdirSync(SHOTS, { recursive: true });
 const data = JSON.parse(fs.readFileSync(path.join(APP, 'data/curated/motion3d.json'), 'utf8'));
-const P7 = data.clips.filter((c) => c.pipeline.version === '4 (Phase 7)');
+// QA_PIPELINE='5 (Phase 8)' runs the same checks over the Phase 8 clips (kicks, running the pipe, suplex)
+const PIPELINE = process.env.QA_PIPELINE ?? '4 (Phase 7)';
+// a clip whose technique record lives only in the shared library (add_teq — signed-in users) has no page for this
+// logged-out run; it is listed as skipped, not counted as a pass
+const P7 = data.clips.filter((c) => c.pipeline.version === PIPELINE && c.techniqueSource !== 'add_teq');
+for (const c of data.clips.filter((c) => c.pipeline.version === PIPELINE && c.techniqueSource === 'add_teq')) console.log(`SKIP — ${c.clipId}: 공유 라이브러리 기술(${c.techniqueIds[0]}) — 로그인 사용자만 기술 페이지가 있음`);
 const OLD = ['boxing-jab-m2m-v2', 'boxing-cross-m2m-v3', 'boxing-hook-m2m-v4', 'wrestling-double-leg-m2m-v2'].map((id) => data.clips.find((c) => c.clipId === id));
 const art = (id) => id.split('__')[0];
 const preview = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { cwd: APP, stdio: 'ignore' });

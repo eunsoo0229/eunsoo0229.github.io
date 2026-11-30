@@ -2495,6 +2495,1472 @@
      "자기 몸 부위 접촉(인접하지 않은 부위) 최대 A 43 삼각형 쌍 — 대부분 전환 중 손·팔이 스치는 순간 (data/audit 검수 JSON 키별 기록)"
     ]
    }
+  },
+  {
+   "clipId": "kickboxing-high-kick-m2m-v1",
+   "variant": "오소독스",
+   "techniqueIds": [
+    "kickboxing__high-kick"
+   ],
+   "title": "하이킥 (오소독스, 오른발 머리 높이 라운드킥)",
+   "actors": [
+    {
+     "id": "A",
+     "role": "performer",
+     "label": "시연자",
+     "rig": "m2m-human-v1",
+     "character": "m2m-human-base-v1",
+     "nodePrefix": null
+    }
+   ],
+   "file": "motion3d/anims/kickboxing-high-kick-m2m-v1.glb",
+   "embedsCharacter": false,
+   "animation": "kickboxing-high-kick-m2m-v1",
+   "fps": 30,
+   "durationSec": 2.4,
+   "frameCount": 72,
+   "phases": [
+    {
+     "name": "prepare",
+     "label": "준비·앞발 피벗",
+     "startSec": 0.0,
+     "endSec": 0.6333
+    },
+    {
+     "name": "execute",
+     "label": "실행: 골반 완전 회전·머리 높이 타격",
+     "startSec": 0.6333,
+     "endSec": 1.3333
+    },
+    {
+     "name": "recover",
+     "label": "회수·발 내리기",
+     "startSec": 1.3333,
+     "endSec": 1.9
+    },
+    {
+     "name": "guard_return",
+     "label": "가드 복귀",
+     "startSec": 1.9,
+     "endSec": 2.4
+    }
+   ],
+   "phaseKeys": {
+    "prepare": [
+     0,
+     19
+    ],
+    "execute": [
+     19,
+     40
+    ],
+    "recover": [
+     40,
+     57
+    ],
+    "guard_return": [
+     57,
+     72
+    ]
+   },
+   "contactKey": 36,
+   "side": "right (rear leg), orthodox stance",
+   "cameraFront": "rest",
+   "phaseMethod": "제작 시 정의한 키 구간 — 측정이 아니라 설계값",
+   "stance": "orthodox",
+   "leadHand": "left",
+   "rearHand": "right",
+   "version": "1.0.0",
+   "source": {
+    "motion": "MARTIALDEX 자체 제작 (Phase 8): Blender 3.4에서 키 포즈 + 이징을 매 키 풀어(2-본 IK, 고정된 발·들린 다리, 가슴 기준 가드 손, 시선) 회전 키프레임으로 기록. 모션 캡처·외부 애니메이션 미사용, 공개된 기본 코칭 원리만 참고.",
+    "authoringScript": "scripts/motion3d/techniques/kickboxing_high_kick.py + scripts/motion3d/author_duo.py (grapple_kit.py, rig_kit.py, solo_kit.py, kick_kit.py)",
+    "blendSource": "assets/3d/motion-library/kickboxing/kickboxing-high-kick-m2m-v1.blend",
+    "glbSha256": "d69d8c6b57e5bb5cae2c9e00b84c3a5fea86b2bf3aa00b27456086c611684a8a",
+    "review": "data/audit/motion3d-kickboxing-high-kick-m2m-v1-duo-review.json (scripts/motion3d/duo_review.py)",
+    "reviewImage": "data/audit/motion3d-phase8/kickboxing-high-kick-m2m-v1.png",
+    "reviewStats": {
+     "lowestSkinM": -0.0006,
+     "plantedSlideMaxM": 0.0,
+     "plantedSlideTotalM": 0.0,
+     "pelvisStepMaxM": 0.0269,
+     "selfContactMax": {
+      "A": 0
+     },
+     "bodyPenetrationMax": 0,
+     "gripContactMax": 0
+    }
+   },
+   "license": {
+    "motion": "MARTIALDEX 자체 제작 (외부 라이선스 없음)",
+    "character": "CC0-1.0 (Mesh2Motion / Quaternius)",
+    "note": "동작·캐릭터 모두 공개 배포에 라이선스 제약 없음"
+   },
+   "pipeline": {
+    "name": "martialdex-keyframe",
+    "version": "5 (Phase 8)",
+    "steps": [
+     "technique states(key) (grapple_kit 상태)",
+     "author_duo.py: 몸 → 다리 → 머리 → 팔 순서로 IK",
+     "회전 키 + 골반 위치 → 애니메이션 전용 GLB"
+    ],
+    "report": "data/audit/motion3d-phase8.json"
+   },
+   "quality": {
+    "status": "review",
+    "verified": false,
+    "knownIssues": [
+     "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+     "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨"
+    ]
+   }
+  },
+  {
+   "clipId": "kickboxing-low-kick-m2m-v1",
+   "variant": "오소독스",
+   "techniqueIds": [
+    "kickboxing__low-kick"
+   ],
+   "title": "로우킥 (오소독스, 오른발 정강이로 허벅지 바깥)",
+   "actors": [
+    {
+     "id": "A",
+     "role": "performer",
+     "label": "시연자",
+     "rig": "m2m-human-v1",
+     "character": "m2m-human-base-v1",
+     "nodePrefix": null
+    }
+   ],
+   "file": "motion3d/anims/kickboxing-low-kick-m2m-v1.glb",
+   "embedsCharacter": false,
+   "animation": "kickboxing-low-kick-m2m-v1",
+   "fps": 30,
+   "durationSec": 2.4,
+   "frameCount": 72,
+   "phases": [
+    {
+     "name": "prepare",
+     "label": "준비·앞발 피벗",
+     "startSec": 0.0,
+     "endSec": 0.6333
+    },
+    {
+     "name": "execute",
+     "label": "실행: 골반 회전·정강이로 내려 찍기",
+     "startSec": 0.6333,
+     "endSec": 1.3333
+    },
+    {
+     "name": "recover",
+     "label": "회수·발 내리기",
+     "startSec": 1.3333,
+     "endSec": 1.9
+    },
+    {
+     "name": "guard_return",
+     "label": "가드 복귀",
+     "startSec": 1.9,
+     "endSec": 2.4
+    }
+   ],
+   "phaseKeys": {
+    "prepare": [
+     0,
+     19
+    ],
+    "execute": [
+     19,
+     40
+    ],
+    "recover": [
+     40,
+     57
+    ],
+    "guard_return": [
+     57,
+     72
+    ]
+   },
+   "contactKey": 36,
+   "side": "right (rear leg), orthodox stance",
+   "cameraFront": "rest",
+   "phaseMethod": "제작 시 정의한 키 구간 — 측정이 아니라 설계값",
+   "stance": "orthodox",
+   "leadHand": "left",
+   "rearHand": "right",
+   "version": "1.0.0",
+   "source": {
+    "motion": "MARTIALDEX 자체 제작 (Phase 8): Blender 3.4에서 키 포즈 + 이징을 매 키 풀어(2-본 IK, 고정된 발·들린 다리, 가슴 기준 가드 손, 시선) 회전 키프레임으로 기록. 모션 캡처·외부 애니메이션 미사용, 공개된 기본 코칭 원리만 참고.",
+    "authoringScript": "scripts/motion3d/techniques/kickboxing_low_kick.py + scripts/motion3d/author_duo.py (grapple_kit.py, rig_kit.py, solo_kit.py, kick_kit.py)",
+    "blendSource": "assets/3d/motion-library/kickboxing/kickboxing-low-kick-m2m-v1.blend",
+    "glbSha256": "21ae03bbd6fc7260580d666064082ebac62d2b413d69edce62cc33f05eda5511",
+    "review": "data/audit/motion3d-kickboxing-low-kick-m2m-v1-duo-review.json (scripts/motion3d/duo_review.py)",
+    "reviewImage": "data/audit/motion3d-phase8/kickboxing-low-kick-m2m-v1.png",
+    "reviewStats": {
+     "lowestSkinM": -0.0006,
+     "plantedSlideMaxM": 0.0,
+     "plantedSlideTotalM": 0.0,
+     "pelvisStepMaxM": 0.0269,
+     "selfContactMax": {
+      "A": 0
+     },
+     "bodyPenetrationMax": 0,
+     "gripContactMax": 0
+    }
+   },
+   "license": {
+    "motion": "MARTIALDEX 자체 제작 (외부 라이선스 없음)",
+    "character": "CC0-1.0 (Mesh2Motion / Quaternius)",
+    "note": "동작·캐릭터 모두 공개 배포에 라이선스 제약 없음"
+   },
+   "pipeline": {
+    "name": "martialdex-keyframe",
+    "version": "5 (Phase 8)",
+    "steps": [
+     "technique states(key) (grapple_kit 상태)",
+     "author_duo.py: 몸 → 다리 → 머리 → 팔 순서로 IK",
+     "회전 키 + 골반 위치 → 애니메이션 전용 GLB"
+    ],
+    "report": "data/audit/motion3d-phase8.json"
+   },
+   "quality": {
+    "status": "review",
+    "verified": false,
+    "knownIssues": [
+     "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+     "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨"
+    ]
+   }
+  },
+  {
+   "clipId": "muaythai-lead-middle-kick-m2m-v1",
+   "variant": "미들 (몸통)",
+   "techniqueIds": [
+    "muay-thai__lead-round-kick"
+   ],
+   "title": "앞발 미들킥 (몸통) — 스위치 킥 (오소독스, 왼발)",
+   "actors": [
+    {
+     "id": "A",
+     "role": "performer",
+     "label": "시연자",
+     "rig": "m2m-human-v1",
+     "character": "m2m-human-base-v1",
+     "nodePrefix": null
+    }
+   ],
+   "file": "motion3d/anims/muaythai-lead-middle-kick-m2m-v1.glb",
+   "embedsCharacter": false,
+   "animation": "muaythai-lead-middle-kick-m2m-v1",
+   "fps": 30,
+   "durationSec": 3.2,
+   "frameCount": 96,
+   "phases": [
+    {
+     "name": "prepare",
+     "label": "스위치 스텝 (발 바꾸기)",
+     "startSec": 0.0,
+     "endSec": 1.0333
+    },
+    {
+     "name": "execute",
+     "label": "실행: 골반 회전·정강이 타격",
+     "startSec": 1.0333,
+     "endSec": 1.7333
+    },
+    {
+     "name": "recover",
+     "label": "회수·사우스포 가드",
+     "startSec": 1.7333,
+     "endSec": 2.8
+    },
+    {
+     "name": "guard_return",
+     "label": "스위치 복귀",
+     "startSec": 2.8,
+     "endSec": 3.2
+    }
+   ],
+   "phaseKeys": {
+    "prepare": [
+     0,
+     31
+    ],
+    "execute": [
+     31,
+     52
+    ],
+    "recover": [
+     52,
+     84
+    ],
+    "guard_return": [
+     84,
+     96
+    ]
+   },
+   "contactKey": 48,
+   "side": "left (lead leg via switch), orthodox stance",
+   "cameraFront": "rest",
+   "phaseMethod": "제작 시 정의한 키 구간 — 측정이 아니라 설계값",
+   "stance": "orthodox",
+   "leadHand": "left",
+   "rearHand": "right",
+   "version": "1.0.0",
+   "source": {
+    "motion": "MARTIALDEX 자체 제작 (Phase 8): Blender 3.4에서 키 포즈 + 이징을 매 키 풀어(2-본 IK, 고정된 발·들린 다리, 가슴 기준 가드 손, 시선) 회전 키프레임으로 기록. 모션 캡처·외부 애니메이션 미사용, 공개된 기본 코칭 원리만 참고.",
+    "authoringScript": "scripts/motion3d/techniques/muaythai_lead_middle_kick.py + scripts/motion3d/author_duo.py (grapple_kit.py, rig_kit.py, solo_kit.py, kick_kit.py)",
+    "blendSource": "assets/3d/motion-library/muay-thai/muaythai-lead-middle-kick-m2m-v1.blend",
+    "glbSha256": "777718de5682abe22cbfa19818ebe5bc0e1e6706e74cb422aaba4839d6a68aeb",
+    "review": "data/audit/motion3d-muaythai-lead-middle-kick-m2m-v1-duo-review.json (scripts/motion3d/duo_review.py)",
+    "reviewImage": "data/audit/motion3d-phase8/muaythai-lead-middle-kick-m2m-v1.png",
+    "reviewStats": {
+     "lowestSkinM": -0.0006,
+     "plantedSlideMaxM": 0.0,
+     "plantedSlideTotalM": 0.0,
+     "pelvisStepMaxM": 0.0269,
+     "selfContactMax": {
+      "A": 0
+     },
+     "bodyPenetrationMax": 0,
+     "gripContactMax": 0
+    }
+   },
+   "license": {
+    "motion": "MARTIALDEX 자체 제작 (외부 라이선스 없음)",
+    "character": "CC0-1.0 (Mesh2Motion / Quaternius)",
+    "note": "동작·캐릭터 모두 공개 배포에 라이선스 제약 없음"
+   },
+   "pipeline": {
+    "name": "martialdex-keyframe",
+    "version": "5 (Phase 8)",
+    "steps": [
+     "technique states(key) (grapple_kit 상태)",
+     "author_duo.py: 몸 → 다리 → 머리 → 팔 순서로 IK",
+     "회전 키 + 골반 위치 → 애니메이션 전용 GLB"
+    ],
+    "report": "data/audit/motion3d-phase8.json"
+   },
+   "quality": {
+    "status": "review",
+    "verified": false,
+    "knownIssues": [
+     "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+     "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨"
+    ]
+   }
+  },
+  {
+   "clipId": "muaythai-lead-high-kick-m2m-v1",
+   "variant": "하이 (머리)",
+   "techniqueIds": [
+    "muay-thai__lead-round-kick"
+   ],
+   "title": "앞발 하이킥 (머리) — 스위치 킥 (오소독스, 왼발)",
+   "actors": [
+    {
+     "id": "A",
+     "role": "performer",
+     "label": "시연자",
+     "rig": "m2m-human-v1",
+     "character": "m2m-human-base-v1",
+     "nodePrefix": null
+    }
+   ],
+   "file": "motion3d/anims/muaythai-lead-high-kick-m2m-v1.glb",
+   "embedsCharacter": false,
+   "animation": "muaythai-lead-high-kick-m2m-v1",
+   "fps": 30,
+   "durationSec": 3.2,
+   "frameCount": 96,
+   "phases": [
+    {
+     "name": "prepare",
+     "label": "스위치 스텝 (발 바꾸기)",
+     "startSec": 0.0,
+     "endSec": 1.0333
+    },
+    {
+     "name": "execute",
+     "label": "실행: 골반 회전·정강이 타격",
+     "startSec": 1.0333,
+     "endSec": 1.7333
+    },
+    {
+     "name": "recover",
+     "label": "회수·사우스포 가드",
+     "startSec": 1.7333,
+     "endSec": 2.8
+    },
+    {
+     "name": "guard_return",
+     "label": "스위치 복귀",
+     "startSec": 2.8,
+     "endSec": 3.2
+    }
+   ],
+   "phaseKeys": {
+    "prepare": [
+     0,
+     31
+    ],
+    "execute": [
+     31,
+     52
+    ],
+    "recover": [
+     52,
+     84
+    ],
+    "guard_return": [
+     84,
+     96
+    ]
+   },
+   "contactKey": 48,
+   "side": "left (lead leg via switch), orthodox stance",
+   "cameraFront": "rest",
+   "phaseMethod": "제작 시 정의한 키 구간 — 측정이 아니라 설계값",
+   "stance": "orthodox",
+   "leadHand": "left",
+   "rearHand": "right",
+   "version": "1.0.0",
+   "source": {
+    "motion": "MARTIALDEX 자체 제작 (Phase 8): Blender 3.4에서 키 포즈 + 이징을 매 키 풀어(2-본 IK, 고정된 발·들린 다리, 가슴 기준 가드 손, 시선) 회전 키프레임으로 기록. 모션 캡처·외부 애니메이션 미사용, 공개된 기본 코칭 원리만 참고.",
+    "authoringScript": "scripts/motion3d/techniques/muaythai_lead_high_kick.py + scripts/motion3d/author_duo.py (grapple_kit.py, rig_kit.py, solo_kit.py, kick_kit.py)",
+    "blendSource": "assets/3d/motion-library/muay-thai/muaythai-lead-high-kick-m2m-v1.blend",
+    "glbSha256": "773be0b8a261c741ea55d8935750b1952440e77c144fe0e62eda20e241c7b635",
+    "review": "data/audit/motion3d-muaythai-lead-high-kick-m2m-v1-duo-review.json (scripts/motion3d/duo_review.py)",
+    "reviewImage": "data/audit/motion3d-phase8/muaythai-lead-high-kick-m2m-v1.png",
+    "reviewStats": {
+     "lowestSkinM": -0.0006,
+     "plantedSlideMaxM": 0.0,
+     "plantedSlideTotalM": 0.0,
+     "pelvisStepMaxM": 0.0269,
+     "selfContactMax": {
+      "A": 0
+     },
+     "bodyPenetrationMax": 0,
+     "gripContactMax": 0
+    }
+   },
+   "license": {
+    "motion": "MARTIALDEX 자체 제작 (외부 라이선스 없음)",
+    "character": "CC0-1.0 (Mesh2Motion / Quaternius)",
+    "note": "동작·캐릭터 모두 공개 배포에 라이선스 제약 없음"
+   },
+   "pipeline": {
+    "name": "martialdex-keyframe",
+    "version": "5 (Phase 8)",
+    "steps": [
+     "technique states(key) (grapple_kit 상태)",
+     "author_duo.py: 몸 → 다리 → 머리 → 팔 순서로 IK",
+     "회전 키 + 골반 위치 → 애니메이션 전용 GLB"
+    ],
+    "report": "data/audit/motion3d-phase8.json"
+   },
+   "quality": {
+    "status": "review",
+    "verified": false,
+    "knownIssues": [
+     "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+     "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨"
+    ]
+   }
+  },
+  {
+   "clipId": "muaythai-lead-low-kick-m2m-v1",
+   "variant": "오소독스",
+   "techniqueIds": [
+    "muay-thai__lead-low-kick"
+   ],
+   "title": "앞발 로우킥 (오소독스, 왼발로 허벅지 안쪽)",
+   "actors": [
+    {
+     "id": "A",
+     "role": "performer",
+     "label": "시연자",
+     "rig": "m2m-human-v1",
+     "character": "m2m-human-base-v1",
+     "nodePrefix": null
+    }
+   ],
+   "file": "motion3d/anims/muaythai-lead-low-kick-m2m-v1.glb",
+   "embedsCharacter": false,
+   "animation": "muaythai-lead-low-kick-m2m-v1",
+   "fps": 30,
+   "durationSec": 1.8667,
+   "frameCount": 56,
+   "phases": [
+    {
+     "name": "prepare",
+     "label": "준비·체중 뒤로",
+     "startSec": 0.0,
+     "endSec": 0.5
+    },
+    {
+     "name": "execute",
+     "label": "실행: 무릎 안으로·정강이 타격",
+     "startSec": 0.5,
+     "endSec": 1.0
+    },
+    {
+     "name": "recover",
+     "label": "회수·발 내리기",
+     "startSec": 1.0,
+     "endSec": 1.3333
+    },
+    {
+     "name": "guard_return",
+     "label": "가드 복귀",
+     "startSec": 1.3333,
+     "endSec": 1.8667
+    }
+   ],
+   "phaseKeys": {
+    "prepare": [
+     0,
+     15
+    ],
+    "execute": [
+     15,
+     30
+    ],
+    "recover": [
+     30,
+     40
+    ],
+    "guard_return": [
+     40,
+     56
+    ]
+   },
+   "contactKey": 24,
+   "side": "left (lead leg), orthodox stance",
+   "cameraFront": "rest",
+   "phaseMethod": "제작 시 정의한 키 구간 — 측정이 아니라 설계값",
+   "stance": "orthodox",
+   "leadHand": "left",
+   "rearHand": "right",
+   "version": "1.0.0",
+   "source": {
+    "motion": "MARTIALDEX 자체 제작 (Phase 8): Blender 3.4에서 키 포즈 + 이징을 매 키 풀어(2-본 IK, 고정된 발·들린 다리, 가슴 기준 가드 손, 시선) 회전 키프레임으로 기록. 모션 캡처·외부 애니메이션 미사용, 공개된 기본 코칭 원리만 참고.",
+    "authoringScript": "scripts/motion3d/techniques/muaythai_lead_low_kick.py + scripts/motion3d/author_duo.py (grapple_kit.py, rig_kit.py, solo_kit.py, kick_kit.py)",
+    "blendSource": "assets/3d/motion-library/muay-thai/muaythai-lead-low-kick-m2m-v1.blend",
+    "glbSha256": "2233e9255fbff0b3533fc03121a6a87188f1f6e29b37c465bb0eb6a0eae376b2",
+    "review": "data/audit/motion3d-muaythai-lead-low-kick-m2m-v1-duo-review.json (scripts/motion3d/duo_review.py)",
+    "reviewImage": "data/audit/motion3d-phase8/muaythai-lead-low-kick-m2m-v1.png",
+    "reviewStats": {
+     "lowestSkinM": -0.0006,
+     "plantedSlideMaxM": 0.0,
+     "plantedSlideTotalM": 0.0,
+     "pelvisStepMaxM": 0.015,
+     "selfContactMax": {
+      "A": 0
+     },
+     "bodyPenetrationMax": 0,
+     "gripContactMax": 0
+    }
+   },
+   "license": {
+    "motion": "MARTIALDEX 자체 제작 (외부 라이선스 없음)",
+    "character": "CC0-1.0 (Mesh2Motion / Quaternius)",
+    "note": "동작·캐릭터 모두 공개 배포에 라이선스 제약 없음"
+   },
+   "pipeline": {
+    "name": "martialdex-keyframe",
+    "version": "5 (Phase 8)",
+    "steps": [
+     "technique states(key) (grapple_kit 상태)",
+     "author_duo.py: 몸 → 다리 → 머리 → 팔 순서로 IK",
+     "회전 키 + 골반 위치 → 애니메이션 전용 GLB"
+    ],
+    "report": "data/audit/motion3d-phase8.json"
+   },
+   "quality": {
+    "status": "review",
+    "verified": false,
+    "knownIssues": [
+     "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+     "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨"
+    ]
+   }
+  },
+  {
+   "clipId": "taekwondo-lead-hook-kick-m2m-v1",
+   "variant": "오소독스",
+   "techniqueIds": [
+    "taekwondo__후려차기"
+   ],
+   "title": "앞발 훅킥 (후려차기, 오소독스, 왼발 뒤꿈치)",
+   "actors": [
+    {
+     "id": "A",
+     "role": "performer",
+     "label": "시연자",
+     "rig": "m2m-human-v1",
+     "character": "m2m-human-base-v1",
+     "nodePrefix": null
+    }
+   ],
+   "file": "motion3d/anims/taekwondo-lead-hook-kick-m2m-v1.glb",
+   "embedsCharacter": false,
+   "animation": "taekwondo-lead-hook-kick-m2m-v1",
+   "fps": 30,
+   "durationSec": 2.4,
+   "frameCount": 72,
+   "phases": [
+    {
+     "name": "prepare",
+     "label": "준비·뒷발 피벗(옆으로 서기)",
+     "startSec": 0.0,
+     "endSec": 0.6
+    },
+    {
+     "name": "execute",
+     "label": "실행: 뻗었다가 뒤꿈치로 후려치기",
+     "startSec": 0.6,
+     "endSec": 1.3333
+    },
+    {
+     "name": "recover",
+     "label": "회수·발 내리기",
+     "startSec": 1.3333,
+     "endSec": 1.8
+    },
+    {
+     "name": "guard_return",
+     "label": "가드 복귀",
+     "startSec": 1.8,
+     "endSec": 2.4
+    }
+   ],
+   "phaseKeys": {
+    "prepare": [
+     0,
+     18
+    ],
+    "execute": [
+     18,
+     40
+    ],
+    "recover": [
+     40,
+     54
+    ],
+    "guard_return": [
+     54,
+     72
+    ]
+   },
+   "contactKey": 34,
+   "side": "left (lead leg), orthodox stance",
+   "cameraFront": "rest",
+   "phaseMethod": "제작 시 정의한 키 구간 — 측정이 아니라 설계값",
+   "stance": "orthodox",
+   "leadHand": "left",
+   "rearHand": "right",
+   "version": "1.0.0",
+   "source": {
+    "motion": "MARTIALDEX 자체 제작 (Phase 8): Blender 3.4에서 키 포즈 + 이징을 매 키 풀어(2-본 IK, 고정된 발·들린 다리, 가슴 기준 가드 손, 시선) 회전 키프레임으로 기록. 모션 캡처·외부 애니메이션 미사용, 공개된 기본 코칭 원리만 참고.",
+    "authoringScript": "scripts/motion3d/techniques/taekwondo_lead_hook_kick.py + scripts/motion3d/author_duo.py (grapple_kit.py, rig_kit.py, solo_kit.py, kick_kit.py)",
+    "blendSource": "assets/3d/motion-library/taekwondo/taekwondo-lead-hook-kick-m2m-v1.blend",
+    "glbSha256": "2ab83da6d772f101d1ff5818bf5b1fff0cd699e78936ed526deb5f82558e2b25",
+    "review": "data/audit/motion3d-taekwondo-lead-hook-kick-m2m-v1-duo-review.json (scripts/motion3d/duo_review.py)",
+    "reviewImage": "data/audit/motion3d-phase8/taekwondo-lead-hook-kick-m2m-v1.png",
+    "reviewStats": {
+     "lowestSkinM": -0.0006,
+     "plantedSlideMaxM": 0.0085,
+     "plantedSlideTotalM": 0.017,
+     "pelvisStepMaxM": 0.0108,
+     "selfContactMax": {
+      "A": 0
+     },
+     "bodyPenetrationMax": 0,
+     "gripContactMax": 0
+    }
+   },
+   "license": {
+    "motion": "MARTIALDEX 자체 제작 (외부 라이선스 없음)",
+    "character": "CC0-1.0 (Mesh2Motion / Quaternius)",
+    "note": "동작·캐릭터 모두 공개 배포에 라이선스 제약 없음"
+   },
+   "pipeline": {
+    "name": "martialdex-keyframe",
+    "version": "5 (Phase 8)",
+    "steps": [
+     "technique states(key) (grapple_kit 상태)",
+     "author_duo.py: 몸 → 다리 → 머리 → 팔 순서로 IK",
+     "회전 키 + 골반 위치 → 애니메이션 전용 GLB"
+    ],
+    "report": "data/audit/motion3d-phase8.json"
+   },
+   "quality": {
+    "status": "review",
+    "verified": false,
+    "knownIssues": [
+     "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+     "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨",
+     "발이 딛거나 떼는 순간 발볼 이동 키당 최대 0.9 cm (클립 전체 1.7 cm)"
+    ]
+   }
+  },
+  {
+   "clipId": "kickboxing-spinning-back-kick-m2m-v1",
+   "variant": "오소독스",
+   "techniqueIds": [
+    "kickboxing__spinning-back-kick"
+   ],
+   "title": "스피닝 백킥 (오소독스, 오른발 뒤꿈치 몸통)",
+   "actors": [
+    {
+     "id": "A",
+     "role": "performer",
+     "label": "시연자",
+     "rig": "m2m-human-v1",
+     "character": "m2m-human-base-v1",
+     "nodePrefix": null
+    }
+   ],
+   "file": "motion3d/anims/kickboxing-spinning-back-kick-m2m-v1.glb",
+   "embedsCharacter": false,
+   "animation": "kickboxing-spinning-back-kick-m2m-v1",
+   "fps": 30,
+   "durationSec": 2.8,
+   "frameCount": 84,
+   "phases": [
+    {
+     "name": "prepare",
+     "label": "준비·회전: 앞발 가로질러 딛기, 어깨 너머로 보기",
+     "startSec": 0.0,
+     "endSec": 0.7333
+    },
+    {
+     "name": "execute",
+     "label": "실행: 무릎 접기·뒤꿈치 직선 뒤차기",
+     "startSec": 0.7333,
+     "endSec": 1.4
+    },
+    {
+     "name": "recover",
+     "label": "회수: 무릎 접기·되돌아 회전·착지",
+     "startSec": 1.4,
+     "endSec": 2.0667
+    },
+    {
+     "name": "guard_return",
+     "label": "가드 복귀: 앞발·뒷발 제자리로",
+     "startSec": 2.0667,
+     "endSec": 2.8
+    }
+   ],
+   "phaseKeys": {
+    "prepare": [
+     0,
+     22
+    ],
+    "execute": [
+     22,
+     42
+    ],
+    "recover": [
+     42,
+     62
+    ],
+    "guard_return": [
+     62,
+     84
+    ]
+   },
+   "contactKey": 36,
+   "side": "right (rear leg), orthodox stance",
+   "cameraFront": "rest",
+   "phaseMethod": "제작 시 정의한 키 구간 — 측정이 아니라 설계값",
+   "stance": "orthodox",
+   "leadHand": "left",
+   "rearHand": "right",
+   "version": "1.0.0",
+   "source": {
+    "motion": "MARTIALDEX 자체 제작 (Phase 8): Blender 3.4에서 키 포즈 + 이징을 매 키 풀어(2-본 IK, 고정된 발·들린 다리, 가슴 기준 가드 손, 시선) 회전 키프레임으로 기록. 모션 캡처·외부 애니메이션 미사용, 공개된 기본 코칭 원리만 참고.",
+    "authoringScript": "scripts/motion3d/techniques/kickboxing_spinning_back_kick.py + scripts/motion3d/author_duo.py (grapple_kit.py, rig_kit.py, solo_kit.py, kick_kit.py)",
+    "blendSource": "assets/3d/motion-library/kickboxing/kickboxing-spinning-back-kick-m2m-v1.blend",
+    "glbSha256": "212ce9cd5c5bf1ba5ba81a4a5bab1d525b75566edf03b15df2fd81ea04a78b76",
+    "review": "data/audit/motion3d-kickboxing-spinning-back-kick-m2m-v1-duo-review.json (scripts/motion3d/duo_review.py)",
+    "reviewImage": "data/audit/motion3d-phase8/kickboxing-spinning-back-kick-m2m-v1.png",
+    "reviewStats": {
+     "lowestSkinM": -0.0006,
+     "plantedSlideMaxM": 0.0,
+     "plantedSlideTotalM": 0.0,
+     "pelvisStepMaxM": 0.1071,
+     "selfContactMax": {
+      "A": 23
+     },
+     "bodyPenetrationMax": 0,
+     "gripContactMax": 0
+    }
+   },
+   "license": {
+    "motion": "MARTIALDEX 자체 제작 (외부 라이선스 없음)",
+    "character": "CC0-1.0 (Mesh2Motion / Quaternius)",
+    "note": "동작·캐릭터 모두 공개 배포에 라이선스 제약 없음"
+   },
+   "pipeline": {
+    "name": "martialdex-keyframe",
+    "version": "5 (Phase 8)",
+    "steps": [
+     "technique states(key) (grapple_kit 상태)",
+     "author_duo.py: 몸 → 다리 → 머리 → 팔 순서로 IK",
+     "회전 키 + 골반 위치 → 애니메이션 전용 GLB"
+    ],
+    "report": "data/audit/motion3d-phase8.json"
+   },
+   "quality": {
+    "status": "review",
+    "verified": false,
+    "knownIssues": [
+     "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+     "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨",
+     "자기 몸 부위 접촉(인접하지 않은 부위) 최대 A 23 삼각형 쌍 — 회전·전환 중 팔·허벅지가 스치는 순간 (data/audit 검수 JSON 키별 기록)"
+    ]
+   }
+  },
+  {
+   "clipId": "kickboxing-spinning-hook-kick-m2m-v1",
+   "variant": "오소독스",
+   "techniqueIds": [
+    "kickboxing__wheel-kick"
+   ],
+   "title": "스피닝 훅킥 (뒤후려차기, 오소독스, 오른발 뒤꿈치)",
+   "actors": [
+    {
+     "id": "A",
+     "role": "performer",
+     "label": "시연자",
+     "rig": "m2m-human-v1",
+     "character": "m2m-human-base-v1",
+     "nodePrefix": null
+    }
+   ],
+   "file": "motion3d/anims/kickboxing-spinning-hook-kick-m2m-v1.glb",
+   "embedsCharacter": false,
+   "animation": "kickboxing-spinning-hook-kick-m2m-v1",
+   "fps": 30,
+   "durationSec": 2.6667,
+   "frameCount": 80,
+   "phases": [
+    {
+     "name": "prepare",
+     "label": "준비·회전: 앞발 피벗, 어깨 너머로 보기",
+     "startSec": 0.0,
+     "endSec": 0.6667
+    },
+    {
+     "name": "execute",
+     "label": "실행: 다리 펴서 머리 높이로 휘두르기",
+     "startSec": 0.6667,
+     "endSec": 1.3333
+    },
+    {
+     "name": "recover",
+     "label": "회수: 회전 마무리·착지",
+     "startSec": 1.3333,
+     "endSec": 1.9333
+    },
+    {
+     "name": "guard_return",
+     "label": "가드 복귀: 앞발·뒷발 제자리로",
+     "startSec": 1.9333,
+     "endSec": 2.6667
+    }
+   ],
+   "phaseKeys": {
+    "prepare": [
+     0,
+     20
+    ],
+    "execute": [
+     20,
+     40
+    ],
+    "recover": [
+     40,
+     58
+    ],
+    "guard_return": [
+     58,
+     80
+    ]
+   },
+   "contactKey": 32,
+   "side": "right (rear leg), orthodox stance",
+   "cameraFront": "rest",
+   "phaseMethod": "제작 시 정의한 키 구간 — 측정이 아니라 설계값",
+   "stance": "orthodox",
+   "leadHand": "left",
+   "rearHand": "right",
+   "version": "1.0.0",
+   "source": {
+    "motion": "MARTIALDEX 자체 제작 (Phase 8): Blender 3.4에서 키 포즈 + 이징을 매 키 풀어(2-본 IK, 고정된 발·들린 다리, 가슴 기준 가드 손, 시선) 회전 키프레임으로 기록. 모션 캡처·외부 애니메이션 미사용, 공개된 기본 코칭 원리만 참고.",
+    "authoringScript": "scripts/motion3d/techniques/kickboxing_spinning_hook_kick.py + scripts/motion3d/author_duo.py (grapple_kit.py, rig_kit.py, solo_kit.py, kick_kit.py)",
+    "blendSource": "assets/3d/motion-library/kickboxing/kickboxing-spinning-hook-kick-m2m-v1.blend",
+    "glbSha256": "ef35f029858bafd72e78ba46cbe8c05eb891b8556036e5ca5700bec9dead8754",
+    "review": "data/audit/motion3d-kickboxing-spinning-hook-kick-m2m-v1-duo-review.json (scripts/motion3d/duo_review.py)",
+    "reviewImage": "data/audit/motion3d-phase8/kickboxing-spinning-hook-kick-m2m-v1.png",
+    "reviewStats": {
+     "lowestSkinM": -0.0006,
+     "plantedSlideMaxM": 0.0,
+     "plantedSlideTotalM": 0.0,
+     "pelvisStepMaxM": 0.0981,
+     "selfContactMax": {
+      "A": 30
+     },
+     "bodyPenetrationMax": 0,
+     "gripContactMax": 0
+    }
+   },
+   "license": {
+    "motion": "MARTIALDEX 자체 제작 (외부 라이선스 없음)",
+    "character": "CC0-1.0 (Mesh2Motion / Quaternius)",
+    "note": "동작·캐릭터 모두 공개 배포에 라이선스 제약 없음"
+   },
+   "pipeline": {
+    "name": "martialdex-keyframe",
+    "version": "5 (Phase 8)",
+    "steps": [
+     "technique states(key) (grapple_kit 상태)",
+     "author_duo.py: 몸 → 다리 → 머리 → 팔 순서로 IK",
+     "회전 키 + 골반 위치 → 애니메이션 전용 GLB"
+    ],
+    "report": "data/audit/motion3d-phase8.json"
+   },
+   "quality": {
+    "status": "review",
+    "verified": false,
+    "knownIssues": [
+     "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+     "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨",
+     "자기 몸 부위 접촉(인접하지 않은 부위) 최대 A 30 삼각형 쌍 — 회전·전환 중 팔·허벅지가 스치는 순간 (data/audit 검수 JSON 키별 기록)"
+    ]
+   }
+  },
+  {
+   "clipId": "kickboxing-brazilian-kick-m2m-v1",
+   "variant": "오소독스",
+   "techniqueIds": [
+    "kickboxing__question-mark-kick"
+   ],
+   "title": "브라질리언 킥 (퀘스천 마크 킥, 오소독스, 오른발)",
+   "actors": [
+    {
+     "id": "A",
+     "role": "performer",
+     "label": "시연자",
+     "rig": "m2m-human-v1",
+     "character": "m2m-human-base-v1",
+     "nodePrefix": null
+    }
+   ],
+   "file": "motion3d/anims/kickboxing-brazilian-kick-m2m-v1.glb",
+   "embedsCharacter": false,
+   "animation": "kickboxing-brazilian-kick-m2m-v1",
+   "fps": 30,
+   "durationSec": 2.4,
+   "frameCount": 72,
+   "phases": [
+    {
+     "name": "prepare",
+     "label": "준비: 로우·미들킥처럼 무릎 들기",
+     "startSec": 0.0,
+     "endSec": 0.7333
+    },
+    {
+     "name": "execute",
+     "label": "실행: 지지발 더 돌리기·무릎 높이·위에서 내려 차기",
+     "startSec": 0.7333,
+     "endSec": 1.4
+    },
+    {
+     "name": "recover",
+     "label": "회수·발 내리기",
+     "startSec": 1.4,
+     "endSec": 1.9
+    },
+    {
+     "name": "guard_return",
+     "label": "가드 복귀",
+     "startSec": 1.9,
+     "endSec": 2.4
+    }
+   ],
+   "phaseKeys": {
+    "prepare": [
+     0,
+     22
+    ],
+    "execute": [
+     22,
+     42
+    ],
+    "recover": [
+     42,
+     57
+    ],
+    "guard_return": [
+     57,
+     72
+    ]
+   },
+   "contactKey": 37,
+   "side": "right (rear leg), orthodox stance",
+   "cameraFront": "rest",
+   "phaseMethod": "제작 시 정의한 키 구간 — 측정이 아니라 설계값",
+   "stance": "orthodox",
+   "leadHand": "left",
+   "rearHand": "right",
+   "version": "1.0.0",
+   "source": {
+    "motion": "MARTIALDEX 자체 제작 (Phase 8): Blender 3.4에서 키 포즈 + 이징을 매 키 풀어(2-본 IK, 고정된 발·들린 다리, 가슴 기준 가드 손, 시선) 회전 키프레임으로 기록. 모션 캡처·외부 애니메이션 미사용, 공개된 기본 코칭 원리만 참고.",
+    "authoringScript": "scripts/motion3d/techniques/kickboxing_brazilian_kick.py + scripts/motion3d/author_duo.py (grapple_kit.py, rig_kit.py, solo_kit.py, kick_kit.py)",
+    "blendSource": "assets/3d/motion-library/kickboxing/kickboxing-brazilian-kick-m2m-v1.blend",
+    "glbSha256": "28eade9700f9ece0e4973266d1fdddf3c0609f4d99146001b65df08993e92f4c",
+    "review": "data/audit/motion3d-kickboxing-brazilian-kick-m2m-v1-duo-review.json (scripts/motion3d/duo_review.py)",
+    "reviewImage": "data/audit/motion3d-phase8/kickboxing-brazilian-kick-m2m-v1.png",
+    "reviewStats": {
+     "lowestSkinM": -0.0006,
+     "plantedSlideMaxM": 0.0137,
+     "plantedSlideTotalM": 0.014,
+     "pelvisStepMaxM": 0.0312,
+     "selfContactMax": {
+      "A": 0
+     },
+     "bodyPenetrationMax": 0,
+     "gripContactMax": 0
+    }
+   },
+   "license": {
+    "motion": "MARTIALDEX 자체 제작 (외부 라이선스 없음)",
+    "character": "CC0-1.0 (Mesh2Motion / Quaternius)",
+    "note": "동작·캐릭터 모두 공개 배포에 라이선스 제약 없음"
+   },
+   "pipeline": {
+    "name": "martialdex-keyframe",
+    "version": "5 (Phase 8)",
+    "steps": [
+     "technique states(key) (grapple_kit 상태)",
+     "author_duo.py: 몸 → 다리 → 머리 → 팔 순서로 IK",
+     "회전 키 + 골반 위치 → 애니메이션 전용 GLB"
+    ],
+    "report": "data/audit/motion3d-phase8.json"
+   },
+   "quality": {
+    "status": "review",
+    "verified": false,
+    "knownIssues": [
+     "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+     "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨",
+     "발이 딛거나 떼는 순간 발볼 이동 키당 최대 1.4 cm (클립 전체 1.4 cm)"
+    ]
+   }
+  },
+  {
+   "clipId": "mma-oblique-kick-m2m-v1",
+   "variant": "오소독스",
+   "techniqueIds": [
+    "mixed-martial-arts__oblique-kick"
+   ],
+   "title": "오블리크 킥 (오소독스, 왼발바닥으로 상대 앞무릎)",
+   "actors": [
+    {
+     "id": "A",
+     "role": "performer",
+     "label": "시연자",
+     "rig": "m2m-human-v1",
+     "character": "m2m-human-base-v1",
+     "nodePrefix": null
+    }
+   ],
+   "file": "motion3d/anims/mma-oblique-kick-m2m-v1.glb",
+   "embedsCharacter": false,
+   "animation": "mma-oblique-kick-m2m-v1",
+   "fps": 30,
+   "durationSec": 1.8,
+   "frameCount": 54,
+   "phases": [
+    {
+     "name": "prepare",
+     "label": "준비·체중 뒤로",
+     "startSec": 0.0,
+     "endSec": 0.4667
+    },
+    {
+     "name": "execute",
+     "label": "실행: 무릎 들기·발바닥으로 밀어 밟기",
+     "startSec": 0.4667,
+     "endSec": 0.9333
+    },
+    {
+     "name": "recover",
+     "label": "회수·발 내리기",
+     "startSec": 0.9333,
+     "endSec": 1.3333
+    },
+    {
+     "name": "guard_return",
+     "label": "가드 복귀",
+     "startSec": 1.3333,
+     "endSec": 1.8
+    }
+   ],
+   "phaseKeys": {
+    "prepare": [
+     0,
+     14
+    ],
+    "execute": [
+     14,
+     28
+    ],
+    "recover": [
+     28,
+     40
+    ],
+    "guard_return": [
+     40,
+     54
+    ]
+   },
+   "contactKey": 23,
+   "side": "left (lead leg), orthodox stance",
+   "cameraFront": "rest",
+   "phaseMethod": "제작 시 정의한 키 구간 — 측정이 아니라 설계값",
+   "stance": "orthodox",
+   "leadHand": "left",
+   "rearHand": "right",
+   "techniqueSource": "add_teq",
+   "version": "1.0.0",
+   "source": {
+    "motion": "MARTIALDEX 자체 제작 (Phase 8): Blender 3.4에서 키 포즈 + 이징을 매 키 풀어(2-본 IK, 고정된 발·들린 다리, 가슴 기준 가드 손, 시선) 회전 키프레임으로 기록. 모션 캡처·외부 애니메이션 미사용, 공개된 기본 코칭 원리만 참고.",
+    "authoringScript": "scripts/motion3d/techniques/mma_oblique_kick.py + scripts/motion3d/author_duo.py (grapple_kit.py, rig_kit.py, solo_kit.py, kick_kit.py)",
+    "blendSource": "assets/3d/motion-library/mma/mma-oblique-kick-m2m-v1.blend",
+    "glbSha256": "dedfa5970830ba6f2b447fe9585029204d1edc6633bc291e834fa9d93fe0ca08",
+    "review": "data/audit/motion3d-mma-oblique-kick-m2m-v1-duo-review.json (scripts/motion3d/duo_review.py)",
+    "reviewImage": "data/audit/motion3d-phase8/mma-oblique-kick-m2m-v1.png",
+    "reviewStats": {
+     "lowestSkinM": -0.0006,
+     "plantedSlideMaxM": 0.0,
+     "plantedSlideTotalM": 0.0,
+     "pelvisStepMaxM": 0.0369,
+     "selfContactMax": {
+      "A": 0
+     },
+     "bodyPenetrationMax": 0,
+     "gripContactMax": 0
+    }
+   },
+   "license": {
+    "motion": "MARTIALDEX 자체 제작 (외부 라이선스 없음)",
+    "character": "CC0-1.0 (Mesh2Motion / Quaternius)",
+    "note": "동작·캐릭터 모두 공개 배포에 라이선스 제약 없음"
+   },
+   "pipeline": {
+    "name": "martialdex-keyframe",
+    "version": "5 (Phase 8)",
+    "steps": [
+     "technique states(key) (grapple_kit 상태)",
+     "author_duo.py: 몸 → 다리 → 머리 → 팔 순서로 IK",
+     "회전 키 + 골반 위치 → 애니메이션 전용 GLB"
+    ],
+    "report": "data/audit/motion3d-phase8.json"
+   },
+   "quality": {
+    "status": "review",
+    "verified": false,
+    "knownIssues": [
+     "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+     "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨"
+    ]
+   }
+  },
+  {
+   "clipId": "wrestling-running-the-pipe-m2m-v1",
+   "variant": "2인 시연",
+   "techniqueIds": [
+    "wrestling__running-the-pipe"
+   ],
+   "title": "러닝 더 파이프 (싱글렉 마무리, 2인 시연)",
+   "actors": [
+    {
+     "id": "A",
+     "role": "performer",
+     "label": "흰색 · 시연자 (기술을 거는 사람)",
+     "rig": "m2m-human-v1",
+     "character": "m2m-human-base-v1",
+     "nodePrefix": "A_",
+     "color": "#dcd8d0"
+    },
+    {
+     "id": "B",
+     "role": "partner",
+     "label": "빨간색 · 상대 (기술을 받는 사람)",
+     "rig": "m2m-human-v1",
+     "character": "m2m-human-base-v1",
+     "nodePrefix": "B_",
+     "color": "#9e2a24"
+    }
+   ],
+   "file": "motion3d/anims/wrestling-running-the-pipe-m2m-v1.glb",
+   "embedsCharacter": false,
+   "animation": "wrestling-running-the-pipe-m2m-v1",
+   "fps": 30,
+   "durationSec": 4.0,
+   "frameCount": 120,
+   "phases": [
+    {
+     "name": "prepare",
+     "label": "준비·레벨 체인지",
+     "startSec": 0.0,
+     "endSec": 0.7333
+    },
+    {
+     "name": "execute",
+     "label": "진입: 머리 안쪽·무릎 뒤 깍지",
+     "startSec": 0.7333,
+     "endSec": 1.2
+    },
+    {
+     "name": "transition",
+     "label": "다리 확보: 가슴을 다리에 붙여 들기",
+     "startSec": 1.2,
+     "endSec": 1.7333
+    },
+    {
+     "name": "drive",
+     "label": "파이프 돌기: 안쪽 발 앞으로·바깥 발 뒤로·코너 돌기",
+     "startSec": 1.7333,
+     "endSec": 2.8
+    },
+    {
+     "name": "finish",
+     "label": "마무리: 무릎 대고 다리 컨트롤",
+     "startSec": 2.8,
+     "endSec": 4.0
+    }
+   ],
+   "phaseKeys": {
+    "prepare": [
+     0,
+     22
+    ],
+    "execute": [
+     22,
+     36
+    ],
+    "transition": [
+     36,
+     52
+    ],
+    "drive": [
+     52,
+     84
+    ],
+    "finish": [
+     84,
+     120
+    ]
+   },
+   "cameraFront": "rest",
+   "phaseMethod": "제작 시 정의한 키 구간 — 측정이 아니라 설계값",
+   "cameraElevationDeg": 14,
+   "version": "1.0.0",
+   "source": {
+    "motion": "MARTIALDEX 자체 제작 (Phase 8): Blender 3.4에서 키 포즈 + 이징을 매 키 풀어(2-본 IK, 고정된 발·들린 다리, 가슴 기준 가드 손, 시선) 회전 키프레임으로 기록. 모션 캡처·외부 애니메이션 미사용, 공개된 기본 코칭 원리만 참고.",
+    "authoringScript": "scripts/motion3d/techniques/wrestling_running_the_pipe.py + scripts/motion3d/author_duo.py (grapple_kit.py, rig_kit.py, wrestling_double_leg.py)",
+    "blendSource": "assets/3d/motion-library/wrestling/wrestling-running-the-pipe-m2m-v1.blend",
+    "glbSha256": "ea54287ac794298e2a630996a7d6ea6bb10be6464aa30acd0bf811e1c3805f41",
+    "review": "data/audit/motion3d-wrestling-running-the-pipe-m2m-v1-duo-review.json (scripts/motion3d/duo_review.py)",
+    "reviewImage": "data/audit/motion3d-phase8/wrestling-running-the-pipe-m2m-v1.png",
+    "reviewStats": {
+     "lowestSkinM": 0.0008,
+     "plantedSlideMaxM": 0.0181,
+     "plantedSlideTotalM": 0.027,
+     "pelvisStepMaxM": 0.0803,
+     "selfContactMax": {
+      "A": 0,
+      "B": 0
+     },
+     "bodyPenetrationMax": 437,
+     "gripContactMax": 1059
+    },
+    "coaching": "공개 코칭 자료(싱글렉 마무리 — Bloody Elbow 'Running the Pipe', Coaches Insider, BJJ Fanatics 루스탐 치예프 싱글렉 마무리, Blackbelt Whitehat 싱글렉)의 공통 원리: 머리 안쪽·가슴과 다리 사이 공간 없음, 안쪽 발 앞으로·바깥 발 뒤로 코너 돌기, 옆으로 던지는 동작이 아님",
+    "safety": "안전 시범: A의 머리와 B의 몸통(골반·척추 뼈) 사이 거리 ≥ 0.244 m를 모든 키에서 측정, 내리꽂지 않고 낮춰 눕힘, B는 턱을 당기고 손을 짚지 않음"
+   },
+   "license": {
+    "motion": "MARTIALDEX 자체 제작 (외부 라이선스 없음)",
+    "character": "CC0-1.0 (Mesh2Motion / Quaternius)",
+    "note": "동작·캐릭터 모두 공개 배포에 라이선스 제약 없음"
+   },
+   "pipeline": {
+    "name": "martialdex-keyframe",
+    "version": "5 (Phase 8)",
+    "steps": [
+     "technique states(key) (grapple_kit 상태)",
+     "author_duo.py: 몸 → 다리 → 머리 → 팔 순서로 IK",
+     "회전 키 + 골반 위치 → 애니메이션 전용 GLB (A_/B_ 접두사, 한 타임라인)"
+    ],
+    "report": "data/audit/motion3d-phase8.json"
+   },
+   "quality": {
+    "status": "review",
+    "verified": false,
+    "knownIssues": [
+     "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+     "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨",
+     "발이 딛거나 떼는 순간 발볼 이동 키당 최대 1.8 cm (클립 전체 2.7 cm)",
+     "2인 밀착 부위 겹침 최대 437 삼각형 쌍, 손 접촉 최대 1059 — 분절형 마네킹 한계 (잡은 손가락이 상대 표면에 묻힘)",
+     "상대가 공중에 뜨거나 넘어지는 구간은 동작을 단순화·감속한 시범 — 실제 훈련은 코치 지도와 매트 위에서"
+    ]
+   }
+  },
+  {
+   "clipId": "wrestling-suplex-m2m-v1",
+   "variant": "2인 안전 시연",
+   "techniqueIds": [
+    "wrestling__suplex"
+   ],
+   "title": "수플렉스 (뒤 바디록 → 옆으로 넘기기, 2인 안전 시연)",
+   "actors": [
+    {
+     "id": "A",
+     "role": "performer",
+     "label": "흰색 · 시연자 (기술을 거는 사람)",
+     "rig": "m2m-human-v1",
+     "character": "m2m-human-base-v1",
+     "nodePrefix": "A_",
+     "color": "#dcd8d0"
+    },
+    {
+     "id": "B",
+     "role": "partner",
+     "label": "빨간색 · 상대 (기술을 받는 사람)",
+     "rig": "m2m-human-v1",
+     "character": "m2m-human-base-v1",
+     "nodePrefix": "B_",
+     "color": "#9e2a24"
+    }
+   ],
+   "file": "motion3d/anims/wrestling-suplex-m2m-v1.glb",
+   "embedsCharacter": false,
+   "animation": "wrestling-suplex-m2m-v1",
+   "fps": 30,
+   "durationSec": 4.0,
+   "frameCount": 120,
+   "phases": [
+    {
+     "name": "prepare",
+     "label": "바디 록: 허리 깍지",
+     "startSec": 0.0,
+     "endSec": 0.4667
+    },
+    {
+     "name": "execute",
+     "label": "골반 넣기: 상대 골반 아래로",
+     "startSec": 0.4667,
+     "endSec": 1.0
+    },
+    {
+     "name": "drive",
+     "label": "들기: 다리·골반으로 들어 올리기",
+     "startSec": 1.0,
+     "endSec": 1.4667
+    },
+    {
+     "name": "transition",
+     "label": "아치·회전: 어깨 너머로 보며 옆으로",
+     "startSec": 1.4667,
+     "endSec": 2.1333
+    },
+    {
+     "name": "finish",
+     "label": "착지·상위 포지션",
+     "startSec": 2.1333,
+     "endSec": 4.0
+    }
+   ],
+   "phaseKeys": {
+    "prepare": [
+     0,
+     14
+    ],
+    "execute": [
+     14,
+     30
+    ],
+    "drive": [
+     30,
+     44
+    ],
+    "transition": [
+     44,
+     64
+    ],
+    "finish": [
+     64,
+     120
+    ]
+   },
+   "cameraFront": "rest",
+   "phaseMethod": "제작 시 정의한 키 구간 — 측정이 아니라 설계값",
+   "cameraElevationDeg": 12,
+   "version": "1.0.0",
+   "source": {
+    "motion": "MARTIALDEX 자체 제작 (Phase 8): Blender 3.4에서 키 포즈 + 이징을 매 키 풀어(2-본 IK, 고정된 발·들린 다리, 가슴 기준 가드 손, 시선) 회전 키프레임으로 기록. 모션 캡처·외부 애니메이션 미사용, 공개된 기본 코칭 원리만 참고.",
+    "authoringScript": "scripts/motion3d/techniques/wrestling_suplex.py + scripts/motion3d/author_duo.py (grapple_kit.py, rig_kit.py, wrestling_double_leg.py)",
+    "blendSource": "assets/3d/motion-library/wrestling/wrestling-suplex-m2m-v1.blend",
+    "glbSha256": "658b7038ade990e80743ee45d91dc25bbfae436ea17df6b757e685aaba3eb1f1",
+    "review": "data/audit/motion3d-wrestling-suplex-m2m-v1-duo-review.json (scripts/motion3d/duo_review.py)",
+    "reviewImage": "data/audit/motion3d-phase8/wrestling-suplex-m2m-v1.png",
+    "reviewStats": {
+     "lowestSkinM": 0.0008,
+     "plantedSlideMaxM": 0.0135,
+     "plantedSlideTotalM": 0.186,
+     "pelvisStepMaxM": 0.0884,
+     "selfContactMax": {
+      "A": 413,
+      "B": 627
+     },
+     "bodyPenetrationMax": 858,
+     "gripContactMax": 1666
+    },
+    "coaching": "공개 코칭 자료(Evolve MMA 'The Beginner's Guide To The Suplex', Breaking Muscle 'The Suplex', Black Belt Wiki)의 공통 원리: 단단한 바디 록, 상대 골반 아래로 내 골반, 다리·골반으로 들기, 어깨 너머로 보며 아치·회전, 중간에 멈추지 않기",
+    "safety": "안전 시범: A의 머리와 B의 몸통(골반·척추 뼈) 사이 거리 ≥ 0.048 m를 모든 키에서 측정, 내리꽂지 않고 낮춰 눕힘, B는 턱을 당기고 손을 짚지 않음"
+   },
+   "license": {
+    "motion": "MARTIALDEX 자체 제작 (외부 라이선스 없음)",
+    "character": "CC0-1.0 (Mesh2Motion / Quaternius)",
+    "note": "동작·캐릭터 모두 공개 배포에 라이선스 제약 없음"
+   },
+   "pipeline": {
+    "name": "martialdex-keyframe",
+    "version": "5 (Phase 8)",
+    "steps": [
+     "technique states(key) (grapple_kit 상태)",
+     "author_duo.py: 몸 → 다리 → 머리 → 팔 순서로 IK",
+     "회전 키 + 골반 위치 → 애니메이션 전용 GLB (A_/B_ 접두사, 한 타임라인)"
+    ],
+    "report": "data/audit/motion3d-phase8.json"
+   },
+   "quality": {
+    "status": "review",
+    "verified": false,
+    "knownIssues": [
+     "캐릭터가 분절형 마네킹이라 관절 링(어깨·팔꿈치·무릎 이음매)은 레스트에서도 겹침 — 자기 몸 교차 검사는 인접하지 않은 부위끼리만 셈",
+     "사람(코치·사용자)의 시각적 검수 전 — 자동 검사(관통·바닥·발 미끄러짐·순간이동·안전 간격)와 렌더 확인만 됨",
+     "발이 딛거나 떼는 순간 발볼 이동 키당 최대 1.4 cm (클립 전체 18.6 cm)",
+     "자기 몸 부위 접촉(인접하지 않은 부위) 최대 A 413, B 627 삼각형 쌍 — 회전·전환 중 팔·허벅지가 스치는 순간 (data/audit 검수 JSON 키별 기록)",
+     "2인 밀착 부위 겹침 최대 858 삼각형 쌍, 손 접촉 최대 1666 — 분절형 마네킹 한계 (잡은 손가락이 상대 표면에 묻힘)",
+     "상대가 공중에 뜨거나 넘어지는 구간은 동작을 단순화·감속한 시범 — 실제 훈련은 코치 지도와 매트 위에서"
+    ]
+   }
   }
  ],
  "retiredClips": [
