@@ -383,3 +383,14 @@ input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color:
 .mx-share__login { display: grid; gap: 10px; justify-items: start; }
 /* like · comment · save · 평가 · 공유 · repost — wrap instead of overflowing on 320px phones */
 .community-post-card__actions { flex-wrap: wrap; row-gap: 4px; }
+
+/* 콤보·셋업 단계의 자료 (영상·3D·자세 측정) — 단기술 상세와 같은 것을 단계마다 보여 준다.
+   글만 있으면 따라 하기 어렵다는 지적에서 나왔다. */
+.combo-step__media {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border, rgba(255,255,255,.14));
+  display: grid;
+  gap: 10px;
+}
+.combo-step__media .video-embed-grid { margin-top: 0; }

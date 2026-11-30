@@ -1,8 +1,17 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import BackButton from '../components/BackButton';
 import Icon from '../components/Icon';
 import PostureSection from '../components/PostureSection';
+// 영상·3D·자세 측정은 "펼쳤을 때만" 불러온다. 정적으로 가져오면 이 화면의 모듈 그래프가
+// 176개 → 355개로 두 배가 되고(2026-11-29 측정), 개발 서버에서는 그만큼 요청이 늘어 화면이
+// LOADING 에서 오래 머문다. 운영 빌드에서도 콤보만 훑어보는 사람에게 쓸데없이 무거운 짐이 된다.
+const Motion3dDemo = lazy(() => import('../components/motion3d/Motion3dDemo'));
+const RelatedVideos = lazy(() => import('../components/RelatedVideos'));
+// 자세 측정 화면은 MediaPipe 를 끌고 온다. 콤보를 열어 보기만 하는 사람에게까지 그 짐을 지우지 않도록
+// 눌렀을 때만 불러온다 (Motion3dDemo 가 three.js 를 다루는 방식과 같다).
+const PoseAnalysisModal = lazy(() => import('../components/PoseAnalysisModal'));
+import { isPoseAnalysisSupported } from '../lib/poseAnalysis/poseAnalysisConfig';
 import SharedComboCard, { FavoriteComboButton, HeartButton, stepFlow } from '../components/sharedCombo/SharedComboCard';
 import ComboLinks from '../components/sharedCombo/ComboLinks';
 import { useAuth } from '../lib/auth/AuthProvider';
@@ -25,8 +34,10 @@ function firstSentence(s: string | null | undefined): string {
 }
 
 /** How to do one step — from the technique's own MARTIALDEX data only. */
-function StepGuide(props: { index: number; total: number; name: string; technique: Technique | undefined; note?: string; opponentReaction?: string; open: boolean }) {
+function StepGuide(props: { index: number; total: number; name: string; technique: Technique | undefined; note?: string; opponentReaction?: string; open: boolean; onPose?: (t: Technique) => void }) {
   const t = props.technique;
+  // 펼친 단계만 무거운 자료를 그린다 (첫 단계는 처음부터 펼쳐져 있다)
+  const [mediaOn, setMediaOn] = useState(props.open);
   const role = props.index === 0 ? '시작' : props.index === props.total - 1 ? '마무리' : '연결';
   const about = t ? firstSentence(t.posture?.overview) || firstSentence(t.description) || firstSentence(t.purpose) : '';
   return (
@@ -57,6 +68,27 @@ function StepGuide(props: { index: number; total: number; name: string; techniqu
       ) : (
         <p className="video-status-message">{t ? '이 기술의 자세 설명은 준비 중입니다.' : '이 기술은 작성자가 직접 추가한 기술이라 자세 정보를 볼 수 없습니다.'}</p>
       )}
+      {/* 단기술 상세와 같은 자료를 단계마다 — 글만 읽고 따라 하기는 어렵다. 기술 상세에서 쓰는
+          컴포넌트를 그대로 재사용하므로 영상·3D 가 한 곳에서만 관리된다.
+          펼친 단계만 그린다: 3~5단계 콤보에서 전부 한 번에 그리면 첫 화면이 눈에 띄게 늦어진다
+          (2026-11-28 측정 — 기존 QA 가 1.5초 안에 빈 화면을 읽을 만큼 느려졌다).
+          첫 단계는 펼쳐져 있으므로 들어오자마자 영상·3D 가 보인다. */}
+      {t && (
+        <details className="combo-step__media" data-testid="combo-step-media" open={props.open} onToggle={(e) => setMediaOn((e.currentTarget as HTMLDetailsElement).open)}>
+          <summary>영상 · 3D 시연{isPoseAnalysisSupported(t.id) ? ' · 자세 측정' : ''}</summary>
+          {mediaOn && (
+            <Suspense fallback={<p className="video-status-message"><span className="spinner" /> 자료를 불러오는 중…</p>}>
+              <Motion3dDemo key={`motion3d-${t.id}`} techniqueId={t.id} heading="3D 시연" testId="combo-step-motion3d" />
+              <RelatedVideos technique={t} />
+              {isPoseAnalysisSupported(t.id) && (
+                <button type="button" className="btn btn-secondary btn-sm" data-testid="combo-step-pose" onClick={() => props.onPose?.(t)}>
+                  <Icon name="camera" /> 이 동작 자세 측정
+                </button>
+              )}
+            </Suspense>
+          )}
+        </details>
+      )}
     </li>
   );
 }
@@ -74,6 +106,8 @@ export default function SharedComboDetail() {
   const [error, setError] = useState<string | null>(null);
   const [all, setAll] = useState<SharedCombo[]>([]);
   const [copied, setCopied] = useState<{ id: string; skipped: number } | null>(null);
+  /** 단계에서 "자세 측정"을 누르면 단기술과 같은 측정 화면을 띄운다. */
+  const [poseFor, setPoseFor] = useState<Technique | null>(null);
 
   useEffect(() => {
     setCombo(undefined);
@@ -192,7 +226,7 @@ export default function SharedComboDetail() {
             </p>
             <ol className="combo-steps" data-testid="combo-steps">
               {combo.steps.map((s, i) => (
-                <StepGuide key={`${s.techniqueId}-${i}`} index={i} total={combo.steps.length} name={s.name} technique={techniques[i]} note={s.note} opponentReaction={s.opponentReaction} open={i === 0} />
+                <StepGuide key={`${s.techniqueId}-${i}`} index={i} total={combo.steps.length} name={s.name} technique={techniques[i]} note={s.note} opponentReaction={s.opponentReaction} open={i === 0} onPose={setPoseFor} />
               ))}
             </ol>
 
@@ -213,6 +247,12 @@ export default function SharedComboDetail() {
           </>
         )}
       </div>
+      {/* 단기술 상세와 같은 자세 측정 화면 — 콤보 단계에서도 바로 찍어 볼 수 있다 */}
+      {poseFor && (
+        <Suspense fallback={<p className="video-status-message"><span className="spinner" /> 자세 측정을 준비하는 중…</p>}>
+          <PoseAnalysisModal technique={poseFor} onClose={() => setPoseFor(null)} />
+        </Suspense>
+      )}
     </div>
   );
 }

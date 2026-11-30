@@ -27,7 +27,7 @@ export const CHAPTERS: Chapter[] = [
     match: ['/learning', '/arts', '/techniques', '/learned-techniques', '/graph', '/categories', '/user-combos', '/favorites', '/skill-tree', '/situation', '/fighter-style', '/ai-curriculum', '/marketplace', '/my-curriculum'],
     items: [
       { to: '/my-curriculum', label: '나의 학습 커리큘럼' },
-      { to: '/user-combos', label: '사용자 콤보·셋업', highlight: true },
+      { to: '/techniques?view=combos', label: '사용자 콤보·셋업', highlight: true },
       { to: '/learning', label: '학습 커리큘럼' },
       { to: '/arts', label: '무술 목록' },
       { to: '/techniques', label: '전체 기술' },

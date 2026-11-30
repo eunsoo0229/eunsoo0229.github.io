@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import SharedCombosPanel from '../components/sharedCombo/SharedCombosPanel';
 import { Link, useParams, useSearchParams, Navigate } from 'react-router-dom';
 import Icon from '../components/Icon';
 import TechniqueRow from '../components/TechniqueRow';
@@ -142,6 +143,8 @@ export default function TechniqueList() {
     }
     return out;
   }, [filtered, node, tag, martialArtParam, posParam, purposeParam]);
+  // 단기술 / 셋업·콤보 보기. 사용자 콤보·셋업을 따로 찾아다니지 않고 기술 탭 안에서 바로 넘나든다.
+  const view = searchParams.get('view') === 'combos' ? 'combos' : 'techniques';
   const posLabel = posParam && martialArtParam ? (posParam === '_review' ? '미분류 검토' : positionLabel(martialArtParam, posParam, purposeParam || null)) : null;
   // "하프 가드 스윕" typed into the search box → offer the matching categories themselves
   const matchingNodes = useMemo(() => (q.trim().length >= 2 ? findTaxonomyNodesInText(q, martialArtParam ? [martialArtParam] : undefined).slice(0, 6) : []), [q, martialArtParam]);
@@ -226,6 +229,41 @@ export default function TechniqueList() {
             </Link>
           </div>
         </div>
+
+        <div className="chip-row" role="tablist" aria-label="보기" data-testid="technique-view-tabs" style={{ marginBottom: 12 }}>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={view === 'techniques'}
+            className={`chip${view === 'techniques' ? ' active' : ''}`}
+            onClick={() => updateParam('view', '')}
+            data-testid="technique-view-single"
+          >
+            단기술
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={view === 'combos'}
+            className={`chip${view === 'combos' ? ' active' : ''}`}
+            onClick={() => updateParam('view', 'combos')}
+            data-testid="technique-view-combos"
+          >
+            <Icon name="users" /> 셋업·콤보
+          </button>
+        </div>
+
+        {view === 'combos' && (
+          <>
+            <p className="video-status-message" style={{ marginTop: -4 }}>
+              사용자들이 직접 만들어 공유한 콤보·셋업입니다. 하나를 누르면 단기술과 같은 방식으로 — 단계마다 영상·3D 동작·자세 설명을 함께 — 볼 수 있습니다.
+              공유는 <Link to="/combos">콤보 북</Link>·<Link to="/tactics">전술 셋업</Link>의 "공유" 버튼으로 합니다.
+            </p>
+            <SharedCombosPanel />
+          </>
+        )}
+
+        {view === 'techniques' && (<>
 
         {missingTechniqueOpen && martialArtId && art && (
           <RequestMissingTechnique
@@ -423,6 +461,7 @@ export default function TechniqueList() {
             )}
           </>
         )}
+        </>)}
       </div>
     </div>
   );
