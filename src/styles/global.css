@@ -4923,3 +4923,34 @@ h4 > .ui-icon {
   flex: 1;
   min-width: 0;
 }
+
+/* ---------- AI Visualizing Mitt · 콤보 세트 queue ---------- */
+.mitt-set-queue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mitt-set-queue li {
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.15));
+  border-radius: var(--radius-sm, 6px);
+  padding: 3px 8px;
+  font-size: 13px;
+  opacity: 0.75;
+}
+.mitt-set-queue li.mitt-set-queue__current {
+  border-color: var(--accent);
+  opacity: 1;
+  font-weight: 700;
+}
+.mitt-set-queue li.mitt-set-queue__done {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.mitt-set-queue__round {
+  margin-right: 6px;
+  font-size: 11px;
+  color: var(--accent);
+}

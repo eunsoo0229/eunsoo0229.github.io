@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { FootworkView, FrontView, POV_IMPACT_MS, povTiming, type Stance } from './MittStage';
 import type { MittCombo } from '../../lib/visualMitt/combos';
 import type { MittSpeed } from '../../lib/visualMitt/aiPlan';
-import { useReadyCountdown } from '../../lib/visualMitt/readyCountdown';
+import { READY_SECONDS, useReadyCountdown } from '../../lib/visualMitt/readyCountdown';
 import { HitSound } from '../../lib/visualMitt/hitSound';
 import { calloutFor } from '../../lib/visualMitt/reaction';
 import { isTtsSupported, speak } from '../../lib/voice/tts';
@@ -59,6 +59,7 @@ export default function MittRunner({
   onDone,
   onLastRep,
   speakCallouts = false,
+  readySec,
 }: {
   combo: MittCombo;
   repetitions: number;
@@ -70,6 +71,8 @@ export default function MittRunner({
   onLastRep?: (info: { calledOut: boolean }) => void;
   /** Speak each technique's call ("잽!") — the host passes its voice mode; the user can still turn it off here. */
   speakCallouts?: boolean;
+  /** Countdown before the first move (default 5 s) — a 콤보 세트 uses its rest time here between combos. */
+  readySec?: number;
 }) {
   const n = combo.steps.length;
   const [tempo, setTempo] = useMittTempo(RUN_SPEED[initialSpeed].move + RUN_SPEED[initialSpeed].gap);
@@ -105,7 +108,7 @@ export default function MittRunner({
     impactKey.current = '';
     nextCall.current = 0;
     unlockSound();
-    ready.start();
+    ready.start(readySec ?? READY_SECONDS);
   }
   // 5초 준비 시간 before the first move (start, restart and autoStart); 3초 when resuming from pause.
   const ready = useReadyCountdown(() => setPlaying(true));

@@ -36,6 +36,9 @@ import { sharedToMitt } from '../lib/visualMitt/sharedMitt';
 import { sharedComboText } from '../lib/visualMitt/mittSourcing';
 import type { SharedCombo } from '../lib/sharedCombo/types';
 import { useAuth } from '../lib/auth/AuthProvider';
+import ComboSetTab from '../components/visualMitt/ComboSetTab';
+import ComboSetSession from '../components/visualMitt/ComboSetSession';
+import { getComboSet } from '../lib/visualMitt/comboSets';
 
 // AI Visualizing Mitt — practise strike sequences and takedown entry steps
 // against a drawn mitt holder / opponent, step by step, guided by the AI
@@ -113,6 +116,27 @@ export default function VisualMitt() {
     return hasAuthorText(text) ? text : null;
   }, [combo]);
   const [chosen, setChosen] = useState<{ id: string; combo: MittCombo } | null>(null);
+  const setId = params.get('set');
+  const comboSet = useMemo(() => (setId ? getComboSet(setId) : null), [setId]);
+  if (comboSet) {
+    return (
+      <div className="page">
+        <div className="container">
+          <BackButton />
+          <div className="breadcrumb">
+            <Link to="/">홈</Link>
+            <span>/</span>
+            <button className="btn btn-ghost btn-sm" onClick={() => setParams({ mode, tab: 'sets' })}>
+              AI Visualizing Mitt
+            </button>
+            <span>/</span>
+            <span>{comboSet.name}</span>
+          </div>
+          <ComboSetSession key={comboSet.id} set={comboSet} mode={mode} initialStance={stance} onExit={() => setParams({ mode, tab: 'sets' })} />
+        </div>
+      </div>
+    );
+  }
   if (comboId?.startsWith('shared:')) {
     return <SharedComboRoute key={comboId} id={comboId.slice(7)} mode={mode} stance={stance} onExit={() => setParams({ mode })} />;
   }
@@ -123,7 +147,7 @@ export default function VisualMitt() {
   return playing ? (
     <MittSession key={playing.id} combo={playing} mode={mode} initialStance={stance} onExit={() => setParams({ mode })} />
   ) : (
-    <MittSetup mode={mode} onPick={(id, stance) => setParams({ combo: id, mode, stance })} onMode={(m) => setParams({ mode: m })} missing={!!comboId} />
+    <MittSetup mode={mode} onPick={(id, stance) => setParams({ combo: id, mode, stance })} onStartSet={(id, stance) => setParams({ set: id, mode, stance })} onMode={(m) => setParams({ mode: m })} missing={!!comboId || !!setId} />
   );
 }
 
@@ -235,12 +259,12 @@ function UserComboGate({ combo, text, onChoose, onExit }: { combo: MittCombo; te
 }
 
 // ---------------- setup: pick or build a combo ----------------
-function MittSetup({ mode, onPick, onMode, missing }: { mode: 'voice' | 'text'; onPick: (id: string, stance: Stance) => void; onMode: (m: 'voice' | 'text') => void; missing: boolean }) {
+function MittSetup({ mode, onPick, onStartSet, onMode, missing }: { mode: 'voice' | 'text'; onPick: (id: string, stance: Stance) => void; onStartSet: (setId: string, stance: Stance) => void; onMode: (m: 'voice' | 'text') => void; missing: boolean }) {
   // ?tab=command|react|db&art=<무술> — opened by the 자체 AI 코치 ("레슬링 솔로 드릴 하고 싶어"); unknown values are ignored.
   const [startParams] = useSearchParams();
-  const [tab, setTab] = useState<'ai' | 'command' | 'react' | 'shared' | 'db' | 'mine' | 'single' | 'build'>(() => {
+  const [tab, setTab] = useState<'ai' | 'command' | 'react' | 'shared' | 'db' | 'mine' | 'sets' | 'single' | 'build'>(() => {
     const t = startParams.get('tab');
-    return t === 'command' || t === 'react' || t === 'db' ? t : 'ai';
+    return t === 'command' || t === 'react' || t === 'db' || t === 'sets' ? t : 'ai';
   });
   const [purpose, setPurpose] = useState('');
   const [aiBusy, setAiBusy] = useState(false);
@@ -372,6 +396,7 @@ function MittSetup({ mode, onPick, onMode, missing }: { mode: 'voice' | 'text'; 
               ['shared', <><Icon name="book" /> 사용자 콤보·셋업</>],
               ['db', `추천 콤보 (기술 DB 수록 ${db.length})`],
               ['mine', `내 콤보 ${mine.length}`],
+              ['sets', <><Icon name="layers" /> 콤보 세트</>],
               ['single', `단일 기술 ${techniques.length}`],
               ['build', '콤보 만들기'],
             ] as const
@@ -383,6 +408,7 @@ function MittSetup({ mode, onPick, onMode, missing }: { mode: 'voice' | 'text'; 
         </div>
 
         {tab === 'shared' && <SharedComboTab art={art} onPick={(id) => onPick(id, stance)} />}
+        {tab === 'sets' && <ComboSetTab onStart={(id) => onStartSet(id, stance)} />}
         {tab === 'react' && <ReactionDrill stance={stance} art={art} />}
         {tab === 'command' && <CommandDrill stance={stance} voice={mode === 'voice'} art={art} />}
 
